@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::selection{background:#06C6A9;color:#04201b;}
+  @keyframes qb-aurora{0%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.15)}66%{transform:translate(-40px,50px) scale(.92)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes qb-aurora2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,-30px) scale(1.2)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes qb-ring{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.1);opacity:0}}
+  @keyframes qb-rise{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes qb-modalin{0%{opacity:0;transform:translateY(20px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes qb-fade{0%{opacity:0}100%{opacity:1}}
+  @keyframes qb-toast{0%{opacity:0;transform:translate(-50%,16px)}100%{opacity:1;transform:translate(-50%,0)}}
+  @keyframes qb-pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+  @keyframes qb-sheen{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(360%) skewX(-18deg)}}
+
+  html[data-qynbox-theme="dark"] [style*="background: rgb(238, 243, 245)"]{background:#07141B !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgb(255, 255, 255)"]{background:#0F2530 !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgba(255, 255, 255"]{background:rgba(16,37,48,.72) !important;}
+  html[data-qynbox-theme="dark"] [style*="linear-gradient(rgba(255, 255, 255"]{background:rgba(12,28,36,.85) !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(11, 20, 23)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(42, 54, 61)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(60, 72, 80)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(67, 82, 90)"]{color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(90, 102, 110)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(106, 119, 128)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(122, 133, 140)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(154, 164, 171)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(194, 201, 206)"]{color:#9FB8B6 !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(11, 20, 23"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(255, 255, 255"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] input,html[data-qynbox-theme="dark"] textarea,html[data-qynbox-theme="dark"] select{background:rgba(255,255,255,.05) !important;color:#EAF6F4 !important;border-color:rgba(120,154,164,.22) !important;caret-color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] input::placeholder,html[data-qynbox-theme="dark"] textarea::placeholder{color:#7F989D !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="light"]{display:none !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="dark"]{display:inline-flex !important;}
+</style>
+<script>
+(function(){
+  var KEY='qynboxUiTheme';
+  function read(){try{return localStorage.getItem(KEY)==='dark'?'dark':'light';}catch(e){return 'light';}}
+  function apply(t){var n=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-qynbox-theme',n);try{localStorage.setItem(KEY,n);}catch(e){}}
+  apply(read());
+  if(!window.__qbThemeBound){window.__qbThemeBound=true;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qynbox-theme-toggle]');if(!b)return;var cur=document.documentElement.getAttribute('data-qynbox-theme')==='dark'?'dark':'light';apply(cur==='dark'?'light':'dark');});}
+}());
+</script>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;position:relative;overflow:hidden;background:#EEF3F5;color:#0B1417;min-height:100vh;">
+
+  <!-- aurora glow field -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;">
+    <div style="position:absolute;top:-220px;left:-120px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.5),transparent 62%);filter:blur(40px);animation:qb-aurora 22s ease-in-out infinite;"></div>
+    <div style="position:absolute;top:80px;right:-180px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(46,139,255,.4),transparent 62%);filter:blur(46px);animation:qb-aurora2 26s ease-in-out infinite;"></div>
+    <div style="position:absolute;top:900px;left:34%;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,74,.3),transparent 64%);filter:blur(54px);animation:qb-aurora 30s ease-in-out infinite reverse;"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.45), transparent 60%);"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(11,20,23,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(11,20,23,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 20%,#000,transparent 78%);-webkit-mask-image:radial-gradient(circle at 50% 20%,#000,transparent 78%);"></div>
+  </div>
+
+  <!-- content layer -->
+  <div style="position:relative;z-index:1;">
+
+    <!-- ===== NAV ===== -->
+    <div style="position:sticky;top:0;z-index:40;padding:16px 28px 0;">
+      <div style="max-width:1240px;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.48));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 48px -24px rgba(11,20,23,.5);border-radius:20px;padding:10px 12px 10px 16px;">
+        <div style="position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(6,198,169,.7),rgba(46,139,255,.7),transparent);"></div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;padding:4px 6px;">
+            <span style="position:relative;width:33px;height:33px;border-radius:11px;background:linear-gradient(135deg,#0BBF9E 0%,#2E8BFF 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -5px rgba(11,191,158,.85),0 1px 0 rgba(255,255,255,.5) inset;overflow:hidden;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+              <span style="position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:qb-sheen 6s ease-in-out infinite;"></span>
+            </span>
+            Qynbox
+          </a>
+          <div style="width:1px;height:22px;background:linear-gradient(180deg,transparent,rgba(11,20,23,.16),transparent);margin:0 4px;"></div>
+          <div style="display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:500;color:#3C4850;">
+            <a href="Qynbox Features.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Features</a>
+            <a href="Qynbox Voice.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Voice</a>
+            <a href="Qynbox Pricing.dc.html" style="text-decoration:none;color:#0B1417;padding:8px 13px;border-radius:11px;background:rgba(255,255,255,.85);box-shadow:0 4px 14px -8px rgba(11,20,23,.4);font-weight:600;">Pricing</a>
+            <a href="Qynbox Docs.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Docs</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;">
+          <button type="button" data-qynbox-theme-toggle aria-label="Toggle theme" style="display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 15px;border:none;border-radius:12px;background:rgba(255,255,255,.58);box-shadow:0 14px 30px -20px rgba(11,20,23,.55),0 0 0 1px rgba(11,20,23,.12) inset;color:#0B1417;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .18s ease;" style-hover="transform:translateY(-1px);"><span data-theme-when="light" style="display:inline-flex;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>Dark</span><span data-theme-when="dark" style="display:none;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Light</span></button>
+          <a href="Qynbox Auth.dc.html" style="text-decoration:none;color:#2A363D;padding:11px 18px;border-radius:12px;border:1px solid rgba(11,20,23,.12);background:rgba(255,255,255,.5);cursor:pointer;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.95);border-color:rgba(11,20,23,.22);color:#0B1417;box-shadow:0 8px 20px -12px rgba(11,20,23,.5);transform:translateY(-1px);">Log in</a>
+          <span onClick="{{ navGetStarted }}" style="position:relative;background:linear-gradient(135deg,#0BBF9E 0%,#2E8BFF 100%);color:#fff;border-radius:12px;padding:12px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px -10px rgba(46,139,255,.7),0 1px 0 rgba(255,255,255,.4) inset;cursor:pointer;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease;" style-hover="transform:translateY(-2px);box-shadow:0 20px 40px -10px rgba(11,191,158,.85),0 1px 0 rgba(255,255,255,.5) inset;">
+            <span style="position:relative;">Get started</span><span style="position:relative;display:flex;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);align-items:center;justify-content:center;font-size:12px;">→</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <div id="plans" style="max-width:1240px;margin:0 auto;padding:74px 28px 0;text-align:center;">
+      <div style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0B6E5E;background:rgba(255,255,255,.6);border:1px solid rgba(6,198,158,.35);border-radius:999px;padding:7px 14px;backdrop-filter:blur(8px);">
+        <span style="position:relative;width:7px;height:7px;border-radius:50%;background:#06C6A9;"><span style="position:absolute;inset:0;border-radius:50%;background:#06C6A9;animation:qb-ring 2.4s ease-out infinite;"></span></span>
+        Pricing
+      </div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:64px;line-height:1.02;letter-spacing:-.04em;margin:22px 0 0;">Simple, calm pricing.</h1>
+      <p style="font-size:20px;line-height:1.55;color:#43525A;max-width:520px;margin:18px auto 0;font-weight:450;">Start free. Upgrade when Qynbox is running your day. Cancel anytime — no surprises, no lock-in.</p>
+
+      <!-- controls row -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:34px;">
+        <!-- billing toggle -->
+        <div style="display:inline-flex;position:relative;background:rgba(11,20,23,.05);border:1px solid rgba(11,20,23,.07);border-radius:12px;padding:4px;">
+          <div style="position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:#fff;box-shadow:0 6px 16px -8px rgba(11,20,23,.4),0 0 0 1px rgba(11,191,158,.22);transition:transform .42s cubic-bezier(.65,0,.35,1);transform:translateX({{ pillX }});"></div>
+          <button onClick="{{ setMonthly }}" style="position:relative;border:none;background:transparent;cursor:pointer;padding:10px 24px;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14.5px;color:{{ monthlyColor }};transition:color .3s ease;">Monthly</button>
+          <button onClick="{{ setYearly }}" style="position:relative;border:none;background:transparent;cursor:pointer;padding:10px 24px;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14.5px;color:{{ yearlyColor }};transition:color .3s ease;">Yearly <span style="color:#06A98E;">−20%</span></button>
+        </div>
+        <!-- currency selector -->
+        <div style="display:inline-flex;position:relative;background:rgba(11,20,23,.05);border:1px solid rgba(11,20,23,.07);border-radius:12px;padding:4px;">
+          <div style="position:absolute;top:4px;bottom:4px;left:4px;width:52px;border-radius:9px;background:#fff;box-shadow:0 6px 16px -8px rgba(11,20,23,.4),0 0 0 1px rgba(46,139,255,.18);transition:transform .42s cubic-bezier(.65,0,.35,1);transform:translateX({{ curX }});"></div>
+          <button onClick="{{ setUSD }}" style="position:relative;border:none;background:transparent;cursor:pointer;width:52px;padding:10px 0;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;color:{{ usdColor }};transition:color .3s ease;">$ USD</button>
+          <button onClick="{{ setEUR }}" style="position:relative;border:none;background:transparent;cursor:pointer;width:52px;padding:10px 0;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;color:{{ eurColor }};transition:color .3s ease;">€ EUR</button>
+          <button onClick="{{ setGBP }}" style="position:relative;border:none;background:transparent;cursor:pointer;width:52px;padding:10px 0;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;color:{{ gbpColor }};transition:color .3s ease;">£ GBP</button>
+          <button onClick="{{ setINR }}" style="position:relative;border:none;background:transparent;cursor:pointer;width:52px;padding:10px 0;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;color:{{ inrColor }};transition:color .3s ease;">₹ INR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRICING CARDS ===== -->
+    <div style="max-width:1180px;margin:54px auto 0;padding:0 28px;display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:22px;align-items:stretch;">
+
+      <!-- Personal -->
+      <div style="position:relative;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);border-radius:22px;padding:34px 30px;box-shadow:0 24px 50px -34px rgba(11,40,60,.42);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23px;">Personal</div>
+        <div style="font-size:14px;color:#5A666E;margin-top:5px;">For getting to inbox zero.</div>
+        <div style="display:flex;align-items:baseline;gap:5px;margin-top:24px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;letter-spacing:-.03em;">{{ personalPrice }}</span><span style="font-size:14px;color:#9AA4AB;">/forever</span></div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:#9AA4AB;margin-top:5px;letter-spacing:.02em;">no credit card needed</div>
+        <div onClick="{{ openPersonal }}" style="margin-top:26px;text-align:center;border:1px solid rgba(11,20,23,.16);border-radius:12px;padding:14px;font-weight:600;font-size:15px;color:#0B1417;cursor:pointer;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.95);border-color:rgba(11,20,23,.28);transform:translateY(-1px);">Get started free</div>
+        <div style="height:1px;background:rgba(11,20,23,.08);margin:26px 0 20px;"></div>
+        <div style="display:flex;flex-direction:column;gap:13px;font-size:14.5px;color:#3C4850;">
+          <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#06A98E;margin-top:1px;">✓</span> 1 mail account</div>
+          <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#06A98E;margin-top:1px;">✓</span> Calendar &amp; tasks</div>
+          <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#06A98E;margin-top:1px;">✓</span> 20 voice commands / day</div>
+          <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#06A98E;margin-top:1px;">✓</span> Mobile &amp; web apps</div>
+        </div>
+      </div>
+
+      <!-- Pro (featured, larger) -->
+      <div style="position:relative;background:linear-gradient(160deg,#0B1C24,#0A1620);border:1px solid rgba(46,139,255,.32);border-radius:26px;padding:48px 36px;margin:-26px 0;box-shadow:0 50px 100px -42px rgba(8,40,55,.95),0 0 0 1px rgba(46,139,255,.1);">
+        <div style="position:absolute;inset:0;border-radius:26px;overflow:hidden;pointer-events:none;"><div style="position:absolute;top:-120px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.32),transparent 65%);filter:blur(20px);"></div></div>
+        <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(100deg,#06C6A9,#2E8BFF);color:#04201b;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 14px;box-shadow:0 10px 24px -8px rgba(46,139,255,.7);">★ Most popular</div>
+        <div style="position:relative;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:25px;color:#fff;">Pro</div>
+          <div style="font-size:14.5px;color:#9FB8B6;margin-top:5px;">For people who run on Qynbox.</div>
+          <div style="display:flex;align-items:baseline;gap:5px;margin-top:24px;color:#fff;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:58px;letter-spacing:-.03em;">{{ proPrice }}</span><span style="font-size:15px;color:#7FB3AE;">/mo</span></div>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;color:#5E8B8B;margin-top:5px;letter-spacing:.02em;">{{ billNote }}</div>
+          <div onClick="{{ openPro }}" style="margin-top:26px;text-align:center;background:linear-gradient(100deg,#06C6A9,#2E8BFF);color:#fff;border-radius:13px;padding:15px;font-weight:700;font-size:15.5px;cursor:pointer;box-shadow:0 18px 38px -14px rgba(46,139,255,.85);transition:transform .18s ease,box-shadow .18s ease;" style-hover="transform:translateY(-2px);box-shadow:0 24px 48px -14px rgba(11,191,158,.9);">Start 14-day free trial</div>
+          <div style="height:1px;background:rgba(255,255,255,.12);margin:26px 0 20px;"></div>
+          <div style="display:flex;flex-direction:column;gap:13px;font-size:14.5px;color:#DCEAE8;">
+            <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#3FE7CB;margin-top:1px;">✓</span> Unlimited mail accounts</div>
+            <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#3FE7CB;margin-top:1px;">✓</span> AI triage &amp; smart drafting</div>
+            <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#3FE7CB;margin-top:1px;">✓</span> Unlimited Qynbox Voice</div>
+            <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#3FE7CB;margin-top:1px;">✓</span> Auto focus-time blocking</div>
+            <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#3FE7CB;margin-top:1px;">✓</span> Priority support</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team -->
+      <div style="position:relative;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);border-radius:22px;padding:34px 30px;box-shadow:0 24px 50px -34px rgba(11,40,60,.42);">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23px;">Team</div>
+        <div style="font-size:14px;color:#5A666E;margin-top:5px;">For teams that move together.</div>
+        <div style="display:flex;align-items:baseline;gap:5px;margin-top:24px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;letter-spacing:-.03em;">{{ teamPer }}</span><span style="font-size:14px;color:#9AA4AB;">/seat · mo</span></div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:#9AA4AB;margin-top:5px;letter-spacing:.02em;">{{ billNote }}</div>
+        <!-- seat stepper -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:rgba(11,20,23,.04);border:1px solid rgba(11,20,23,.07);border-radius:12px;padding:9px 11px;">
+          <span style="font-size:13px;color:#5A666E;font-weight:500;">Seats</span>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <button onClick="{{ decSeats }}" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(11,20,23,.14);background:#fff;color:#0B1417;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:all .15s ease;" style-hover="background:#06C6A9;color:#fff;border-color:#06C6A9;">−</button>
+            <span style="min-width:34px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;">{{ seats }}</span>
+            <button onClick="{{ incSeats }}" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(11,20,23,.14);background:#fff;color:#0B1417;font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:all .15s ease;" style-hover="background:#06C6A9;color:#fff;border-color:#06C6A9;">+</button>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:13px;color:#5A666E;text-align:center;">{{ teamTotal }}<span style="color:#9AA4AB;">/mo total · {{ seats }} seats</span></div>
+        <div onClick="{{ openTeam }}" style="margin-top:18px;text-align:center;border:1px solid rgba(11,20,23,.16);border-radius:12px;padding:14px;font-weight:600;font-size:15px;color:#0B1417;cursor:pointer;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.95);border-color:rgba(11,20,23,.28);transform:translateY(-1px);">Start team trial</div>
+        <div style="height:1px;background:rgba(11,20,23,.08);margin:24px 0 20px;"></div>
+        <div style="display:flex;flex-direction:column;gap:13px;font-size:14.5px;color:#3C4850;">
+          <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#06A98E;margin-top:1px;">✓</span> Everything in Pro</div>
+          <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#06A98E;margin-top:1px;">✓</span> Shared team inboxes</div>
+          <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#06A98E;margin-top:1px;">✓</span> Admin console &amp; SSO</div>
+          <div style="display:flex;gap:11px;align-items:flex-start;"><span style="color:#06A98E;margin-top:1px;">✓</span> Usage analytics</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- trust line -->
+    <div style="max-width:1240px;margin:38px auto 0;padding:0 28px;text-align:center;font-family:'Space Mono',monospace;font-size:12px;color:#6A7780;letter-spacing:.06em;">14-DAY FREE TRIAL · NO CREDIT CARD · CANCEL ANYTIME</div>
+
+    <!-- ===== COMPARE TOGGLE ===== -->
+    <div id="compare" style="max-width:1180px;margin:64px auto 0;padding:0 28px;text-align:center;">
+      <div onClick="{{ toggleCompare }}" style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.66);border:1px solid rgba(11,20,23,.1);backdrop-filter:blur(10px);border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;color:#0B1417;cursor:pointer;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.95);box-shadow:0 12px 28px -16px rgba(11,20,23,.5);">
+        {{ compareLabel }} <span style="display:inline-block;transition:transform .3s ease;transform:rotate({{ compareCaret }});color:#06A98E;">▾</span>
+      </div>
+    </div>
+
+    <sc-if value="{{ compareOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1180px;margin:26px auto 0;padding:0 28px;animation:qb-fade .35s ease both;">
+        <div style="background:rgba(255,255,255,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 30px 70px -40px rgba(11,40,60,.5);overflow:hidden;">
+          <!-- header row -->
+          <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;align-items:center;padding:22px 28px;border-bottom:1px solid rgba(11,20,23,.08);background:rgba(255,255,255,.4);">
+            <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9AA4AB;">Compare plans</div>
+            <div style="text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;">Personal</div>
+            <div style="text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:#06A98E;">Pro</div>
+            <div style="text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;">Team</div>
+          </div>
+          <sc-for list="{{ compareRows }}" as="row" hint-placeholder-count="9">
+            <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;align-items:center;padding:15px 28px;border-bottom:1px solid rgba(11,20,23,.05);font-size:14.5px;">
+              <div style="color:#2A363D;font-weight:500;">{{ row.label }}</div>
+              <div style="text-align:center;color:{{ row.c0 }};font-weight:{{ row.w0 }};">{{ row.v0 }}</div>
+              <div style="text-align:center;color:{{ row.c1 }};font-weight:{{ row.w1 }};">{{ row.v1 }}</div>
+              <div style="text-align:center;color:{{ row.c2 }};font-weight:{{ row.w2 }};">{{ row.v2 }}</div>
+            </div>
+          </sc-for>
+          <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;align-items:center;padding:20px 28px;">
+            <div></div>
+            <div style="text-align:center;"><span onClick="{{ openPersonal }}" style="display:inline-block;border:1px solid rgba(11,20,23,.16);border-radius:10px;padding:9px 16px;font-weight:600;font-size:13.5px;cursor:pointer;transition:all .15s ease;" style-hover="background:rgba(11,20,23,.04);">Choose</span></div>
+            <div style="text-align:center;"><span onClick="{{ openPro }}" style="display:inline-block;background:linear-gradient(100deg,#06C6A9,#2E8BFF);color:#fff;border-radius:10px;padding:9px 18px;font-weight:600;font-size:13.5px;cursor:pointer;box-shadow:0 12px 26px -12px rgba(46,139,255,.8);transition:transform .15s ease;" style-hover="transform:translateY(-1px);">Choose</span></div>
+            <div style="text-align:center;"><span onClick="{{ openTeam }}" style="display:inline-block;border:1px solid rgba(11,20,23,.16);border-radius:10px;padding:9px 16px;font-weight:600;font-size:13.5px;cursor:pointer;transition:all .15s ease;" style-hover="background:rgba(11,20,23,.04);">Choose</span></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== FAQ ===== -->
+    <div id="faq" style="max-width:820px;margin:96px auto 0;padding:0 28px;">
+      <div style="text-align:center;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;color:#06A98E;text-transform:uppercase;">FAQ</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;letter-spacing:-.03em;margin:12px 0 0;">Questions, answered.</h2>
+      </div>
+      <div style="margin-top:34px;display:flex;flex-direction:column;gap:12px;">
+        <sc-for list="{{ faqs }}" as="item" hint-placeholder-count="5">
+          <div style="background:rgba(255,255,255,.64);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(11,40,60,.4);">
+            <div onClick="{{ item.toggle }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;">
+              <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:#0B1417;">{{ item.q }}</span>
+              <span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:rgba(6,198,158,.14);color:#06A98E;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;line-height:1;transition:transform .3s ease;transform:rotate({{ item.rot }});">+</span>
+            </div>
+            <div style="overflow:hidden;transition:max-height .35s ease,opacity .25s ease,padding .3s ease;max-height:{{ item.max }};opacity:{{ item.op }};padding:0 24px {{ item.pad }};">
+              <div style="font-size:15px;line-height:1.6;color:#43525A;">{{ item.a }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- ===== FINAL CTA ===== -->
+    <div style="max-width:1240px;margin:96px auto 0;padding:0 28px;">
+      <div style="position:relative;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 40px 90px -40px rgba(11,40,60,.5);padding:64px 40px;text-align:center;">
+        <div style="position:absolute;top:-140px;left:50%;transform:translateX(-50%);width:600px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.4),transparent 65%);filter:blur(30px);"></div>
+        <div style="position:relative;">
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px;letter-spacing:-.035em;line-height:1.04;margin:0;">Still deciding?<br>Try Pro free for 14 days.</h2>
+          <p style="font-size:18px;color:#43525A;margin:18px auto 0;max-width:460px;line-height:1.55;">No credit card required. Switch plans or cancel anytime from settings.</p>
+          <div style="display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap;">
+            <span onClick="{{ openPro }}" style="background:linear-gradient(100deg,#06C6A9,#2E8BFF);color:#fff;font-weight:600;font-size:16.5px;border-radius:13px;padding:16px 30px;display:flex;align-items:center;gap:9px;box-shadow:0 18px 40px -14px rgba(6,180,200,.9);cursor:pointer;transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Start free trial <span>→</span></span>
+            <span onClick="{{ bookDemo }}" style="background:#0B1417;color:#fff;font-weight:600;font-size:16.5px;border-radius:13px;padding:16px 26px;cursor:pointer;transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Book a demo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div style="max-width:1240px;margin:80px auto 0;padding:40px 28px 56px;border-top:1px solid rgba(11,20,23,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px 24px;">
+      <div>
+        <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;"><span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#06C6A9,#2E8BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;">Q</span>Qynbox</a>
+        <p style="font-size:14px;color:#6A7780;line-height:1.55;margin:14px 0 0;max-width:260px;">The luminous workspace that runs your day — email, calendar, tasks, and voice in one.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Product</div><a href="Qynbox Features.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Features</a><a href="Qynbox Voice.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Voice</a><a href="Qynbox Pricing.dc.html" style="text-decoration:none;color:#06A98E;font-weight:600;">Pricing</a><a href="Qynbox Changelog.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Changelog</a></div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Company</div><a href="Qynbox About.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">About</a><a href="Qynbox Careers.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Careers</a><a href="Qynbox Blog.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Blog</a><a href="Qynbox Contact.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Contact</a></div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Legal</div><a href="Qynbox Privacy.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Privacy</a><a href="Qynbox Terms.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Terms</a><a href="Qynbox Security.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Security</a><a href="Qynbox Status.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Status</a></div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 28px 40px;font-family:'Space Mono',monospace;font-size:11.5px;color:#9AA4AB;letter-spacing:.03em;">© 2026 QYNBOX — ALL SYSTEMS NOMINAL</div>
+  </div>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(8,20,28,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;animation:qb-fade .25s ease both;">
+      <div onClick="{{ stop }}" style="position:relative;width:460px;max-width:100%;background:linear-gradient(180deg,#ffffff,#F6FAFB);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 50px 120px -40px rgba(8,40,55,.7);padding:32px 32px 30px;animation:qb-modalin .4s cubic-bezier(.2,.7,.2,1) both;overflow:hidden;">
+        <div style="position:absolute;top:-90px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.22),transparent 65%);filter:blur(16px);pointer-events:none;"></div>
+
+        <!-- FORM STATE -->
+        <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span style="width:42px;height:42px;border-radius:12px;background:{{ modalAccent }};display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;box-shadow:0 10px 24px -8px rgba(46,139,255,.6);">Q</span>
+                <div>
+                  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;">{{ modalName }} plan</div>
+                  <div style="font-size:13px;color:#7A858C;">{{ modalSub }}</div>
+                </div>
+              </div>
+              <span onClick="{{ closeModal }}" style="width:32px;height:32px;border-radius:9px;background:rgba(11,20,23,.05);display:flex;align-items:center;justify-content:center;color:#5A666E;cursor:pointer;font-size:16px;transition:all .15s ease;" style-hover="background:rgba(11,20,23,.1);color:#0B1417;">✕</span>
+            </div>
+
+            <div style="margin-top:22px;background:rgba(11,20,23,.03);border:1px solid rgba(11,20,23,.07);border-radius:14px;padding:18px 20px;">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;">
+                <span style="font-size:14px;color:#5A666E;">{{ modalPriceLabel }}</span>
+                <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;">{{ modalPrice }}</span>
+              </div>
+              <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(11,20,23,.12);">
+                  <span style="font-size:14px;color:#5A666E;">Seats</span>
+                  <div style="display:flex;align-items:center;gap:5px;">
+                    <button onClick="{{ decSeats }}" style="width:28px;height:28px;border-radius:8px;border:1px solid rgba(11,20,23,.14);background:#fff;font-size:16px;font-weight:600;cursor:pointer;line-height:1;">−</button>
+                    <span style="min-width:30px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;">{{ seats }}</span>
+                    <button onClick="{{ incSeats }}" style="width:28px;height:28px;border-radius:8px;border:1px solid rgba(11,20,23,.14);background:#fff;font-size:16px;font-weight:600;cursor:pointer;line-height:1;">+</button>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid rgba(11,20,23,.08);">
+                  <span style="font-size:14px;font-weight:600;color:#0B1417;">Monthly total</span>
+                  <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#06A98E;">{{ teamTotal }}</span>
+                </div>
+              </sc-if>
+              <div style="font-family:'Space Mono',monospace;font-size:11px;color:#06A98E;margin-top:12px;letter-spacing:.02em;">{{ modalDue }}</div>
+            </div>
+
+            <div style="margin-top:18px;">
+              <label style="font-size:13px;font-weight:600;color:#3C4850;display:block;margin-bottom:7px;">Work email</label>
+              <input value="{{ email }}" onInput="{{ onEmail }}" placeholder="you@company.com" style="width:100%;background:#fff;border:1px solid rgba(11,20,23,.14);border-radius:12px;padding:14px 16px;font-size:15px;font-family:inherit;color:#0B1417;outline:none;" />
+            </div>
+
+            <div onClick="{{ confirmOrder }}" style="margin-top:18px;text-align:center;background:linear-gradient(100deg,#06C6A9,#2E8BFF);color:#fff;border-radius:13px;padding:15px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 18px 38px -14px rgba(46,139,255,.8);transition:transform .18s ease;" style-hover="transform:translateY(-2px);">{{ modalCta }}</div>
+            <div style="text-align:center;font-family:'Space Mono',monospace;font-size:11px;color:#9AA4AB;margin-top:12px;letter-spacing:.03em;">🔒 SECURE · CANCEL ANYTIME</div>
+          </div>
+        </sc-if>
+
+        <!-- SUCCESS STATE -->
+        <sc-if value="{{ isSuccess }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative;text-align:center;padding:14px 0 4px;">
+            <div style="width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#06C6A9,#2E8BFF);display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 18px 40px -12px rgba(11,191,158,.8);animation:qb-pop .5s cubic-bezier(.2,.8,.2,1.2) both;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+            </div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;margin-top:22px;letter-spacing:-.02em;">You're all set!</div>
+            <p style="font-size:15px;line-height:1.55;color:#43525A;margin:10px auto 0;max-width:320px;">{{ successMsg }} Check <b>{{ email }}</b> for your login link.</p>
+            <a href="Qynbox App.dc.html" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;margin-top:24px;background:#0B1417;color:#fff;font-weight:600;font-size:15.5px;border-radius:13px;padding:14px 26px;cursor:pointer;transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Open Qynbox <span>→</span></a>
+            <div onClick="{{ closeModal }}" style="margin-top:14px;font-size:14px;color:#7A858C;cursor:pointer;font-weight:500;">Back to pricing</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== TOAST ===== -->
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:32px;left:50%;z-index:120;transform:translateX(-50%);background:#0B1417;color:#fff;border-radius:13px;padding:13px 22px;font-size:14.5px;font-weight:600;box-shadow:0 20px 50px -16px rgba(8,40,55,.7);display:flex;align-items:center;gap:10px;animation:qb-toast .35s cubic-bezier(.2,.8,.2,1) both;">
+      <span style="width:8px;height:8px;border-radius:50%;background:#29E0C2;box-shadow:0 0 12px #29E0C2;"></span>{{ toast }}
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    yearly: false,
+    currency: 'USD',
+    seats: 3,
+    modalPlan: null,   // 'personal' | 'pro' | 'team'
+    modalStep: 'form', // 'form' | 'success'
+    email: '',
+    compareOpen: false,
+    faqOpen: 0,
+    toast: null
+  };
+
+  rates = { USD: { r: 1, s: '$' }, EUR: { r: 0.92, s: '€' }, GBP: { r: 0.79, s: '£' }, INR: { r: 83, s: '₹' } };
+
+  fmt(base) { const c = this.rates[this.state.currency]; return c.s + Math.round(base * c.r); }
+
+  notify(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: null }), 2600);
+  }
+
+  scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+  }
+
+  open(plan) { this.setState({ modalPlan: plan, modalStep: 'form', email: '' }); }
+
+  confirm() {
+    if (!this.state.email.includes('@') || this.state.email.length < 4) {
+      this.notify('Please enter a valid email');
+      return;
+    }
+    this.setState({ modalStep: 'success' });
+    this.notify('🎉 Welcome to Qynbox');
+  }
+
+  renderVals() {
+    const y = this.state.yearly, cur = this.state.currency, seats = this.state.seats;
+    const proBase = y ? 10 : 12, teamBase = y ? 16 : 20;
+    const c = this.rates[cur];
+    const proPrice = this.fmt(proBase);
+    const teamPerNum = Math.round(teamBase * c.r);
+    const teamPer = c.s + teamPerNum;
+    const teamTotal = c.s + (teamPerNum * seats);
+    const ci = ['USD', 'EUR', 'GBP', 'INR'].indexOf(cur);
+    const billNote = y ? 'billed annually · save 20%' : 'billed monthly';
+
+    // ---- compare table rows ----
+    const chk = (on, accent) => on
+      ? { v: '✓', c: accent ? '#06A98E' : '#1E7D3C', w: '700' }
+      : { v: '—', c: '#C2C9CE', w: '400' };
+    const txt = (s) => ({ v: s, c: '#2A363D', w: '500' });
+    const mk = (label, a, b, d) => ({
+      label,
+      v0: a.v, c0: a.c, w0: a.w,
+      v1: b.v, c1: b.c, w1: b.w,
+      v2: d.v, c2: d.c, w2: d.w
+    });
+    const compareRows = [
+      mk('Mail accounts', txt('1'), txt('Unlimited'), txt('Unlimited')),
+      mk('Calendar & tasks', chk(true), chk(true, true), chk(true)),
+      mk('Voice commands', txt('20 / day'), txt('Unlimited'), txt('Unlimited')),
+      mk('AI triage & drafting', chk(false), chk(true, true), chk(true)),
+      mk('Auto focus-time blocking', chk(false), chk(true, true), chk(true)),
+      mk('Shared team inboxes', chk(false), chk(false), chk(true)),
+      mk('Admin console & SSO', chk(false), chk(false), chk(true)),
+      mk('Usage analytics', chk(false), chk(false), chk(true)),
+      mk('Support', txt('Community'), txt('Priority'), txt('Dedicated'))
+    ];
+
+    // ---- FAQ ----
+    const faqData = [
+      ['Can I switch plans later?', 'Absolutely. Upgrade, downgrade, or change billing period anytime from Settings → Billing. Changes are prorated automatically, so you only ever pay for what you use.'],
+      ['What happens after the free trial?', 'Your 14-day Pro trial needs no credit card. When it ends you can add a card to continue, or you’ll automatically drop to the free Personal plan — your data stays exactly where it is.'],
+      ['How does per-seat billing work for Team?', 'You’re billed for the number of active seats each month. Add or remove teammates whenever you like and we prorate the difference on your next invoice.'],
+      ['Is my email and calendar data secure?', 'Yes. Everything is encrypted in transit and at rest, we’re SOC 2 Type II certified, and Qynbox never trains models on your private content.'],
+      ['Do you offer discounts for annual billing?', 'Yes — switch to yearly billing and you save 20% on Pro and Team, billed once a year.']
+    ];
+    const faqs = faqData.map((f, i) => {
+      const open = this.state.faqOpen === i;
+      return {
+        q: f[0], a: f[1],
+        toggle: () => this.setState({ faqOpen: open ? -1 : i }),
+        rot: open ? '45deg' : '0deg',
+        max: open ? '220px' : '0px',
+        op: open ? '1' : '0',
+        pad: open ? '20px' : '0px'
+      };
+    });
+
+    // ---- modal computed ----
+    const plan = this.state.modalPlan;
+    const accents = {
+      personal: 'linear-gradient(135deg,#06C6A9,#2E8BFF)',
+      pro: 'linear-gradient(135deg,#06C6A9,#2E8BFF)',
+      team: 'linear-gradient(135deg,#2E8BFF,#06C6A9)'
+    };
+    let modalName = '', modalSub = '', modalPrice = '', modalPriceLabel = '', modalDue = '', modalCta = '', successMsg = '';
+    if (plan === 'personal') {
+      modalName = 'Personal'; modalSub = 'Free forever';
+      modalPrice = this.fmt(0); modalPriceLabel = 'Price';
+      modalDue = 'DUE TODAY: ' + this.fmt(0) + ' — no card required';
+      modalCta = 'Create free account';
+      successMsg = 'Your free Personal workspace is ready.';
+    } else if (plan === 'pro') {
+      modalName = 'Pro'; modalSub = '14-day free trial';
+      modalPrice = proPrice + ' /mo'; modalPriceLabel = 'After trial';
+      modalDue = 'DUE TODAY: ' + this.fmt(0) + ' · then ' + proPrice + '/mo · ' + billNote;
+      modalCta = 'Start free trial';
+      successMsg = 'Your 14-day Pro trial has started.';
+    } else if (plan === 'team') {
+      modalName = 'Team'; modalSub = '14-day free trial';
+      modalPrice = teamPer + ' /seat'; modalPriceLabel = 'Per seat';
+      modalDue = 'DUE TODAY: ' + this.fmt(0) + ' · then ' + teamTotal + '/mo · ' + billNote;
+      modalCta = 'Start team trial';
+      successMsg = 'Your Team trial with ' + seats + ' seats has started.';
+    }
+
+    return {
+      // billing toggle
+      setMonthly: () => this.setState({ yearly: false }),
+      setYearly: () => this.setState({ yearly: true }),
+      pillX: y ? '100%' : '0%',
+      monthlyColor: y ? '#7A858C' : '#0B1417',
+      yearlyColor: y ? '#0B1417' : '#7A858C',
+      billNote,
+      // currency
+      setUSD: () => this.setState({ currency: 'USD' }),
+      setEUR: () => this.setState({ currency: 'EUR' }),
+      setGBP: () => this.setState({ currency: 'GBP' }),
+      setINR: () => this.setState({ currency: 'INR' }),
+      curX: (ci * 52) + 'px',
+      usdColor: cur === 'USD' ? '#0B1417' : '#7A858C',
+      eurColor: cur === 'EUR' ? '#0B1417' : '#7A858C',
+      gbpColor: cur === 'GBP' ? '#0B1417' : '#7A858C',
+      inrColor: cur === 'INR' ? '#0B1417' : '#7A858C',
+      // prices
+      personalPrice: this.fmt(0),
+      proPrice,
+      teamPer,
+      teamTotal,
+      seats,
+      incSeats: () => this.setState(s => ({ seats: Math.min(50, s.seats + 1) })),
+      decSeats: () => this.setState(s => ({ seats: Math.max(1, s.seats - 1) })),
+      // nav
+      navPlans: () => this.scrollTo('plans'),
+      navFaq: () => this.scrollTo('faq'),
+      navCompare: () => { this.setState({ compareOpen: true }); setTimeout(() => this.scrollTo('compare'), 60); },
+      navGetStarted: () => this.open('pro'),
+      bookDemo: () => this.notify('📅 Demo request sent — we’ll be in touch'),
+      // compare
+      toggleCompare: () => this.setState(s => ({ compareOpen: !s.compareOpen })),
+      compareOpen: this.state.compareOpen,
+      compareLabel: this.state.compareOpen ? 'Hide full comparison' : 'Compare all features',
+      compareCaret: this.state.compareOpen ? '180deg' : '0deg',
+      compareRows,
+      // faq
+      faqs,
+      // modal
+      openPersonal: () => this.open('personal'),
+      openPro: () => this.open('pro'),
+      openTeam: () => this.open('team'),
+      closeModal: () => this.setState({ modalPlan: null }),
+      confirmOrder: () => this.confirm(),
+      stop: (e) => e.stopPropagation(),
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      email: this.state.email,
+      modalOpen: !!plan,
+      isForm: this.state.modalStep === 'form',
+      isSuccess: this.state.modalStep === 'success',
+      isTeam: plan === 'team',
+      modalName, modalSub, modalPrice, modalPriceLabel, modalDue, modalCta, successMsg,
+      modalAccent: accents[plan] || accents.pro,
+      // toast
+      toast: this.state.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

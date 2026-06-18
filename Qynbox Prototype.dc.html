@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  input,textarea,button{font-family:inherit;}
+  input:focus,textarea:focus{outline:none;}
+  @keyframes qb-pulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+  @keyframes qb-ring{0%{transform:scale(.7);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+  @keyframes qb-wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+  @keyframes qb-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes qb-spin{to{transform:rotate(360deg)}}
+  @keyframes qb-aurora{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+  @keyframes qb-appfade{from{opacity:0;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+  @keyframes qb-toastin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes qb-cardrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</helmet>
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;height:100vh;width:100%;overflow:hidden;color:#0F1115;position:relative;background:#0B0C12;">
+
+  <!-- ===================== LANDING ===================== -->
+  <sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+  <div ref="{{ scrollRef }}" style="position:absolute;inset:0;overflow-y:auto;background:#FBFAF8;color:#0F1115;">
+
+    <!-- nav -->
+    <div style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:16px 44px;background:rgba(251,250,248,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(15,17,21,.06);">
+      <div onClick="{{ scrollTop }}" style="display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;cursor:pointer;">
+        <span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;box-shadow:0 6px 18px -4px rgba(90,75,255,.7);">Q</span>
+        Qynbox
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;background:rgba(15,17,21,.04);border:1px solid rgba(15,17,21,.06);border-radius:999px;padding:5px;font-size:14.5px;font-weight:600;">
+        <span onClick="{{ goFeatures }}" style="color:#3A3E47;padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .15s;" style-hover="background:#fff;color:#5A4BFF;box-shadow:0 2px 8px -3px rgba(15,17,21,.2);">Features</span>
+        <span onClick="{{ goDocs }}" style="color:#3A3E47;padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .15s;" style-hover="background:#fff;color:#5A4BFF;box-shadow:0 2px 8px -3px rgba(15,17,21,.2);">Docs</span>
+        <span onClick="{{ goPricing }}" style="color:#3A3E47;padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .15s;" style-hover="background:#fff;color:#5A4BFF;box-shadow:0 2px 8px -3px rgba(15,17,21,.2);">Pricing</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;font-size:15px;font-weight:600;">
+        <span onClick="{{ goLogin }}" style="color:#3A3E47;cursor:pointer;padding:8px 6px;white-space:nowrap;" style-hover="color:#5A4BFF;">Log in</span>
+        <span onClick="{{ goLogin }}" style="background:#0F1115;color:#fff;border-radius:999px;padding:11px 22px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#22231F;">Get started <span style="font-size:13px;">→</span></span>
+      </div>
+    </div>
+
+    <!-- hero -->
+    <div style="padding:78px 48px 0;text-align:center;background:radial-gradient(120% 90% at 50% -10%, #EFEBFF 0%, #FBFAF8 55%);">
+      <div onClick="{{ goFeatures }}" style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(90,75,255,.25);color:#5A4BFF;font-weight:600;font-size:14px;border-radius:999px;padding:7px 15px;box-shadow:0 4px 14px -6px rgba(90,75,255,.4);cursor:pointer;" style-hover="border-color:rgba(90,75,255,.5);">
+        <span style="width:7px;height:7px;border-radius:50%;background:#FF6B57;"></span> Now with Qynbox Voice — your AI chief of staff
+      </div>
+      <h1 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:76px;line-height:1.02;letter-spacing:-.035em;margin:26px auto 0;max-width:960px;">The inbox that <span style="background:linear-gradient(120deg,#5A4BFF,#8A6BFF 60%,#FF6B57);-webkit-background-clip:text;background-clip:text;color:transparent;">runs your day.</span></h1>
+      <p style="font-size:20px;line-height:1.5;color:#4A4E58;max-width:600px;margin:24px auto 0;font-weight:450;">Email, calendar, tasks and a voice assistant in one calm, blazing-fast workspace. Qynbox triages your inbox, plans your day, and gets things done — just ask.</p>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:32px;">
+        <span onClick="{{ goLogin }}" style="background:#5A4BFF;color:#fff;font-weight:600;font-size:17px;border-radius:999px;padding:16px 30px;box-shadow:0 14px 30px -10px rgba(90,75,255,.8);display:flex;align-items:center;gap:9px;cursor:pointer;" style-hover="background:#4A39E0;">Start free trial <span>→</span></span>
+        <span onClick="{{ goPricing }}" style="background:#fff;border:1px solid rgba(15,17,21,.14);font-weight:600;font-size:17px;border-radius:999px;padding:16px 28px;display:flex;align-items:center;gap:10px;cursor:pointer;" style-hover="border-color:rgba(15,17,21,.3);"><span style="width:22px;height:22px;border-radius:50%;background:#0F1115;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;">▶</span> See plans</span>
+      </div>
+      <div style="font-size:14px;color:#7A7E87;margin-top:18px;">Free for 14 days · No credit card · macOS, Windows, iOS &amp; web</div>
+
+      <!-- app preview -->
+      <div onClick="{{ goLogin }}" style="max-width:1120px;margin:58px auto -1px;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -2px 0 rgba(15,17,21,.04),0 50px 90px -40px rgba(15,17,21,.45);border:1px solid rgba(15,17,21,.1);border-bottom:none;background:#fff;text-align:left;cursor:pointer;">
+        <div style="display:flex;align-items:center;gap:14px;padding:13px 18px;background:#F4F2EF;border-bottom:1px solid rgba(15,17,21,.06);">
+          <div style="display:flex;gap:7px;"><span style="width:12px;height:12px;border-radius:50%;background:#FF6B57;"></span><span style="width:12px;height:12px;border-radius:50%;background:#FFC24B;"></span><span style="width:12px;height:12px;border-radius:50%;background:#38C172;"></span></div>
+          <div style="flex:1;display:flex;justify-content:center;"><div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:8px;padding:5px 16px;font-size:13px;color:#7A7E87;display:flex;gap:8px;align-items:center;"><span style="color:#5A4BFF;">⌘K</span> Ask Qynbox anything…</div></div>
+        </div>
+        <div style="display:flex;height:480px;">
+          <div style="width:74px;background:#0F1115;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:6px;">
+            <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:20px;margin-bottom:14px;">Q</div>
+            <div style="width:44px;height:44px;border-radius:13px;background:rgba(90,75,255,.25);display:flex;align-items:center;justify-content:center;color:#fff;">✉</div>
+            <div style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#7B8090;">📅</div>
+            <div style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#7B8090;">✓</div>
+            <div style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#7B8090;">🎙</div>
+            <div style="margin-top:auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);"></div>
+          </div>
+          <div style="width:400px;border-right:1px solid rgba(15,17,21,.07);display:flex;flex-direction:column;">
+            <div style="padding:20px 22px 14px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;">Inbox <span style="color:#5A4BFF;font-size:15px;">3</span></div>
+              <div style="font-size:13px;background:#F1EFFE;color:#5A4BFF;font-weight:600;padding:4px 10px;border-radius:999px;">Important first</div>
+            </div>
+            <div style="overflow:hidden;">
+              <div style="padding:14px 22px;border-left:3px solid #5A4BFF;background:#F7F5FF;display:flex;gap:13px;">
+                <div style="width:38px;height:38px;border-radius:50%;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">MR</div>
+                <div style="min-width:0;line-height:1.4;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:700;font-size:15px;">Maya Rivera</div><div style="font-size:12px;color:#9A9EA7;">9:42 AM</div></div><div style="font-weight:600;font-size:14px;margin-top:1px;">Q3 board deck — final review 🚀</div><div style="font-size:13px;color:#7A7E87;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Sending the revised numbers ahead of Thursday…</div></div>
+              </div>
+              <div style="padding:14px 22px;display:flex;gap:13px;">
+                <div style="width:38px;height:38px;border-radius:50%;background:#FF6B57;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">JC</div>
+                <div style="min-width:0;line-height:1.4;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:600;font-size:15px;">James Chen</div><div style="font-size:12px;color:#9A9EA7;">9:15 AM</div></div><div style="font-weight:500;font-size:14px;margin-top:1px;">Re: Contract redlines</div><div style="font-size:13px;color:#7A7E87;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Legal signed off. One small change on page 4…</div></div>
+              </div>
+              <div style="padding:14px 22px;display:flex;gap:13px;">
+                <div style="width:38px;height:38px;border-radius:50%;background:#38C172;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">AT</div>
+                <div style="min-width:0;line-height:1.4;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:600;font-size:15px;">Aria Thompson</div><div style="font-size:12px;color:#9A9EA7;">8:50 AM</div></div><div style="font-weight:500;font-size:14px;margin-top:1px;">Lunch next week?</div><div style="font-size:13px;color:#7A7E87;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Would love to catch up — Tuesday or Wed?</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1;background:linear-gradient(180deg,#FBFAFF,#fff);display:flex;flex-direction:column;padding:22px;gap:14px;">
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:18px;">Today · Tue, Jun 11</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:2px;">10:00</div><div style="flex:1;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:9px;padding:10px 13px;"><div style="font-weight:600;font-size:14px;">Board prep w/ Maya</div><div style="font-size:12px;color:#5A4BFF;">30 min · Zoom</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:2px;">13:00</div><div style="flex:1;background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:9px;padding:10px 13px;"><div style="font-weight:600;font-size:14px;">Lunch — Aria</div><div style="font-size:12px;color:#FF6B57;">Tartine, 12th St</div></div></div>
+            <div style="margin-top:auto;background:#0F1115;border-radius:16px;padding:16px;color:#fff;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="position:relative;width:42px;height:42px;flex-shrink:0;">
+                  <div style="position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);animation:qb-pulse 2.2s ease-in-out infinite;"></div>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:3px;height:26px;">
+                  <span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span>
+                  <span style="width:3px;height:100%;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .15s;"></span>
+                  <span style="width:3px;height:100%;background:#FF6B57;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .3s;"></span>
+                  <span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .45s;"></span>
+                </div>
+              </div>
+              <div style="font-size:13px;color:#B9BDC7;margin-top:12px;">“Reply to Maya, move my 3:30 to tomorrow, and add <span style="color:#fff;">‘finish deck’</span> to today.”</div>
+              <div style="font-size:12px;color:#8A6BFF;margin-top:6px;font-weight:600;">✓ Done — 3 actions completed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- trust bar -->
+    <div style="background:#0F1115;padding:30px 48px;display:flex;align-items:center;justify-content:center;gap:46px;flex-wrap:wrap;">
+      <span style="color:#7B8090;font-size:14px;font-weight:600;">Trusted by fast-moving teams at</span>
+      <div style="display:flex;gap:40px;align-items:center;color:#E6E7EA;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;opacity:.85;">
+        <span>Northwind</span><span>Lumen</span><span>Vertex</span><span style="font-style:italic;">forma</span><span>Cobalt</span><span>Halcyon</span>
+      </div>
+    </div>
+
+    <!-- FEATURE: voice -->
+    <div data-sec="features" style="padding:104px 48px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1240px;margin:0 auto;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#5A4BFF;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;">🎙 Qynbox voice</div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:46px;line-height:1.06;letter-spacing:-.03em;margin:16px 0 0;">Just say it.<br>Consider it done.</h2>
+        <p style="font-size:18px;line-height:1.6;color:#4A4E58;margin:18px 0 0;max-width:460px;">Your hands-free chief of staff. Draft replies, reschedule meetings, capture tasks and search everything — out loud, in plain language. Qynbox understands context across your whole workspace.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:28px;">
+          <div style="display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;"><span style="width:26px;height:26px;border-radius:8px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span> Natural multi-step commands</div>
+          <div style="display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;"><span style="width:26px;height:26px;border-radius:8px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span> Reads &amp; summarizes your inbox aloud</div>
+          <div style="display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;"><span style="width:26px;height:26px;border-radius:8px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span> Private by default — runs on-device</div>
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#15171E,#0B0C12);border-radius:24px;padding:40px;position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 40px 80px -30px rgba(15,17,21,.6);">
+        <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.5),transparent 70%);top:-60px;right:-60px;filter:blur(10px);"></div>
+        <div style="position:relative;width:150px;height:150px;">
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.5);animation:qb-ring 2.6s ease-out infinite;"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.5);animation:qb-ring 2.6s ease-out infinite 1.3s;"></div>
+          <div style="position:absolute;inset:22px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 50px rgba(90,75,255,.7);animation:qb-pulse 2.6s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:42px;">🎙</div>
+        </div>
+        <div style="margin-top:38px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 20px;color:#fff;max-width:340px;text-align:center;">
+          <div style="font-size:12px;color:#8A6BFF;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Listening</div>
+          <div style="font-size:16px;margin-top:8px;line-height:1.4;">“Summarize unread from my team and<br>schedule focus time this afternoon.”<span style="display:inline-block;width:2px;height:17px;background:#fff;margin-left:2px;vertical-align:-3px;animation:qb-caret 1s step-end infinite;"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE: calendar + tasks -->
+    <div style="padding:0 48px 104px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1240px;margin:0 auto;">
+      <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:24px;padding:26px;box-shadow:0 30px 70px -40px rgba(15,17,21,.4);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">June 2026</div><div style="display:flex;gap:6px;"><span style="width:28px;height:28px;border-radius:8px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;color:#7A7E87;">‹</span><span style="width:28px;height:28px;border-radius:8px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;color:#7A7E87;">›</span></div></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px;color:#9A9EA7;font-weight:600;margin-bottom:6px;"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;">
+          <span style="padding:8px 0;color:#C3C6CD;">26</span><span style="padding:8px 0;color:#C3C6CD;">27</span><span style="padding:8px 0;color:#C3C6CD;">28</span><span style="padding:8px 0;color:#C3C6CD;">29</span><span style="padding:8px 0;color:#C3C6CD;">30</span><span style="padding:8px 0;color:#C3C6CD;">31</span><span style="padding:8px 0;">1</span>
+          <span style="padding:8px 0;">2</span><span style="padding:8px 0;">3</span><span style="padding:8px 0;">4</span><span style="padding:8px 0;">5</span><span style="padding:8px 0;">6</span><span style="padding:8px 0;color:#C3C6CD;">7</span><span style="padding:8px 0;color:#C3C6CD;">8</span>
+          <span style="padding:8px 0;">9</span><span style="padding:8px 0;">10</span><span style="padding:8px 0;background:#5A4BFF;color:#fff;border-radius:9px;font-weight:700;">11</span><span style="padding:8px 0;position:relative;">12<span style="position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#FF6B57;"></span></span><span style="padding:8px 0;">13</span><span style="padding:8px 0;color:#C3C6CD;">14</span><span style="padding:8px 0;color:#C3C6CD;">15</span>
+          <span style="padding:8px 0;">16</span><span style="padding:8px 0;">17</span><span style="padding:8px 0;">18</span><span style="padding:8px 0;">19</span><span style="padding:8px 0;">20</span><span style="padding:8px 0;color:#C3C6CD;">21</span><span style="padding:8px 0;color:#C3C6CD;">22</span>
+        </div>
+        <div style="margin-top:16px;border-top:1px solid rgba(15,17,21,.07);padding-top:14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:10px;align-items:center;font-size:14px;"><span style="width:9px;height:9px;border-radius:3px;background:#5A4BFF;"></span> Board prep w/ Maya · 10:00</div>
+          <div style="display:flex;gap:10px;align-items:center;font-size:14px;"><span style="width:9px;height:9px;border-radius:3px;background:#FF6B57;"></span> Lunch — Aria · 13:00</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#FF6B57;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;">📅 calendar + ✓ tasks</div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:46px;line-height:1.06;letter-spacing:-.03em;margin:16px 0 0;">Your whole day,<br>one calm view.</h2>
+        <p style="font-size:18px;line-height:1.6;color:#4A4E58;margin:18px 0 0;max-width:460px;">Email, meetings and to-dos live side by side. Turn any message into a task or event in one keystroke. Qynbox auto-blocks focus time and protects it from the chaos.</p>
+        <div style="display:flex;gap:14px;margin-top:28px;">
+          <div style="flex:1;background:#F7F5FF;border-radius:16px;padding:18px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:30px;color:#5A4BFF;">2.4h</div><div style="font-size:14px;color:#4A4E58;margin-top:2px;">focus time saved daily</div></div>
+          <div style="flex:1;background:#FFF1ED;border-radius:16px;padding:18px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:30px;color:#FF6B57;">0</div><div style="font-size:14px;color:#4A4E58;margin-top:2px;">double-bookings, ever</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- speed cards -->
+    <div style="background:#F4F2EF;padding:96px 48px;">
+      <div style="max-width:1240px;margin:0 auto;text-align:center;">
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.03em;margin:0;">Built for speed. Designed to disappear.</h2>
+        <p style="font-size:18px;color:#4A4E58;margin:14px auto 0;max-width:560px;">Every interaction is a keystroke away. Qynbox stays out of your way so you can move at the speed of thought.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;text-align:left;">
+          <div style="background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:20px;padding:28px;">
+            <div style="width:46px;height:46px;border-radius:13px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:20px;">⌘</div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:18px;">Command bar</div>
+            <p style="font-size:15px;color:#5B606B;line-height:1.55;margin:8px 0 0;">Do anything in one shortcut — reply, snooze, schedule, search. ⌘K is your superpower.</p>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:20px;padding:28px;">
+            <div style="width:46px;height:46px;border-radius:13px;background:#FFF1ED;color:#FF6B57;display:flex;align-items:center;justify-content:center;font-size:20px;">✦</div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:18px;">AI triage</div>
+            <p style="font-size:15px;color:#5B606B;line-height:1.55;margin:8px 0 0;">Qynbox sorts what matters, drafts replies in your voice, and snoozes the noise automatically.</p>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:20px;padding:28px;">
+            <div style="width:46px;height:46px;border-radius:13px;background:#E9F8EF;color:#38C172;display:flex;align-items:center;justify-content:center;font-size:20px;">⚡</div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:18px;">Instant everything</div>
+            <p style="font-size:15px;color:#5B606B;line-height:1.55;margin:8px 0 0;">Sub-100ms search across mail, events and tasks. No spinners. No waiting. Ever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- docs callout -->
+    <div data-sec="docs" style="padding:96px 48px;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#5A4BFF;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;">📖 docs &amp; guides</div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1.07;letter-spacing:-.03em;margin:16px 0 0;">Everything you need to master Qynbox.</h2>
+        <p style="font-size:18px;line-height:1.6;color:#4A4E58;margin:18px 0 0;max-width:440px;">Searchable docs, keyboard-shortcut reference, voice command library and step-by-step setup guides. Get productive in minutes.</p>
+        <span onClick="{{ goLogin }}" style="display:inline-flex;align-items:center;gap:9px;margin-top:26px;background:#0F1115;color:#fff;font-weight:600;font-size:16px;border-radius:999px;padding:14px 26px;cursor:pointer;" style-hover="background:#22231F;">Read the docs →</span>
+      </div>
+      <div style="background:#0F1115;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -36px rgba(15,17,21,.6);">
+        <div style="display:flex;height:300px;">
+          <div style="width:160px;background:rgba(255,255,255,.03);padding:20px 16px;font-size:13px;color:#9A9EA7;display:flex;flex-direction:column;gap:13px;border-right:1px solid rgba(255,255,255,.06);">
+            <div style="color:#fff;font-weight:700;">Getting started</div>
+            <div style="color:#8A6BFF;font-weight:600;">↳ Quick setup</div>
+            <div>↳ Connect mail</div>
+            <div style="color:#fff;font-weight:700;margin-top:6px;">Voice</div>
+            <div>↳ Commands</div>
+            <div>↳ Privacy</div>
+          </div>
+          <div style="flex:1;padding:24px 26px;color:#fff;">
+            <div style="font-size:12px;color:#8A6BFF;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Getting started</div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:24px;margin-top:8px;">Quick setup</div>
+            <p style="font-size:14px;color:#B9BDC7;line-height:1.6;margin:12px 0 0;">Connect your accounts and Qynbox imports mail, calendar and contacts in seconds — then triages your first inbox automatically.</p>
+            <div style="margin-top:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:13px 15px;font-family:ui-monospace,monospace;font-size:13px;color:#8A6BFF;">⌘ K → “connect google workspace”</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div data-sec="pricing" style="background:#FBFAF8;padding:96px 48px;">
+      <div style="max-width:1120px;margin:0 auto;text-align:center;">
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:46px;letter-spacing:-.03em;margin:0;">Simple, calm pricing.</h2>
+        <p style="font-size:18px;color:#4A4E58;margin:14px auto 0;max-width:520px;">Start free. Upgrade when Qynbox is running your day. Cancel anytime.</p>
+        <div style="display:inline-flex;align-items:center;gap:4px;background:#F1EFFE;border-radius:999px;padding:5px;margin-top:28px;font-size:14px;font-weight:600;">
+          <span onClick="{{ setMonthly }}" style="padding:8px 20px;border-radius:999px;cursor:pointer;{{ monthlyTab }}">Monthly</span>
+          <span onClick="{{ setYearly }}" style="padding:8px 20px;border-radius:999px;cursor:pointer;{{ yearlyTab }}">Yearly <span style="color:#38C172;">−20%</span></span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;text-align:left;align-items:stretch;">
+          <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px;display:flex;flex-direction:column;">
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:20px;">Personal</div>
+            <div style="font-size:14px;color:#7A7E87;margin-top:4px;">For getting to inbox zero.</div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin:22px 0;"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.02em;">$0</span><span style="font-size:15px;color:#7A7E87;">/forever</span></div>
+            <div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:#4A4E58;flex:1;">
+              <div style="display:flex;gap:9px;"><span style="color:#5A4BFF;">✓</span> 1 mail account</div>
+              <div style="display:flex;gap:9px;"><span style="color:#5A4BFF;">✓</span> Calendar &amp; tasks</div>
+              <div style="display:flex;gap:9px;"><span style="color:#5A4BFF;">✓</span> 20 voice commands / day</div>
+            </div>
+            <span onClick="{{ goLogin }}" style="margin-top:24px;text-align:center;background:#fff;border:1px solid rgba(15,17,21,.14);font-weight:600;font-size:15px;border-radius:11px;padding:13px;cursor:pointer;" style-hover="border-color:rgba(15,17,21,.3);">Get started</span>
+          </div>
+          <div style="background:#0F1115;border:1px solid #0F1115;border-radius:22px;padding:32px;display:flex;flex-direction:column;position:relative;box-shadow:0 30px 70px -34px rgba(90,75,255,.7);transform:translateY(-10px);">
+            <span style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,#5A4BFF,#8A6BFF);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 14px;letter-spacing:.03em;">MOST POPULAR</span>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:20px;color:#fff;">Pro</div>
+            <div style="font-size:14px;color:#9EA2AC;margin-top:4px;">For executives who run on Qynbox.</div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin:22px 0;"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.02em;color:#fff;">{{ proPrice }}</span><span style="font-size:15px;color:#9EA2AC;">/{{ per }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:#C3C6CD;flex:1;">
+              <div style="display:flex;gap:9px;"><span style="color:#8A6BFF;">✓</span> Unlimited accounts</div>
+              <div style="display:flex;gap:9px;"><span style="color:#8A6BFF;">✓</span> Unlimited Qynbox Voice</div>
+              <div style="display:flex;gap:9px;"><span style="color:#8A6BFF;">✓</span> AI triage &amp; smart replies</div>
+              <div style="display:flex;gap:9px;"><span style="color:#8A6BFF;">✓</span> Auto focus-time blocking</div>
+            </div>
+            <span onClick="{{ goLogin }}" style="margin-top:24px;text-align:center;background:linear-gradient(120deg,#5A4BFF,#8A6BFF);color:#fff;font-weight:700;font-size:15px;border-radius:11px;padding:13px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(90,75,255,.8);" style-hover="filter:brightness(1.08);">Start free trial →</span>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px;display:flex;flex-direction:column;">
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:20px;">Team</div>
+            <div style="font-size:14px;color:#7A7E87;margin-top:4px;">For teams that move together.</div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin:22px 0;"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.02em;">{{ teamPrice }}</span><span style="font-size:15px;color:#7A7E87;">/{{ per }} · user</span></div>
+            <div style="display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:#4A4E58;flex:1;">
+              <div style="display:flex;gap:9px;"><span style="color:#5A4BFF;">✓</span> Everything in Pro</div>
+              <div style="display:flex;gap:9px;"><span style="color:#5A4BFF;">✓</span> Shared inboxes &amp; labels</div>
+              <div style="display:flex;gap:9px;"><span style="color:#5A4BFF;">✓</span> Admin &amp; SSO · SOC 2</div>
+            </div>
+            <span onClick="{{ goLogin }}" style="margin-top:24px;text-align:center;background:#fff;border:1px solid rgba(15,17,21,.14);font-weight:600;font-size:15px;border-radius:11px;padding:13px;cursor:pointer;" style-hover="border-color:rgba(15,17,21,.3);">Contact sales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- testimonial -->
+    <div style="background:linear-gradient(135deg,#EFEBFF,#FFF1ED);padding:90px 48px;text-align:center;">
+      <div style="max-width:880px;margin:0 auto;">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:34px;line-height:1.32;letter-spacing:-.02em;">“I get to inbox zero before my coffee's cold. Qynbox Voice plans my entire day while I walk to the office — it's the first tool that actually <span style="color:#5A4BFF;">gives me time back.</span>”</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:13px;margin-top:30px;"><div style="width:48px;height:48px;border-radius:50%;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">DK</div><div style="text-align:left;"><div style="font-weight:700;font-size:16px;">Devon Kerr</div><div style="font-size:14px;color:#5B606B;">COO, Northwind</div></div></div>
+      </div>
+    </div>
+
+    <!-- final CTA -->
+    <div style="background:#0B0C12;padding:104px 48px;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.4),transparent 70%);top:-180px;left:50%;transform:translateX(-50%);filter:blur(20px);"></div>
+      <div style="position:relative;">
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:58px;letter-spacing:-.03em;color:#fff;margin:0;line-height:1.05;">Take back your day.</h2>
+        <p style="font-size:19px;color:#9EA2AC;margin:18px auto 0;max-width:480px;">Join thousands of executives who run their work — and their inbox — from one calm command center.</p>
+        <div style="display:flex;gap:14px;justify-content:center;margin-top:34px;">
+          <span onClick="{{ goLogin }}" style="background:#5A4BFF;color:#fff;font-weight:600;font-size:17px;border-radius:999px;padding:16px 32px;box-shadow:0 16px 36px -12px rgba(90,75,255,.9);cursor:pointer;" style-hover="background:#4A39E0;">Start free trial →</span>
+          <span onClick="{{ goLogin }}" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:17px;border-radius:999px;padding:16px 30px;cursor:pointer;" style-hover="background:rgba(255,255,255,.16);">Book a demo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div style="background:#0B0C12;border-top:1px solid rgba(255,255,255,.07);padding:54px 48px;display:flex;justify-content:space-between;color:#8A8E98;font-size:14px;">
+      <div style="max-width:280px;">
+        <div style="display:flex;align-items:center;gap:9px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:20px;color:#fff;"><span style="width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;font-size:15px;">Q</span> Qynbox</div>
+        <p style="margin:14px 0 0;line-height:1.6;">The command center for your day. Email, calendar, tasks &amp; voice — beautifully fast.</p>
+      </div>
+      <div style="display:flex;gap:64px;">
+        <div style="display:flex;flex-direction:column;gap:11px;"><div style="color:#fff;font-weight:600;">Features</div><span onClick="{{ goFeatures }}" style="cursor:pointer;" style-hover="color:#fff;">Voice</span><span onClick="{{ goFeatures }}" style="cursor:pointer;" style-hover="color:#fff;">Calendar</span><span onClick="{{ goFeatures }}" style="cursor:pointer;" style-hover="color:#fff;">Tasks</span></div>
+        <div style="display:flex;flex-direction:column;gap:11px;"><div style="color:#fff;font-weight:600;">Resources</div><span onClick="{{ goDocs }}" style="cursor:pointer;" style-hover="color:#fff;">Docs</span><span onClick="{{ goDocs }}" style="cursor:pointer;" style-hover="color:#fff;">Shortcuts</span><span onClick="{{ goPricing }}" style="cursor:pointer;" style-hover="color:#fff;">Pricing</span></div>
+        <div style="display:flex;flex-direction:column;gap:11px;"><div style="color:#fff;font-weight:600;">Get started</div><span onClick="{{ goLogin }}" style="cursor:pointer;" style-hover="color:#fff;">Log in</span><span onClick="{{ goLogin }}" style="cursor:pointer;" style-hover="color:#fff;">Sign up</span></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== LOGIN ===================== -->
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;inset:0;display:flex;background:#07080C;overflow:hidden;">
+    <div style="position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.55),transparent 65%);top:-200px;left:-120px;filter:blur(50px);animation:qb-aurora 16s ease-in-out infinite;"></div>
+    <div style="position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,87,.4),transparent 65%);bottom:-200px;left:220px;filter:blur(50px);animation:qb-aurora 20s ease-in-out infinite 2s;"></div>
+    <!-- left -->
+    <div style="flex:1;position:relative;z-index:1;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;">
+      <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:11px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;color:#fff;cursor:pointer;"><span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 8px 22px -6px rgba(90,75,255,.8);">Q</span> Qynbox</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;">
+        <div style="position:relative;width:150px;height:150px;margin-bottom:34px;">
+          <div style="position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,#5A4BFF,#8A6BFF,#FF6B57,#38C1B4,#5A4BFF);filter:blur(22px);opacity:.5;animation:qb-spin 9s linear infinite;"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite;"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite 1.5s;"></div>
+          <div style="position:absolute;inset:30px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 50px rgba(90,75,255,.8);animation:qb-pulse 3s ease-in-out infinite;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:30px;">
+            <span style="width:4px;height:16px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:4px;height:26px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .12s;"></span><span style="width:4px;height:20px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .24s;"></span><span style="width:4px;height:28px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .36s;"></span>
+          </div>
+        </div>
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:48px;line-height:1.05;letter-spacing:-.03em;color:#fff;max-width:420px;">Welcome back to calm.</div>
+        <div style="font-size:17px;color:#9EA2AC;margin-top:16px;max-width:380px;line-height:1.55;">Your inbox is triaged, your day is planned, and Qynbox Voice is ready when you are.</div>
+      </div>
+      <div style="font-size:13px;color:#6B6F79;">Trusted by teams at Northwind · Lumen · forma · Cobalt</div>
+    </div>
+    <!-- form -->
+    <div style="width:560px;background:rgba(9,10,16,.82);border-left:1px solid rgba(255,255,255,.09);padding:64px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;">
+      <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:36px;color:#fff;letter-spacing:-.02em;">Log in</div>
+      <div style="font-size:15px;color:#9EA2AC;margin-top:8px;">New to Qynbox? <span onClick="{{ login }}" style="color:#8A6BFF;font-weight:600;cursor:pointer;">Create your workspace</span></div>
+      <div style="display:flex;gap:10px;margin-top:30px;">
+        <div onClick="{{ login }}" style="flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px;text-align:center;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;" style-hover="background:rgba(255,255,255,.12);"><span style="width:18px;height:18px;border-radius:50%;background:#fff;color:#0B0C12;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">G</span> Google</div>
+        <div onClick="{{ login }}" style="flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px;text-align:center;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;" style-hover="background:rgba(255,255,255,.12);"><span style="color:#5A4BFF;font-size:16px;">⊞</span> Microsoft</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin:24px 0;color:#6B6F79;font-size:13px;"><div style="flex:1;height:1px;background:rgba(255,255,255,.12);"></div> or continue with email <div style="flex:1;height:1px;background:rgba(255,255,255,.12);"></div></div>
+      <label style="font-size:13px;color:#9EA2AC;font-weight:600;">Work email</label>
+      <input type="email" value="{{ email }}" onChange="{{ onEmail }}" placeholder="you@company.com" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;margin-top:7px;color:#fff;font-size:15px;width:100%;" />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;"><label style="font-size:13px;color:#9EA2AC;font-weight:600;">Password</label><span style="color:#8A6BFF;font-weight:600;font-size:13px;cursor:pointer;">Forgot?</span></div>
+      <input type="password" value="{{ password }}" onChange="{{ onPass }}" placeholder="••••••••••" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;margin-top:7px;color:#fff;font-size:15px;width:100%;" />
+      <button onClick="{{ login }}" style="background:linear-gradient(120deg,#5A4BFF,#8A6BFF);color:#fff;font-weight:700;font-size:16px;border:none;border-radius:12px;padding:16px;margin-top:24px;box-shadow:0 14px 34px -10px rgba(90,75,255,.8);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;" style-hover="filter:brightness(1.08);">Log in <span>→</span></button>
+      <div style="text-align:center;font-size:12px;color:#6B6F79;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:7px;"><span style="color:#5CE49B;">🔒</span> End-to-end encrypted · SOC 2 Type II</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== APP ===================== -->
+  <sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;inset:0;display:flex;background:#FBFAF8;">
+
+    <!-- RAIL -->
+    <div style="width:88px;background:linear-gradient(180deg,#17181F,#0A0B10);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:7px;flex-shrink:0;">
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 24px -6px rgba(90,75,255,.9);">Q</div>
+      <div onClick="{{ openCompose }}" title="Compose" style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;margin:12px 0 16px;cursor:pointer;" style-hover="background:rgba(255,255,255,.16);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div onClick="{{ tabMail }}" title="Mail" style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;{{ mailRail }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 6Z"/><path d="M3 6h18M9 10l3 3 3-3"/></svg></div>
+      <div onClick="{{ tabCal }}" title="Calendar" style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;{{ calRail }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div>
+      <div onClick="{{ tabTasks }}" title="Tasks" style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;{{ taskRail }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg></div>
+      <div onClick="{{ tabVoice }}" title="Voice" style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;{{ voiceRail }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;align-items:center;">
+        <div onClick="{{ tabSettings }}" title="Settings" style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;{{ setRail }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></svg></div>
+        <div onClick="{{ logout }}" title="Log out" style="position:relative;width:40px;height:40px;cursor:pointer;"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">DK</div><span style="position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#38C172;border:2px solid #0A0B10;"></span></div>
+      </div>
+    </div>
+
+    <!-- ============ MAIL ============ -->
+    <sc-if value="{{ isMail }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;min-width:0;">
+      <!-- folders -->
+      <div style="width:220px;border-right:1px solid rgba(15,17,21,.07);padding:22px 16px;background:#FBFAF8;flex-shrink:0;">
+        <button onClick="{{ openCompose }}" style="width:100%;border:none;background:#5A4BFF;color:#fff;border-radius:11px;padding:11px;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 22px -8px rgba(90,75,255,.7);cursor:pointer;" style-hover="filter:brightness(1.08);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Compose</button>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#A0A4AD;margin:22px 0 10px;">Folders</div>
+        <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;background:#EFEBFF;color:#5A4BFF;font-weight:600;">📥 Inbox <span style="margin-left:auto;font-size:11px;background:#5A4BFF;color:#fff;border-radius:999px;padding:1px 7px;">{{ unreadCount }}</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">✦ Important</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">⏱ Snoozed</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">➤ Sent</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">✎ Drafts</div>
+        </div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#A0A4AD;margin:22px 0 10px;">Labels</div>
+        <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 11px;color:#4A4E58;"><span style="width:9px;height:9px;border-radius:3px;background:#5A4BFF;"></span> Leadership</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 11px;color:#4A4E58;"><span style="width:9px;height:9px;border-radius:3px;background:#FF6B57;"></span> Investors</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 11px;color:#4A4E58;"><span style="width:9px;height:9px;border-radius:3px;background:#38C172;"></span> Product</div>
+        </div>
+      </div>
+      <!-- list -->
+      <div style="width:380px;border-right:1px solid rgba(15,17,21,.07);display:flex;flex-direction:column;flex-shrink:0;">
+        <div style="padding:20px 22px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(15,17,21,.06);">
+          <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;">Inbox</div>
+          <div style="font-size:13px;color:#5A4BFF;font-weight:600;background:#F1EFFE;padding:4px 10px;border-radius:999px;">Important first</div>
+        </div>
+        <div style="overflow-y:auto;flex:1;">
+          <sc-for list="{{ emails }}" as="email" hint-placeholder-count="4">
+            <div onClick="{{ email.select }}" style="padding:14px 22px;border-bottom:1px solid rgba(15,17,21,.05);display:flex;gap:13px;cursor:pointer;{{ email.rowStyle }}">
+              <div style="width:38px;height:38px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;background:{{ email.color }};">{{ email.initials }}</div>
+              <div style="min-width:0;flex:1;line-height:1.4;">
+                <div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:{{ email.weight }};font-size:15px;">{{ email.from }}</div><div style="font-size:12px;color:#9A9EA7;">{{ email.time }}</div></div>
+                <div style="font-weight:{{ email.subjWeight }};font-size:14px;margin-top:1px;">{{ email.subject }}</div>
+                <div style="font-size:13px;color:#7A7E87;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ email.preview }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <!-- reading -->
+      <div style="flex:1;background:linear-gradient(180deg,#FBFAFF,#fff);display:flex;flex-direction:column;min-width:0;">
+        <div style="padding:24px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+          <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;line-height:1.15;">{{ selected.subject }}</div>
+          <div style="display:flex;gap:6px;flex-shrink:0;color:#7A7E87;">
+            <span title="Archive" style="width:34px;height:34px;border-radius:9px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;cursor:pointer;">▢</span>
+            <span title="Snooze" style="width:34px;height:34px;border-radius:9px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;cursor:pointer;">⏱</span>
+            <span title="Delete" style="width:34px;height:34px;border-radius:9px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;cursor:pointer;">🗑</span>
+          </div>
+        </div>
+        <div style="padding:16px 28px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(15,17,21,.06);">
+          <div style="width:42px;height:42px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;background:{{ selected.color }};">{{ selected.initials }}</div>
+          <div><div style="font-weight:700;font-size:15px;">{{ selected.from }}</div><div style="font-size:13px;color:#8A877F;">to me · {{ selected.time }}</div></div>
+        </div>
+        <div style="padding:24px 28px;font-size:15px;line-height:1.7;color:#22231F;white-space:pre-line;flex:1;overflow-y:auto;">{{ selected.body }}</div>
+        <div style="padding:16px 28px;border-top:1px solid rgba(15,17,21,.06);background:#FAFAF8;">
+          <div style="display:flex;gap:9px;margin-bottom:12px;"><span style="font-size:12px;color:#5A4BFF;font-weight:700;">✦ Qynbox suggests</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span onClick="{{ replySelected }}" style="border:1px solid #DAD2FF;color:#4A39E0;background:#fff;font-size:13px;border-radius:999px;padding:7px 14px;cursor:pointer;" style-hover="background:#F1EFFE;">👍 Sounds good — thanks!</span>
+            <span onClick="{{ replySelected }}" style="border:1px solid #DAD2FF;color:#4A39E0;background:#fff;font-size:13px;border-radius:999px;padding:7px 14px;cursor:pointer;" style-hover="background:#F1EFFE;">📆 Let's find a time</span>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button onClick="{{ replySelected }}" style="background:#5A4BFF;color:#fff;border:none;font-weight:600;font-size:14px;border-radius:10px;padding:11px 22px;cursor:pointer;display:flex;align-items:center;gap:8px;" style-hover="filter:brightness(1.08);">↩ Reply</button>
+            <button onClick="{{ replySelected }}" style="background:#fff;border:1px solid rgba(15,17,21,.14);font-weight:600;font-size:14px;border-radius:10px;padding:11px 20px;cursor:pointer;">Forward</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ CALENDAR ============ -->
+    <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border-bottom:1px solid rgba(15,17,21,.07);">
+        <div style="display:flex;align-items:center;gap:14px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;">Jun 9 – 13, 2026</div><span style="font-size:13px;color:#5A4BFF;font-weight:600;cursor:pointer;">Today</span></div>
+        <button onClick="{{ openCompose }}" style="display:none;"></button>
+        <div style="display:flex;align-items:center;gap:6px;background:#F1EFFE;border-radius:999px;padding:4px;font-size:13px;font-weight:600;"><span style="color:#5B606B;padding:6px 14px;">Day</span><span style="background:#fff;color:#0F1115;padding:6px 14px;border-radius:999px;box-shadow:0 2px 6px -2px rgba(0,0,0,.2);">Week</span><span style="color:#5B606B;padding:6px 14px;">Month</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:56px repeat(5,1fr);border-bottom:1px solid rgba(15,17,21,.07);">
+        <div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">MON</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">9</div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">TUE</div><div style="width:34px;height:34px;margin:2px auto 0;background:#5A4BFF;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:18px;">11</div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">WED</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">12</div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">THU</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">13</div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">FRI</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">14</div></div>
+      </div>
+      <div style="flex:1;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;display:grid;grid-template-columns:56px repeat(5,1fr);">
+          <div style="display:flex;flex-direction:column;font-size:11px;color:#9A9EA7;text-align:right;padding-right:8px;"><div style="flex:1;padding-top:2px;">8 AM</div><div style="flex:1;padding-top:2px;">10</div><div style="flex:1;padding-top:2px;">12 PM</div><div style="flex:1;padding-top:2px;">2</div><div style="flex:1;padding-top:2px;">4</div><div style="flex:1;padding-top:2px;">6</div></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);"></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);background:#FBFAFF;"></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);"></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);"></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);"></div>
+        </div>
+        <div style="position:absolute;left:56px;right:0;top:16.6%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:56px;right:0;top:33.3%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:56px;right:0;top:50%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:56px;right:0;top:66.6%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:56px;right:0;top:83.3%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:calc(56px + 1*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:11%;height:10%;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">Board prep · Maya</div><div style="font-size:11px;color:#5A4BFF;">10:00</div></div>
+        <div style="position:absolute;left:calc(56px + 1*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:33%;height:8%;background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">Lunch · Aria</div><div style="font-size:11px;color:#FF6B57;">1:00</div></div>
+        <div style="position:absolute;left:calc(56px + 1*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:50%;height:17%;background:repeating-linear-gradient(135deg,#E9F8EF,#E9F8EF 8px,#DDF3E5 8px,#DDF3E5 16px);border-left:3px solid #38C172;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;color:#1E7D3C;">Deep work</div><div style="font-size:11px;color:#1E7D3C;">Protected focus</div></div>
+        <div style="position:absolute;left:calc(56px + 3*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:41%;height:13%;background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">Investor call</div><div style="font-size:11px;color:#FF6B57;">2:00</div></div>
+        <div style="position:absolute;left:56px;right:0;top:26%;height:2px;background:#FF6B57;"><span style="position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#FF6B57;"></span></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ TASKS ============ -->
+    <sc-if value="{{ isTasks }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border-bottom:1px solid rgba(15,17,21,.07);">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:26px;">Tasks</div>
+        <div style="font-size:14px;color:#5B606B;font-weight:600;">{{ doneCount }} of {{ totalTasks }} done · {{ donePct }}</div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:24px 28px;">
+        <div style="max-width:680px;margin:0 auto;">
+          <div style="background:#F7F5FF;border-radius:11px;padding:12px 14px;margin-bottom:18px;"><div style="height:7px;border-radius:4px;background:#E6E3F8;overflow:hidden;"><div style="height:100%;background:linear-gradient(90deg,#5A4BFF,#8A6BFF);border-radius:4px;width:{{ donePct }};"></div></div></div>
+          <div style="display:flex;gap:10px;margin-bottom:16px;">
+            <input value="{{ newTask }}" onChange="{{ onNewTask }}" onKeyDown="{{ onTaskKey }}" placeholder="Add a task, or say &quot;remind me to…&quot;" style="flex:1;border:1.5px solid rgba(15,17,21,.14);border-radius:11px;padding:12px 15px;font-size:15px;background:#fff;" />
+            <button onClick="{{ addTask }}" style="background:#5A4BFF;color:#fff;border:none;font-weight:600;font-size:14px;border-radius:11px;padding:0 22px;cursor:pointer;" style-hover="filter:brightness(1.08);">Add</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ todos }}" as="todo" hint-placeholder-count="5">
+              <div onClick="{{ todo.toggle }}" style="display:flex;align-items:center;gap:13px;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;cursor:pointer;" style-hover="border-color:rgba(90,75,255,.4);">
+                <span style="width:22px;height:22px;border-radius:7px;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;{{ todo.boxStyle }}">✓</span>
+                <span style="font-size:15px;font-weight:500;flex:1;{{ todo.textStyle }}">{{ todo.text }}</span>
+                <sc-if value="{{ todo.due }}" hint-placeholder-val="">
+                  <span style="font-size:12px;background:#FFE6E1;color:#C7402E;padding:3px 9px;border-radius:6px;font-weight:600;flex-shrink:0;">{{ todo.due }}</span>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ VOICE ============ -->
+    <sc-if value="{{ isVoice }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;min-width:0;background:#07080C;position:relative;overflow:hidden;">
+      <div style="position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.4),transparent 65%);top:-160px;left:40%;filter:blur(50px);animation:qb-aurora 18s ease-in-out infinite;"></div>
+      <div style="flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;">
+        <sc-if value="{{ voiceListening }}" hint-placeholder-val="">
+          <div style="position:absolute;top:30px;left:34px;color:#8A6BFF;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#FF6B57;animation:qb-pulse 1.4s ease-in-out infinite;"></span> Listening</div>
+        </sc-if>
+        <div onClick="{{ startVoice }}" style="position:relative;width:200px;height:200px;cursor:pointer;">
+          <div style="position:absolute;inset:-28px;border-radius:50%;background:conic-gradient(from 0deg,#5A4BFF,#8A6BFF,#FF6B57,#38C1B4,#5A4BFF);filter:blur(24px);opacity:.55;animation:qb-spin 9s linear infinite;"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite;"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite 1.5s;"></div>
+          <div style="position:absolute;inset:36px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 70px rgba(90,75,255,.85);animation:qb-pulse 3s ease-in-out infinite;display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:42px;">
+            <span style="width:5px;height:18px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:5px;height:34px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .12s;"></span><span style="width:5px;height:24px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .24s;"></span><span style="width:5px;height:40px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .36s;"></span><span style="width:5px;height:22px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .48s;"></span>
+          </div>
+        </div>
+        <div style="margin-top:38px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:26px;color:#fff;text-align:center;letter-spacing:-.02em;max-width:600px;min-height:34px;">{{ voiceCaption }}</div>
+        <sc-if value="{{ voiceDone }}" hint-placeholder-val="">
+          <div style="display:flex;gap:14px;margin-top:30px;animation:qb-cardrise .5s ease-out;">
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;"><span style="width:34px;height:34px;border-radius:10px;background:rgba(56,193,114,.22);color:#5CE49B;display:flex;align-items:center;justify-content:center;">✓</span><div><div style="color:#fff;font-weight:600;font-size:14px;">3 replies drafted</div><div style="color:#8A8E98;font-size:12px;">ready to review</div></div></div>
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;"><span style="width:34px;height:34px;border-radius:10px;background:rgba(90,75,255,.25);color:#A99BFF;display:flex;align-items:center;justify-content:center;">📅</span><div><div style="color:#fff;font-weight:600;font-size:14px;">Focus time blocked</div><div style="color:#8A8E98;font-size:12px;">9–11 AM tomorrow</div></div></div>
+          </div>
+        </sc-if>
+        <div onClick="{{ startVoice }}" style="margin-top:34px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:12px 24px;cursor:pointer;" style-hover="background:rgba(255,255,255,.16);">{{ voiceBtn }}</div>
+      </div>
+      <div style="width:280px;border-left:1px solid rgba(255,255,255,.08);background:rgba(10,11,16,.5);padding:28px 22px;position:relative;z-index:1;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A8E98;margin-bottom:14px;">Try saying</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div onClick="{{ startVoice }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 13px;color:#fff;font-size:13px;cursor:pointer;" style-hover="background:rgba(255,255,255,.12);">“Clear my afternoon”</div>
+          <div onClick="{{ startVoice }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 13px;color:#fff;font-size:13px;cursor:pointer;" style-hover="background:rgba(255,255,255,.12);">“What did James need?”</div>
+          <div onClick="{{ startVoice }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 13px;color:#fff;font-size:13px;cursor:pointer;" style-hover="background:rgba(255,255,255,.12);">“Draft a thank-you to Dana”</div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ SETTINGS ============ -->
+    <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;min-width:0;">
+      <div style="width:240px;border-right:1px solid rgba(15,17,21,.07);padding:24px 16px;background:#FBFAF8;flex-shrink:0;">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;padding:0 8px 18px;">Settings</div>
+        <div style="display:flex;flex-direction:column;gap:3px;font-size:14px;">
+          <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;">👤 Account</div>
+          <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;">✉ Inbox rules</div>
+          <div style="padding:10px 12px;border-radius:10px;background:#EFEBFF;color:#5A4BFF;font-weight:700;">🎙 Voice &amp; assistant</div>
+          <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;">📅 Calendar</div>
+          <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;">🔔 Notifications</div>
+          <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;">🔒 Privacy</div>
+          <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;">💳 Billing</div>
+        </div>
+      </div>
+      <div style="flex:1;padding:40px 48px;overflow-y:auto;">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.02em;">Voice &amp; assistant</div>
+        <p style="font-size:15px;color:#5B606B;margin:6px 0 0;">Choose how Qynbox Voice sounds, listens and acts on your behalf.</p>
+        <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A0A4AD;margin:30px 0 14px;">Assistant voice</div>
+        <div style="display:flex;gap:16px;max-width:620px;">
+          <div style="flex:1;border:2px solid #5A4BFF;background:#F7F5FF;border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);"></div><div><div style="font-weight:700;font-size:15px;">Nova</div><div style="font-size:13px;color:#5B606B;">Warm · neutral</div></div></div>
+          <div style="flex:1;border:1px solid rgba(15,17,21,.12);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);"></div><div><div style="font-weight:700;font-size:15px;">Atlas</div><div style="font-size:13px;color:#5B606B;">Deep · calm</div></div></div>
+          <div style="flex:1;border:1px solid rgba(15,17,21,.12);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;"><div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#38C1B4,#3BA8C1);"></div><div><div style="font-weight:700;font-size:15px;">Aria</div><div style="font-size:13px;color:#5B606B;">Bright · quick</div></div></div>
+        </div>
+        <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A0A4AD;margin:30px 0 14px;">Permissions</div>
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:620px;">
+          <div onClick="{{ toggleReadAloud }}" style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;cursor:pointer;"><div><div style="font-weight:600;font-size:15px;">Read inbox aloud</div><div style="font-size:13px;color:#7A7E87;">Summaries on demand</div></div><div style="width:44px;height:24px;border-radius:999px;position:relative;transition:background .2s;{{ readAloudSw }}"><span style="position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:all .2s;{{ readAloudKnob }}"></span></div></div>
+          <div onClick="{{ toggleDraft }}" style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;cursor:pointer;"><div><div style="font-weight:600;font-size:15px;">Draft replies</div><div style="font-size:13px;color:#7A7E87;">In your writing style</div></div><div style="width:44px;height:24px;border-radius:999px;position:relative;transition:background .2s;{{ draftSw }}"><span style="position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:all .2s;{{ draftKnob }}"></span></div></div>
+          <div onClick="{{ toggleAuto }}" style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;cursor:pointer;"><div><div style="font-weight:600;font-size:15px;">Auto-schedule focus time</div><div style="font-size:13px;color:#7A7E87;">Block deep work automatically</div></div><div style="width:44px;height:24px;border-radius:999px;position:relative;transition:background .2s;{{ autoSw }}"><span style="position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:all .2s;{{ autoKnob }}"></span></div></div>
+          <div onClick="{{ toggleConfirm }}" style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;cursor:pointer;"><div><div style="font-weight:600;font-size:15px;">Send without confirming</div><div style="font-size:13px;color:#7A7E87;">Skip the “are you sure?” step</div></div><div style="width:44px;height:24px;border-radius:999px;position:relative;transition:background .2s;{{ confirmSw }}"><span style="position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:all .2s;{{ confirmKnob }}"></span></div></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ COMPOSE MODAL ============ -->
+    <sc-if value="{{ composeOpen }}" hint-placeholder-val="">
+    <div style="position:absolute;right:28px;bottom:0;width:600px;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -10px 60px -12px rgba(15,17,21,.45);border:1px solid rgba(15,17,21,.1);border-bottom:none;overflow:hidden;z-index:20;animation:qb-cardrise .3s ease-out;">
+      <div style="background:#0F1115;color:#fff;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:15px;">New message</span>
+        <div style="display:flex;gap:16px;color:#9EA2AC;font-size:15px;"><span style="cursor:pointer;">▢</span><span onClick="{{ closeCompose }}" style="cursor:pointer;">✕</span></div>
+      </div>
+      <div style="padding:0 18px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(15,17,21,.07);"><span style="font-size:13px;color:#7A7E87;width:34px;">To</span><input value="{{ cTo }}" onChange="{{ onCTo }}" placeholder="Recipient" style="flex:1;border:none;font-size:14px;color:#22231F;" /><span style="font-size:13px;color:#7A7E87;cursor:pointer;">Cc · Bcc</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(15,17,21,.07);"><span style="font-size:13px;color:#7A7E87;width:34px;">Subject</span><input value="{{ cSubject }}" onChange="{{ onCSubject }}" placeholder="Subject" style="flex:1;border:none;font-size:15px;font-weight:600;color:#22231F;" /></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px;padding:9px 14px;border-bottom:1px solid rgba(15,17,21,.07);flex-wrap:wrap;color:#3A3E47;">
+        <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;cursor:pointer;">B</span>
+        <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:italic;font-size:14px;font-family:Georgia,serif;cursor:pointer;">I</span>
+        <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;text-decoration:underline;font-size:14px;cursor:pointer;">U</span>
+        <span style="width:1px;height:20px;background:rgba(15,17,21,.12);margin:0 3px;"></span>
+        <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+        <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>
+        <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;">📎</span>
+        <span style="margin-left:auto;display:flex;align-items:center;gap:6px;background:#EFEBFF;color:#5A4BFF;font-weight:600;font-size:12px;border-radius:8px;padding:5px 10px;cursor:pointer;">✦ Templates</span>
+      </div>
+      <textarea value="{{ cBody }}" onChange="{{ onCBody }}" placeholder="Write your message…" style="width:100%;border:none;padding:18px;min-height:120px;font-size:15px;line-height:1.6;color:#22231F;resize:none;"></textarea>
+      <div style="margin:0 18px;background:linear-gradient(120deg,#15171E,#0B0C12);border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:12px;">
+        <span style="display:flex;align-items:center;gap:7px;color:#A99BFF;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Voice</span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <span onClick="{{ aiDraft }}" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;border-radius:999px;padding:5px 12px;cursor:pointer;" style-hover="background:rgba(255,255,255,.18);">✦ Draft for me</span>
+          <span onClick="{{ aiShorten }}" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;border-radius:999px;padding:5px 12px;cursor:pointer;" style-hover="background:rgba(255,255,255,.18);">Make shorter</span>
+          <span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;border-radius:999px;padding:5px 12px;cursor:pointer;" style-hover="background:rgba(255,255,255,.18);">Change tone ▾</span>
+        </div>
+      </div>
+      <div style="padding:14px 18px 16px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button onClick="{{ send }}" style="background:#5A4BFF;color:#fff;border:none;font-weight:600;font-size:14px;border-radius:10px;padding:11px 24px;cursor:pointer;" style-hover="filter:brightness(1.08);">Send</button>
+          <span style="font-size:13px;color:#7A7E87;display:flex;align-items:center;gap:6px;cursor:pointer;">⏱ Schedule send</span>
+        </div>
+        <span onClick="{{ closeCompose }}" style="color:#7A7E87;font-size:16px;cursor:pointer;width:34px;height:34px;display:flex;align-items:center;justify-content:center;">🗑</span>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ TOAST ============ -->
+    <sc-if value="{{ hasToast }}" hint-placeholder-val="">
+    <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);background:#0F1115;color:#fff;font-weight:600;font-size:14px;border-radius:12px;padding:13px 22px;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);z-index:40;animation:qb-toastin .3s ease-out;display:flex;align-items:center;gap:10px;">{{ toast }}</div>
+    </sc-if>
+
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  scrollRef = React.createRef();
+  state = {
+    screen: 'landing',
+    billing: 'monthly',
+    tab: 'mail',
+    email: '',
+    password: '',
+    selectedId: 1,
+    composeOpen: false,
+    cTo: 'Maya Rivera',
+    cSubject: '',
+    cBody: '',
+    voice: 'idle',
+    newTask: '',
+    toast: null,
+    emails: [
+      { id:1, from:'Maya Rivera', initials:'MR', color:'#5A4BFF', time:'9:42 AM', subject:'Q3 board deck — final review', preview:"Sending the revised numbers ahead of Thursday's board meeting…", unread:true, body:"Hi Devon,\n\nSending the revised numbers ahead of Thursday's board meeting. The growth chart on slide 14 is the one I'd love your eyes on — I think the story is much stronger now.\n\nLet me know if anything looks off.\n\nThanks,\nMaya" },
+      { id:2, from:'James Chen', initials:'JC', color:'#FF6B57', time:'9:15 AM', subject:'Re: Contract redlines', preview:'Legal signed off. One small change on page 4…', unread:true, body:"Legal signed off on the contract. One small change on page 4 — we updated the liability cap to match what we discussed. Good to sign whenever you're ready." },
+      { id:3, from:'Aria Thompson', initials:'AT', color:'#38C172', time:'8:50 AM', subject:'Lunch next week?', preview:'Would love to catch up — Tuesday or Wednesday?', unread:true, body:"Hey! It's been too long. Would love to catch up — are you free Tuesday or Wednesday next week? Tartine on 12th if that works for you." },
+      { id:4, from:'Figma', initials:'F', color:'#9B8CFF', time:'Yesterday', subject:'3 people commented on Board Deck', preview:'Alex resolved "Spacing on hero"…', unread:false, body:'Alex, Sam and Priya left comments on Board Deck. Alex resolved "Spacing on hero". Open the file to see the rest.' }
+    ],
+    todos: [
+      { id:1, text:'Send agenda to Maya', done:true },
+      { id:2, text:'Finish board deck', done:false, due:'Due 2pm' },
+      { id:3, text:"Review James' redlines", done:false },
+      { id:4, text:'Confirm lunch w/ Aria', done:false },
+      { id:5, text:'Book flights — NYC', done:false }
+    ],
+    settings: { readAloud:true, draftReplies:true, autoSchedule:true, sendConfirm:false }
+  };
+
+  componentWillUnmount() { clearTimeout(this._vt); clearTimeout(this._tt); cancelAnimationFrame(this._sa); }
+
+  showToast(msg) {
+    clearTimeout(this._tt);
+    this.setState({ toast: msg });
+    this._tt = setTimeout(() => this.setState({ toast: null }), 2600);
+  }
+
+  startVoice() {
+    if (this.state.voice === 'listening') return;
+    this.setState({ voice: 'listening' });
+    clearTimeout(this._vt);
+    this._vt = setTimeout(() => this.setState({ voice: 'done' }), 2600);
+  }
+
+  send() {
+    const hadConfirm = this.state.settings.sendConfirm;
+    this.setState({ composeOpen:false, cSubject:'', cBody:'', cTo:'Maya Rivera' });
+    this.showToast('Message sent ✓');
+  }
+
+  renderVals() {
+    const s = this.state;
+    const tab = s.tab;
+    const railStyle = (k) => tab === k
+      ? 'background:linear-gradient(135deg,rgba(90,75,255,.35),rgba(138,107,255,.18));box-shadow:inset 0 0 0 1px rgba(138,107,255,.45);color:#fff;'
+      : 'color:#7E8390;';
+    const setTab = (k) => () => this.setState({ tab: k });
+
+    const emails = s.emails.map(e => ({
+      ...e,
+      rowStyle: e.id === s.selectedId ? 'border-left:3px solid #5A4BFF;background:#F7F5FF;' : 'border-left:3px solid transparent;',
+      weight: e.unread ? '700' : '600',
+      subjWeight: e.unread ? '600' : '500',
+      select: () => this.setState({
+        selectedId: e.id,
+        emails: this.state.emails.map(x => x.id === e.id ? { ...x, unread:false } : x)
+      })
+    }));
+    const selected = s.emails.find(e => e.id === s.selectedId) || s.emails[0];
+    const unreadCount = s.emails.filter(e => e.unread).length;
+
+    const todos = s.todos.map(t => ({
+      ...t,
+      toggle: () => this.setState({ todos: this.state.todos.map(x => x.id === t.id ? { ...x, done:!x.done } : x) }),
+      boxStyle: t.done ? 'background:#5A4BFF;border-color:#5A4BFF;color:#fff;' : 'border-color:#C3C6CD;color:transparent;',
+      textStyle: t.done ? 'text-decoration:line-through;color:#9A9EA7;' : 'color:#22231F;',
+      due: t.done ? '' : (t.due || '')
+    }));
+    const doneCount = s.todos.filter(t => t.done).length;
+    const total = s.todos.length;
+
+    const sw = (on) => on ? 'background:#5A4BFF;' : 'background:#D8DAE0;';
+    const knob = (on) => on ? 'right:3px;' : 'left:3px;';
+    const toggleSetting = (k) => () => this.setState({ settings: { ...this.state.settings, [k]: !this.state.settings[k] } });
+
+    const addTask = () => {
+      const v = this.state.newTask.trim();
+      if (!v) return;
+      this.setState({ newTask:'', todos:[ ...this.state.todos, { id:Date.now(), text:v, done:false } ] });
+      this.showToast('Task added ✓');
+    };
+
+    const voiceCaption = s.voice === 'listening' ? '“Catch me up and plan my morning.”'
+      : s.voice === 'done' ? 'Done — 2 actions completed ✓'
+      : 'Tap the orb to talk to Qynbox';
+    const voiceBtn = s.voice === 'listening' ? '● Listening…' : s.voice === 'done' ? '↺ Ask again' : '🎙 Start talking';
+
+    const smoothTo = (target) => {
+      const c = this.scrollRef.current;
+      if (!c) return;
+      cancelAnimationFrame(this._sa);
+      const start = c.scrollTop;
+      const dest = Math.max(0, Math.min(target, c.scrollHeight - c.clientHeight));
+      const dur = 480, t0 = performance.now();
+      const ease = (p) => 1 - Math.pow(1 - p, 3);
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        c.scrollTop = start + (dest - start) * ease(p);
+        if (p < 1) this._sa = requestAnimationFrame(step);
+      };
+      this._sa = requestAnimationFrame(step);
+    };
+    const scrollToSec = (sec) => () => {
+      const c = this.scrollRef.current;
+      if (!c) return;
+      const el = c.querySelector('[data-sec="' + sec + '"]');
+      if (el) smoothTo(el.offsetTop - 64);
+    };
+    const proPrice = s.billing === 'yearly' ? '$10' : '$12';
+    const teamPrice = s.billing === 'yearly' ? '$16' : '$20';
+    const per = s.billing === 'yearly' ? 'mo, billed yearly' : 'mo';
+    const tabOn = 'background:#fff;color:#0F1115;box-shadow:0 2px 6px -2px rgba(15,17,21,.25);';
+    const tabOff = 'color:#5B606B;';
+
+    return {
+      isLanding: s.screen === 'landing',
+      scrollRef: this.scrollRef,
+      goLogin: () => this.setState({ screen: 'login' }),
+      scrollTop: () => smoothTo(0),
+      goFeatures: scrollToSec('features'),
+      goDocs: scrollToSec('docs'),
+      goPricing: scrollToSec('pricing'),
+      setMonthly: () => this.setState({ billing: 'monthly' }),
+      setYearly: () => this.setState({ billing: 'yearly' }),
+      monthlyTab: s.billing === 'monthly' ? tabOn : tabOff,
+      yearlyTab: s.billing === 'yearly' ? tabOn : tabOff,
+      proPrice, teamPrice, per,
+      isLogin: s.screen === 'login',
+      isApp: s.screen === 'app',
+      isMail: tab === 'mail', isCalendar: tab === 'calendar', isTasks: tab === 'tasks', isVoice: tab === 'voice', isSettings: tab === 'settings',
+      mailRail: railStyle('mail'), calRail: railStyle('calendar'), taskRail: railStyle('tasks'), voiceRail: railStyle('voice'), setRail: railStyle('settings'),
+      tabMail: setTab('mail'), tabCal: setTab('calendar'), tabTasks: setTab('tasks'), tabVoice: setTab('voice'), tabSettings: setTab('settings'),
+      email: s.email, password: s.password,
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      onPass: (e) => this.setState({ password: e.target.value }),
+      login: () => this.setState({ screen:'app' }),
+      logout: () => this.setState({ screen:'landing', email:'', password:'', tab:'mail' }),
+      goHome: () => this.setState({ screen:'landing' }),
+      emails, selected, unreadCount,
+      todos, doneCount, totalTasks: total, donePct: Math.round(doneCount / total * 100) + '%',
+      newTask: s.newTask,
+      onNewTask: (e) => this.setState({ newTask: e.target.value }),
+      onTaskKey: (e) => { if (e.key === 'Enter') addTask(); },
+      addTask,
+      composeOpen: s.composeOpen,
+      openCompose: () => this.setState({ composeOpen:true }),
+      closeCompose: () => this.setState({ composeOpen:false }),
+      replySelected: () => this.setState({ composeOpen:true, cTo:selected.from, cSubject:'Re: '+selected.subject, cBody:'' }),
+      cTo: s.cTo, cSubject: s.cSubject, cBody: s.cBody,
+      onCTo: (e) => this.setState({ cTo: e.target.value }),
+      onCSubject: (e) => this.setState({ cSubject: e.target.value }),
+      onCBody: (e) => this.setState({ cBody: e.target.value }),
+      aiDraft: () => this.setState({ cBody: "Hi,\n\nThanks for the note — this looks great. I'll review the details and get back to you before end of day.\n\nBest,\nDevon" }),
+      aiShorten: () => this.setState({ cBody: this.state.cBody ? 'Thanks — looks great. Will review and reply by EOD.' : '' }),
+      send: () => this.send(),
+      voiceListening: s.voice === 'listening', voiceDone: s.voice === 'done',
+      voiceCaption, voiceBtn,
+      startVoice: () => this.startVoice(),
+      settings: s.settings,
+      readAloudSw: sw(s.settings.readAloud), readAloudKnob: knob(s.settings.readAloud), toggleReadAloud: toggleSetting('readAloud'),
+      draftSw: sw(s.settings.draftReplies), draftKnob: knob(s.settings.draftReplies), toggleDraft: toggleSetting('draftReplies'),
+      autoSw: sw(s.settings.autoSchedule), autoKnob: knob(s.settings.autoSchedule), toggleAuto: toggleSetting('autoSchedule'),
+      confirmSw: sw(s.settings.sendConfirm), confirmKnob: knob(s.settings.sendConfirm), toggleConfirm: toggleSetting('sendConfirm'),
+      toast: s.toast, hasToast: !!s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

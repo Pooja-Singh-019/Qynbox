@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  input{font-family:inherit;outline:none;}
+  ::selection{background:#06C6A9;color:#04201b;}
+  @keyframes qb-sheen{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(360%) skewX(-18deg)}}
+  @keyframes qb-fade{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}
+
+  html[data-qynbox-theme="dark"] [style*="background: rgb(238, 243, 245)"]{background:#07141B !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgb(255, 255, 255)"]{background:#0F2530 !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgba(255, 255, 255"]{background:rgba(16,37,48,.72) !important;}
+  html[data-qynbox-theme="dark"] [style*="linear-gradient(rgba(255, 255, 255"]{background:rgba(12,28,36,.85) !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(11, 20, 23)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(42, 54, 61)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(60, 72, 80)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(67, 82, 90)"]{color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(90, 102, 110)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(106, 119, 128)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(122, 133, 140)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(154, 164, 171)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(194, 201, 206)"]{color:#9FB8B6 !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(11, 20, 23"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(255, 255, 255"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] input,html[data-qynbox-theme="dark"] textarea,html[data-qynbox-theme="dark"] select{background:rgba(255,255,255,.05) !important;color:#EAF6F4 !important;border-color:rgba(120,154,164,.22) !important;caret-color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] input::placeholder,html[data-qynbox-theme="dark"] textarea::placeholder{color:#7F989D !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="light"]{display:none !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="dark"]{display:inline-flex !important;}
+</style>
+<script>
+(function(){
+  var KEY='qynboxUiTheme';
+  function read(){try{return localStorage.getItem(KEY)==='dark'?'dark':'light';}catch(e){return 'light';}}
+  function apply(t){var n=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-qynbox-theme',n);try{localStorage.setItem(KEY,n);}catch(e){}}
+  apply(read());
+  if(!window.__qbThemeBound){window.__qbThemeBound=true;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qynbox-theme-toggle]');if(!b)return;var cur=document.documentElement.getAttribute('data-qynbox-theme')==='dark'?'dark':'light';apply(cur==='dark'?'light':'dark');});}
+}());
+</script>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;position:relative;background:#EEF3F5;color:#0B1417;min-height:100vh;">
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;">
+    <div style="position:absolute;top:-220px;right:-120px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(46,139,255,.28),transparent 64%);filter:blur(54px);"></div>
+    <div style="position:absolute;top:-160px;left:-120px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.3),transparent 64%);filter:blur(48px);"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(120% 50% at 50% -10%, rgba(255,255,255,.5), transparent 55%);"></div>
+  </div>
+
+  <div style="position:relative;z-index:1;">
+
+    <!-- NAV -->
+    <div style="position:sticky;top:0;z-index:40;padding:16px 28px 0;">
+      <div style="max-width:1240px;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.48));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 48px -24px rgba(11,20,23,.5);border-radius:20px;padding:10px 12px 10px 16px;">
+        <div style="position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(6,198,169,.7),rgba(46,139,255,.7),transparent);"></div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;padding:4px 6px;">
+            <span style="position:relative;width:33px;height:33px;border-radius:11px;background:linear-gradient(135deg,#0BBF9E 0%,#2E8BFF 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -5px rgba(11,191,158,.85),0 1px 0 rgba(255,255,255,.5) inset;overflow:hidden;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+              <span style="position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:qb-sheen 6s ease-in-out infinite;"></span>
+            </span>Qynbox
+          </a>
+          <div style="width:1px;height:22px;background:linear-gradient(180deg,transparent,rgba(11,20,23,.16),transparent);margin:0 4px;"></div>
+          <div style="display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:500;color:#3C4850;">
+            <a href="Qynbox Features.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Features</a>
+            <a href="Qynbox Voice.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Voice</a>
+            <a href="Qynbox Pricing.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Pricing</a>
+            <a href="Qynbox Docs.dc.html" style="text-decoration:none;color:#0B1417;padding:8px 13px;border-radius:11px;background:rgba(255,255,255,.85);box-shadow:0 4px 14px -8px rgba(11,20,23,.4);font-weight:600;">Docs</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;">
+          <button type="button" data-qynbox-theme-toggle aria-label="Toggle theme" style="display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 15px;border:none;border-radius:12px;background:rgba(255,255,255,.58);box-shadow:0 14px 30px -20px rgba(11,20,23,.55),0 0 0 1px rgba(11,20,23,.12) inset;color:#0B1417;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .18s ease;" style-hover="transform:translateY(-1px);"><span data-theme-when="light" style="display:inline-flex;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>Dark</span><span data-theme-when="dark" style="display:none;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Light</span></button>
+          <a href="Qynbox Auth.dc.html" style="text-decoration:none;color:#2A363D;padding:11px 18px;border-radius:12px;border:1px solid rgba(11,20,23,.12);background:rgba(255,255,255,.5);white-space:nowrap;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.95);color:#0B1417;transform:translateY(-1px);">Log in</a>
+          <a href="Qynbox Auth.dc.html" style="text-decoration:none;background:linear-gradient(135deg,#0BBF9E 0%,#2E8BFF 100%);color:#fff;border-radius:12px;padding:12px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px -10px rgba(46,139,255,.7);white-space:nowrap;transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Get started <span style="display:flex;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);align-items:center;justify-content:center;font-size:12px;">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <div style="max-width:1180px;margin:0 auto;padding:54px 28px 0;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;color:#06A98E;text-transform:uppercase;">Documentation</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,4.4vw,48px);letter-spacing:-.035em;margin:10px 0 0;">Help &amp; guides</h1>
+    </div>
+
+    <!-- DOCS LAYOUT -->
+    <div style="max-width:1180px;margin:32px auto 0;padding:0 28px 40px;display:grid;grid-template-columns:262px 1fr;gap:36px;align-items:start;">
+      <!-- sidebar -->
+      <div style="position:sticky;top:96px;align-self:start;">
+        <div style="position:relative;margin-bottom:18px;">
+          <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9AA4AB;display:flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+          <input value="{{ query }}" onInput="{{ onQuery }}" placeholder="Search docs…" style="width:100%;background:rgba(255,255,255,.75);border:1px solid rgba(11,20,23,.12);border-radius:12px;padding:11px 14px 11px 38px;font-size:14px;color:#0B1417;" />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;max-height:70vh;overflow-y:auto;">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+            <div>
+              <div style="font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9AA4AB;padding:0 12px;margin-bottom:6px;">{{ g.name }}</div>
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+                  <div onClick="{{ it.select }}" style="font-size:14px;font-weight:{{ it.weight }};color:{{ it.color }};background:{{ it.bg }};border-radius:9px;padding:9px 12px;cursor:pointer;transition:all .15s ease;" style-hover="background:rgba(11,20,23,.04);">{{ it.title }}</div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:13.5px;color:#9AA4AB;padding:8px 12px;">No matches. Try another term.</div>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- content -->
+      <div style="background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 30px 70px -44px rgba(11,40,60,.5);padding:44px 48px;min-height:560px;">
+        <div style="font-size:13px;color:#7A858C;display:flex;gap:8px;align-items:center;">{{ current.group }} <span style="color:#C3C6CD;">›</span> <span style="color:#06A98E;font-weight:600;">{{ current.title }}</span></div>
+        <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,40px);letter-spacing:-.03em;margin:12px 0 0;line-height:1.1;">{{ current.title }}</h1>
+        <p style="font-size:18px;line-height:1.6;color:#43525A;margin:14px 0 0;max-width:640px;">{{ current.summary }}</p>
+        <div style="height:1px;background:rgba(11,20,23,.08);margin:28px 0;"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;animation:qb-fade .3s ease;">
+          <sc-for list="{{ current.blocks }}" as="b" hint-placeholder-count="4">
+            <div>
+              <sc-if value="{{ b.h }}" hint-placeholder-val="{{ false }}"><h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;margin:22px 0 0;">{{ b.h }}</h2></sc-if>
+              <sc-if value="{{ b.p }}" hint-placeholder-val="{{ true }}"><p style="font-size:15.5px;line-height:1.7;color:#3C4850;margin:12px 0 0;max-width:640px;">{{ b.p }}</p></sc-if>
+              <sc-if value="{{ b.code }}" hint-placeholder-val="{{ false }}"><div style="margin:16px 0 0;background:#0B1417;border-radius:12px;padding:14px 18px;font-family:'Space Mono',monospace;font-size:13.5px;color:#9FE8DC;max-width:640px;"><span style="color:#5E8B8B;">⌘K</span> {{ b.code }}</div></sc-if>
+              <sc-if value="{{ b.tip }}" hint-placeholder-val="{{ false }}"><div style="margin:16px 0 0;background:rgba(6,198,158,.1);border:1px solid rgba(6,198,158,.25);border-radius:12px;padding:13px 16px;font-size:14.5px;color:#0B6E5E;max-width:640px;display:flex;gap:10px;"><span style="font-weight:700;">Tip</span><span style="color:#2A4D47;">{{ b.tip }}</span></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- prev / next -->
+        <div style="display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;">
+          <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ true }}">
+            <div onClick="{{ goPrev }}" style="flex:1;min-width:200px;border:1px solid rgba(11,20,23,.1);border-radius:14px;padding:14px 18px;cursor:pointer;transition:all .15s ease;" style-hover="background:rgba(11,20,23,.03);border-color:rgba(11,20,23,.18);">
+              <div style="font-family:'Space Mono',monospace;font-size:11px;color:#9AA4AB;letter-spacing:.06em;">← PREVIOUS</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;margin-top:4px;">{{ prevTitle }}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+            <div onClick="{{ goNext }}" style="flex:1;min-width:200px;border:1px solid rgba(11,20,23,.1);border-radius:14px;padding:14px 18px;cursor:pointer;text-align:right;transition:all .15s ease;" style-hover="background:rgba(11,20,23,.03);border-color:rgba(11,20,23,.18);">
+              <div style="font-family:'Space Mono',monospace;font-size:11px;color:#9AA4AB;letter-spacing:.06em;">NEXT →</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;margin-top:4px;">{{ nextTitle }}</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="max-width:1240px;margin:40px auto 0;padding:40px 28px 56px;border-top:1px solid rgba(11,20,23,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px 24px;">
+      <div>
+        <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;"><span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#06C6A9,#2E8BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;">Q</span>Qynbox</a>
+        <p style="font-size:14px;color:#6A7780;line-height:1.55;margin:14px 0 0;max-width:260px;">The luminous workspace that runs your day — email, calendar, tasks, and voice in one.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Product</div><a href="Qynbox Features.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Features</a><a href="Qynbox Voice.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Voice</a><a href="Qynbox Pricing.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Pricing</a><a href="Qynbox Changelog.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Changelog</a></div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Company</div><a href="Qynbox About.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">About</a><a href="Qynbox Careers.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Careers</a><a href="Qynbox Blog.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Blog</a><a href="Qynbox Contact.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Contact</a></div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Legal</div><a href="Qynbox Privacy.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Privacy</a><a href="Qynbox Terms.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Terms</a><a href="Qynbox Security.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Security</a><a href="Qynbox Status.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Status</a></div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 28px 40px;font-family:'Space Mono',monospace;font-size:11.5px;color:#9AA4AB;letter-spacing:.03em;">© 2026 QYNBOX — ALL SYSTEMS NOMINAL</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: 'intro', query: '' };
+
+  articles = [
+    { id:'intro', group:'Getting started', title:'Welcome to Qynbox', summary:'Qynbox brings email, calendar, tasks and a voice assistant into one calm, blazing-fast workspace. Here’s how it all fits together.',
+      blocks:[
+        { p:'Qynbox is built around a single idea: the loop between your messages, your schedule and your to-dos should close itself. Instead of switching between four apps, you stay in one workspace that understands all of them at once.' },
+        { h:'The four pillars', p:'Triage keeps your inbox clean, Plan builds your day automatically, Do turns conversations into action, and Ask lets you run all of it by voice.' },
+        { tip:'New here? Start with Quick setup — most people are fully connected in under three minutes.' }
+      ]},
+    { id:'quick-setup', group:'Getting started', title:'Quick setup', summary:'Connect your accounts and Qynbox imports mail, calendar and contacts in seconds — then triages your first inbox automatically.',
+      blocks:[
+        { h:'1. Sign in', p:'Download Qynbox for macOS, Windows or iOS, or open it in your browser. Sign in with Google or Microsoft in one tap.' },
+        { h:'2. Connect your accounts', p:'Add as many mail and calendar accounts as you like. Qynbox unifies them into one inbox and one schedule while keeping each account’s identity intact.', code:'connect google workspace' },
+        { h:'3. Let it triage', p:'Within a minute, your first inbox is sorted: important threads up top, newsletters bundled, noise archived.' }
+      ]},
+    { id:'connect-mail', group:'Getting started', title:'Connect your mail', summary:'Qynbox supports Gmail, Google Workspace, Outlook and any IMAP provider. Connect multiple accounts and switch instantly.',
+      blocks:[
+        { p:'Open Settings → Accounts and choose your provider. Qynbox uses OAuth, so your password is never stored. You can revoke access at any time from your provider’s security settings.' },
+        { h:'Multiple accounts', p:'Add work and personal accounts side by side. A unified inbox shows everything together, or filter to one account with a single click.' }
+      ]},
+    { id:'commands', group:'Voice', title:'Voice commands', summary:'Talk to Qynbox naturally. It acts across email, calendar and tasks at once — no menus, no exact phrasing required.',
+      blocks:[
+        { h:'Getting started', p:'Tap the orb in the command bar or say “Hey Qynbox”, then speak a full sentence. Qynbox shows what it’s about to do before it acts.', code:'clear my afternoon and prep the board deck' },
+        { h:'What you can say', p:'Reschedule meetings, draft and send replies, capture tasks, find files and summarize threads — alone or chained together in one request.' },
+        { tip:'Qynbox understands context. “Reply that I’ll review by Friday” knows which thread you’re looking at.' }
+      ]},
+    { id:'voice-privacy', group:'Voice', title:'Voice & privacy', summary:'Voice is processed securely, never used to train models, and fully under your control.',
+      blocks:[
+        { p:'Audio is transcribed securely and discarded after processing unless you opt in to keep a history. Nothing you say is used to train models.' },
+        { h:'Your controls', p:'Review, edit or delete any command from the Voice history. Turn voice off entirely in Settings → Voice — the rest of Qynbox keeps working exactly the same.' }
+      ]},
+    { id:'shortcuts', group:'Productivity', title:'Keyboard shortcuts', summary:'Qynbox is built for the keyboard. Here are the moves that save the most time.',
+      blocks:[
+        { h:'The command bar', p:'Press ⌘K (Ctrl+K on Windows) anywhere to search mail, files, events and people, or run any command by typing it.', code:'snooze until monday 9am' },
+        { h:'Essentials', p:'C to compose, E to archive, R to reply, T to turn a message into a task, and J / K to move through your inbox. Press ? anytime to see the full list.' }
+      ]},
+    { id:'triage', group:'Productivity', title:'How triage works', summary:'Qynbox learns what matters to you and keeps your inbox sorted before you open it.',
+      blocks:[
+        { p:'Every incoming message is scored for importance based on your relationships, past behavior and the content of the thread. Important mail rises; routine updates are summarized; noise is bundled or archived.' },
+        { h:'Teaching it', p:'Move a message and Qynbox learns. Within a few days, triage adapts to your real priorities — no rules to configure.' }
+      ]},
+    { id:'billing', group:'Account', title:'Billing & plans', summary:'Manage your subscription, switch billing periods and update seats — all prorated automatically.',
+      blocks:[
+        { h:'Changing plans', p:'Upgrade, downgrade or switch between monthly and yearly billing anytime from Settings → Billing. Changes are prorated, so you only pay for what you use.' },
+        { h:'Teams', p:'Team plans are billed per active seat. Add or remove teammates whenever you like and we’ll adjust your next invoice.' },
+        { tip:'See current prices and compare every feature on the Pricing page.' }
+      ]},
+    { id:'sso', group:'Account', title:'SSO & admin', summary:'Available on Team plans: single sign-on, centralized admin and usage analytics.',
+      blocks:[
+        { p:'Connect Okta, Google or Azure AD for one-click SSO across your organization. Admins can provision and de-provision members, enforce policies and view adoption analytics from the admin console.' }
+      ]}
+  ];
+
+  renderVals() {
+    const q = this.state.query.trim().toLowerCase();
+    const filtered = this.articles.filter(a => !q || a.title.toLowerCase().includes(q) || a.group.toLowerCase().includes(q));
+    const order = ['Getting started','Voice','Productivity','Account'];
+    const groups = order.map(name => ({
+      name,
+      items: filtered.filter(a => a.group === name).map(a => {
+        const active = a.id === this.state.active;
+        return {
+          id: a.id, title: a.title,
+          active,
+          weight: active ? '700' : '500',
+          color: active ? '#06A98E' : '#3C4850',
+          bg: active ? 'rgba(6,198,158,.12)' : 'transparent',
+          select: () => this.setState({ active: a.id })
+        };
+      })
+    })).filter(g => g.items.length);
+
+    const idx = this.articles.findIndex(a => a.id === this.state.active);
+    const current = this.articles[idx];
+    const prev = this.articles[idx - 1];
+    const next = this.articles[idx + 1];
+
+    return {
+      query: this.state.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      groups,
+      noResults: groups.length === 0,
+      current: {
+        group: current.group,
+        title: current.title,
+        summary: current.summary,
+        blocks: current.blocks.map(b => ({ h: b.h || '', p: b.p || '', code: b.code || '', tip: b.tip || '' }))
+      },
+      hasPrev: !!prev,
+      hasNext: !!next,
+      prevTitle: prev ? prev.title : '',
+      nextTitle: next ? next.title : '',
+      goPrev: () => { if (prev) { this.setState({ active: prev.id }); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      goNext: () => { if (next) { this.setState({ active: next.id }); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

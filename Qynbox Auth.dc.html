@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  input{font-family:inherit;outline:none;}
+  ::selection{background:#06C6A9;color:#04201b;}
+  @keyframes qa-aurora{0%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-40px) scale(1.18)}66%{transform:translate(-40px,46px) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes qa-aurora2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,-30px) scale(1.22)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes qa-sheen{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(360%) skewX(-18deg)}}
+  @keyframes qa-ring{0%{transform:scale(.6);opacity:.55}100%{transform:scale(2.2);opacity:0}}
+  @keyframes qa-rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes qa-risein{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes qa-spin{to{transform:rotate(360deg)}}
+  @keyframes qa-orbit{to{transform:rotate(360deg)}}
+  @keyframes qa-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+  @keyframes qa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+  html[data-qynbox-theme="dark"] [style*="background: rgb(238, 243, 245)"]{background:#07141B !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgb(255, 255, 255)"]{background:#0F2530 !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgba(255, 255, 255"]{background:rgba(16,37,48,.72) !important;}
+  html[data-qynbox-theme="dark"] [style*="linear-gradient(rgba(255, 255, 255"]{background:rgba(12,28,36,.85) !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(11, 20, 23)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(42, 54, 61)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(60, 72, 80)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(67, 82, 90)"]{color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(90, 102, 110)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(106, 119, 128)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(122, 133, 140)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(154, 164, 171)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(194, 201, 206)"]{color:#9FB8B6 !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(11, 20, 23"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(255, 255, 255"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] input,html[data-qynbox-theme="dark"] textarea,html[data-qynbox-theme="dark"] select{background:rgba(255,255,255,.05) !important;color:#EAF6F4 !important;border-color:rgba(120,154,164,.22) !important;caret-color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] input::placeholder,html[data-qynbox-theme="dark"] textarea::placeholder{color:#7F989D !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="light"]{display:none !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="dark"]{display:inline-flex !important;}
+</style>
+<script>
+(function(){
+  var KEY='qynboxUiTheme';
+  function read(){try{return localStorage.getItem(KEY)==='dark'?'dark':'light';}catch(e){return 'light';}}
+  function apply(t){var n=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-qynbox-theme',n);try{localStorage.setItem(KEY,n);}catch(e){}}
+  apply(read());
+  if(!window.__qbThemeBound){window.__qbThemeBound=true;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qynbox-theme-toggle]');if(!b)return;var cur=document.documentElement.getAttribute('data-qynbox-theme')==='dark'?'dark':'light';apply(cur==='dark'?'light':'dark');});}
+}());
+</script>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;min-height:100vh;display:grid;grid-template-columns:.92fr 1.08fr;background:#EEF3F5;color:#0B1417;overflow:hidden;">
+<button type="button" data-qynbox-theme-toggle aria-label="Toggle theme" style="position:fixed;top:22px;right:26px;z-index:120;display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 15px;border:none;border-radius:12px;background:rgba(255,255,255,.58);box-shadow:0 14px 30px -20px rgba(11,20,23,.55),0 0 0 1px rgba(11,20,23,.12) inset;color:#0B1417;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .18s ease;" style-hover="transform:translateY(-1px);"><span data-theme-when="light" style="display:inline-flex;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>Dark</span><span data-theme-when="dark" style="display:none;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Light</span></button>
+
+  <!-- ===================== BRAND SIDE ===================== -->
+  <div style="position:relative;overflow:hidden;background:linear-gradient(150deg,#07141B 0%,#0C2A36 55%,#091F2A 100%);color:#EAF6F4;padding:46px 52px;display:flex;flex-direction:column;">
+
+    <!-- aurora -->
+    <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+      <div style="position:absolute;top:-160px;left:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.5),transparent 64%);filter:blur(36px);animation:qa-aurora 22s ease-in-out infinite;"></div>
+      <div style="position:absolute;bottom:-200px;right:-140px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(46,139,255,.42),transparent 64%);filter:blur(44px);animation:qa-aurora2 26s ease-in-out infinite;"></div>
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.4px);background-size:24px 24px;mask-image:radial-gradient(circle at 28% 32%,#000,transparent 82%);-webkit-mask-image:radial-gradient(circle at 28% 32%,#000,transparent 82%);"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(135% 95% at 18% -5%,rgba(255,255,255,.07),transparent 52%);"></div>
+    </div>
+
+    <!-- brand mark -->
+    <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:inherit;position:relative;display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;animation:qa-rise .7s cubic-bezier(.2,.7,.2,1) both;width:fit-content;">
+      <span style="position:relative;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#0BBF9E,#2E8BFF);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -5px rgba(11,191,158,.85),0 1px 0 rgba(255,255,255,.5) inset;overflow:hidden;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+        <span style="position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:qa-sheen 6s ease-in-out infinite;"></span>
+      </span>
+      Qynbox
+    </a>
+
+    <!-- center copy + orbital -->
+    <div style="position:relative;margin-top:auto;margin-bottom:auto;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#5FE6CC;animation:qa-rise .7s cubic-bezier(.2,.7,.2,1) .08s both;">The command center for your day</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:46px;line-height:1.04;letter-spacing:-.03em;margin:16px 0 0;max-width:460px;animation:qa-rise .7s cubic-bezier(.2,.7,.2,1) .16s both;">Your inbox, finally on <span style="background:linear-gradient(100deg,#3FE7CB,#5FB0FF);-webkit-background-clip:text;background-clip:text;color:transparent;">autopilot.</span></h1>
+
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:34px;max-width:420px;">
+        <sc-for list="{{ features }}" as="f" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:13px;font-size:16px;color:#CFE8E5;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);transition:all .5s cubic-bezier(.4,0,.2,1);background:{{ f.bg }};opacity:{{ f.op }};transform:translateX({{ f.x }});box-shadow:{{ f.shadow }};">
+            <span style="width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(11,191,158,.9),rgba(46,139,255,.85));box-shadow:0 6px 16px -6px rgba(11,191,158,.9);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>
+            <span style="font-weight:500;">{{ f.t }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== FORM SIDE ===================== -->
+  <div style="position:relative;display:flex;align-items:center;justify-content:center;padding:40px;overflow:hidden;">
+    <!-- soft aurora on light side -->
+    <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+      <div style="position:absolute;top:-140px;right:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.28),transparent 64%);filter:blur(40px);animation:qa-aurora 28s ease-in-out infinite;"></div>
+      <div style="position:absolute;bottom:-180px;left:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(46,139,255,.22),transparent 64%);filter:blur(46px);animation:qa-aurora2 32s ease-in-out infinite;"></div>
+    </div>
+
+    <!-- card -->
+    <div style="position:relative;width:100%;max-width:432px;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.7));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 40px 90px -40px rgba(11,20,23,.5);border-radius:26px;padding:34px 34px 30px;animation:qa-rise .75s cubic-bezier(.2,.7,.2,1) both;">
+
+      <!-- segmented toggle -->
+      <div style="position:relative;display:flex;background:rgba(11,20,23,.05);border:1px solid rgba(11,20,23,.06);border-radius:14px;padding:4px;margin-bottom:26px;">
+        <div style="position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:#fff;box-shadow:0 6px 16px -8px rgba(11,20,23,.45),0 0 0 1px rgba(11,191,158,.25);transition:transform .42s cubic-bezier(.65,0,.35,1);transform:translateX({{ pillX }});"></div>
+        <button onClick="{{ setLogin }}" style="position:relative;flex:1;border:none;background:transparent;cursor:pointer;padding:11px 0;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:{{ loginColor }};transition:color .3s ease;">Log in</button>
+        <button onClick="{{ setSignup }}" style="position:relative;flex:1;border:none;background:transparent;cursor:pointer;padding:11px 0;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px;color:{{ signupColor }};transition:color .3s ease;">Sign up</button>
+      </div>
+
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.025em;margin:0;">{{ headline }}</h2>
+      <p style="font-size:15px;color:#5A666E;margin:8px 0 24px;">{{ sub }}</p>
+
+      <!-- profile fields (collapsible) -->
+      <div style="overflow:hidden;transition:all .45s cubic-bezier(.65,0,.35,1);{{ nameWrapStyle }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label style="display:block;font-size:13px;font-weight:600;color:#3C4850;margin-bottom:7px;">First name</label>
+            <input type="text" value="{{ firstName }}" onChange="{{ onFirstName }}" placeholder="Maya" style="width:100%;padding:13px 14px;border-radius:13px;border:1px solid rgba(11,20,23,.13);background:rgba(255,255,255,.75);font-size:15px;color:#0B1417;transition:all .2s ease;" style-focus="border-color:#0BBF9E;box-shadow:0 0 0 4px rgba(11,191,158,.16);background:#fff;"/>
+          </div>
+          <div>
+            <label style="display:block;font-size:13px;font-weight:600;color:#3C4850;margin-bottom:7px;">Last name <span style="color:#7A858C;font-weight:500;">(optional)</span></label>
+            <input type="text" value="{{ lastName }}" onChange="{{ onLastName }}" placeholder="Rivera" style="width:100%;padding:13px 14px;border-radius:13px;border:1px solid rgba(11,20,23,.13);background:rgba(255,255,255,.75);font-size:15px;color:#0B1417;transition:all .2s ease;" style-focus="border-color:#0BBF9E;box-shadow:0 0 0 4px rgba(11,191,158,.16);background:#fff;"/>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <label style="display:block;font-size:13px;font-weight:600;color:#3C4850;margin-bottom:7px;">Date of birth</label>
+          <input type="date" value="{{ dob }}" max="{{ adultDobMax }}" onChange="{{ onDob }}" style="width:100%;padding:13px 14px;border-radius:13px;border:1px solid rgba(11,20,23,.13);background:rgba(255,255,255,.75);font-size:15px;color:#0B1417;transition:all .2s ease;" style-focus="border-color:#0BBF9E;box-shadow:0 0 0 4px rgba(11,191,158,.16);background:#fff;"/>
+        </div>
+      </div>
+
+      <!-- qynbox id -->
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:13px;font-weight:600;color:#3C4850;margin-bottom:7px;">Qynbox ID</label>
+        <div style="position:relative;">
+          <span style="position:absolute;top:50%;left:14px;transform:translateY(-50%);display:flex;color:#9AA4AB;pointer-events:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
+          <input type="text" value="{{ username }}" onChange="{{ onUsername }}" placeholder="example" style="width:100%;padding:13px 122px 13px 42px;border-radius:13px;border:1px solid rgba(11,20,23,.13);background:rgba(255,255,255,.75);font-size:15px;color:#0B1417;transition:all .2s ease;" style-focus="border-color:#0BBF9E;box-shadow:0 0 0 4px rgba(11,191,158,.16);background:#fff;"/>
+          <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:#0B7A66;pointer-events:none;">@qynbox.com</span>
+        </div>
+      </div>
+
+      <!-- password -->
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+          <label style="font-size:13px;font-weight:600;color:#3C4850;">Password</label>
+          <span style="overflow:hidden;transition:all .35s ease;{{ forgotStyle }}font-size:12.5px;color:#0B7A66;font-weight:600;cursor:pointer;">Forgot?</span>
+        </div>
+        <div style="position:relative;">
+          <span style="position:absolute;top:50%;left:14px;transform:translateY(-50%);display:flex;color:#9AA4AB;pointer-events:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"></rect><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"></path></svg></span>
+          <input type="{{ pwdType }}" value="{{ pwd }}" onChange="{{ onPwd }}" placeholder="••••••••" style="width:100%;padding:13px 46px 13px 42px;border-radius:13px;border:1px solid rgba(11,20,23,.13);background:rgba(255,255,255,.75);font-size:15px;color:#0B1417;transition:all .2s ease;" style-focus="border-color:#0BBF9E;box-shadow:0 0 0 4px rgba(11,191,158,.16);background:#fff;"/>
+          <button onClick="{{ toggleShow }}" style="position:absolute;top:50%;right:8px;transform:translateY(-50%);width:32px;height:32px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#7A858C;border-radius:8px;transition:color .18s ease;" style-hover="color:#0B1417;">
+            <span>{{ eyeIcon }}</span>
+          </button>
+        </div>
+        <!-- strength -->
+        <div style="overflow:hidden;transition:all .4s cubic-bezier(.65,0,.35,1);{{ strengthWrapStyle }}">
+          <div style="display:flex;align-items:center;gap:10px;margin-top:11px;">
+            <div style="flex:1;height:5px;border-radius:99px;background:rgba(11,20,23,.08);overflow:hidden;">
+              <div style="height:100%;border-radius:99px;transition:all .4s ease;width:{{ strengthPct }};background:{{ strengthColor }};"></div>
+            </div>
+            <span style="font-size:11.5px;font-weight:600;font-family:'Space Mono',monospace;min-width:46px;text-align:right;color:{{ strengthColor }};">{{ strengthLabel }}</span>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{ err }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:12px;font-size:13px;color:#C2410C;font-weight:600;line-height:1.35;">{{ err }}</div>
+      </sc-if>
+
+      <!-- submit -->
+      <button onClick="{{ submit }}" style="position:relative;width:100%;margin-top:18px;padding:15px;border:none;border-radius:14px;cursor:pointer;overflow:hidden;background:linear-gradient(100deg,#06C6A9,#2E8BFF);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 16px 34px -12px rgba(46,139,255,.8),0 1px 0 rgba(255,255,255,.45) inset;transition:transform .18s ease,box-shadow .18s ease;" style-hover="transform:translateY(-2px);box-shadow:0 22px 44px -12px rgba(11,191,158,.9),0 1px 0 rgba(255,255,255,.5) inset;">
+        <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">
+          <span style="position:relative;">{{ submitLabel }}</span>
+          <span style="position:relative;display:flex;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.22);align-items:center;justify-content:center;font-size:13px;">→</span>
+        </sc-if>
+        <sc-if value="{{ loading }}">
+          <span style="position:relative;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:qa-spin .7s linear infinite;"></span>
+          <span style="position:relative;">One sec…</span>
+        </sc-if>
+        <sc-if value="{{ done }}">
+          <span style="position:relative;display:flex;align-items:center;gap:9px;animation:qa-pop .4s cubic-bezier(.2,.7,.2,1) both;">
+            <span style="display:flex;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>
+            {{ doneLabel }}
+          </span>
+        </sc-if>
+      </button>      <div style="display:flex;align-items:center;gap:12px;margin-top:18px;margin-bottom:16px;">
+        <div style="flex:1;height:1px;background:rgba(11,20,23,.1);"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7A858C;">or continue with</span>
+        <div style="flex:1;height:1px;background:rgba(11,20,23,.1);"></div>
+      </div>
+      <button onClick="{{ googleAuth }}" type="button" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(11,20,23,.12);background:rgba(255,255,255,.82);color:#0B1417;font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 16px 34px -28px rgba(11,20,23,.45),0 1px 0 rgba(255,255,255,.9) inset;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;" style-hover="transform:translateY(-1px);border-color:rgba(11,191,158,.34);box-shadow:0 20px 34px -26px rgba(11,20,23,.52),0 0 0 4px rgba(11,191,158,.08);">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(11,20,23,.12);">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.6 3.9-5.4 3.9-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.8 0 3 .8 3.7 1.4l2.5-2.4C16.5 3.5 14.5 2.7 12 2.7 6.9 2.7 2.8 6.9 2.8 12s4.1 9.3 9.2 9.3c5.3 0 8.8-3.7 8.8-8.9 0-.6-.1-1-.1-1.4H12z"></path>
+            <path fill="#4285F4" d="M21.9 12.4c0-.6-.1-1-.1-1.4H12v3.9h5.4c-.3 1.4-1.1 2.5-2.2 3.3l3.4 2.6c2-1.8 3.3-4.6 3.3-8.4z"></path>
+            <path fill="#FBBC05" d="M6.1 14.1c-.2-.6-.4-1.3-.4-2.1s.1-1.4.4-2.1L2.6 7.2C1.9 8.6 1.5 10.2 1.5 12s.4 3.4 1.1 4.8l3.5-2.7z"></path>
+            <path fill="#34A853" d="M12 21.3c2.5 0 4.6-.8 6.1-2.3l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-4.9-1.8-5.7-4.3l-3.5 2.7c1.6 3.2 4.9 5.5 9 5.5z"></path>
+          </svg>
+        </span>
+        <span>{{ googleLabel }}</span>
+      </button>
+
+      <div style="text-align:center;margin-top:20px;font-size:14px;color:#5A666E;">
+        {{ switchPrompt }}
+        <button onClick="{{ toggleMode }}" style="border:none;background:transparent;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:700;color:#0B7A66;padding:0 2px;">{{ switchAction }}</button>
+      </div>
+
+      <div style="overflow:hidden;transition:all .4s ease;{{ legalStyle }}text-align:center;margin-top:14px;font-size:11.5px;color:#9AA4AB;line-height:1.5;">
+        By creating an account you agree to our <span style="color:#5A666E;text-decoration:underline;">Terms</span> &amp; <span style="color:#5A666E;text-decoration:underline;">Privacy Policy</span>.
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    mode: 'login',
+    show: false,
+    loading: false,
+    done: false,
+    firstName: '',
+    lastName: '',
+    dob: '',
+    username: '',
+    pwd: '',
+    err: '',
+    active: 0
+  };
+
+  componentDidMount() {
+    if (window.location.hash === '#signup') {
+      this.setState({ mode: 'signup' });
+    }
+    this._t = setInterval(() => this.setState(s => ({ active: (s.active + 1) % 3 })), 2600);
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+
+  getEmailBase() {
+    return 'http://127.0.0.1:8765';
+  }
+
+  getGoogleAuthBase() {
+    return 'http://127.0.0.1:3000';
+  }
+
+  readConnections() {
+    try {
+      const raw = localStorage.getItem('qynboxConnections') || '[]';
+      const data = JSON.parse(raw);
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  saveConnections(items) {
+    localStorage.setItem('qynboxConnections', JSON.stringify(items || []));
+  }
+
+  async request(path, body) {
+    const response = await fetch(`${this.getEmailBase()}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    });
+    const raw = await response.text();
+    let data = {};
+    if (raw) {
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        data = { detail: raw };
+      }
+    }
+    if (!response.ok || data.ok === false) {
+      throw new Error(data.detail || data.error || 'Request failed');
+    }
+    return data;
+  }
+
+  async submitAuth() {
+    if (this.state.loading || this.state.done) return;
+    const isSignup = this.state.mode === 'signup';
+    const username = this.state.username.trim().toLowerCase();
+    const password = this.state.pwd;
+    const adultDobMax = (() => {
+      const now = new Date();
+      const cutoff = new Date(now.getFullYear() - 18, now.getMonth(), now.getDate());
+      const pad = (value) => String(value).padStart(2, '0');
+      return `${cutoff.getFullYear()}-${pad(cutoff.getMonth() + 1)}-${pad(cutoff.getDate())}`;
+    })();
+    if (!username) {
+      this.setState({ err: 'Enter your Qynbox ID username.' });
+      return;
+    }
+    if (!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username)) {
+      this.setState({ err: 'Use 3-30 lowercase letters, numbers, dots, dashes, or underscores.' });
+      return;
+    }
+    if (password.length < 4) {
+      this.setState({ err: 'Enter a password with at least 4 characters.' });
+      return;
+    }
+    if (isSignup && (!this.state.firstName.trim() || !this.state.dob)) {
+      this.setState({ err: 'First name and date of birth are required.' });
+      return;
+    }
+    if (isSignup && this.state.dob > adultDobMax) {
+      this.setState({ err: 'You must be at least 18 years old to create a Qynbox ID.' });
+      return;
+    }
+
+    this.setState({ loading: true, err: '' });
+    try {
+      const data = await this.request(isSignup ? '/v1/qynbox/signup' : '/v1/qynbox/login', {
+        first_name: this.state.firstName.trim(),
+        last_name: this.state.lastName.trim(),
+        date_of_birth: this.state.dob,
+        username,
+        password
+      });
+      const nextConnection = {
+        id: data.account_id || '',
+        email: data.email_address || `${username}@qynbox.com`,
+        token: data.session_token || ''
+      };
+      const connections = this.readConnections()
+        .filter((item) => item && item.id && item.id !== nextConnection.id)
+        .concat(nextConnection.id ? [nextConnection] : []);
+      this.saveConnections(connections);
+      localStorage.setItem('qynboxActiveAccountId', data.account_id || '');
+      localStorage.setItem('qynboxActiveEmail', data.email_address || `${username}@qynbox.com`);
+      localStorage.setItem('qynboxActiveSessionToken', data.session_token || '');
+      this.setState({ loading: false, done: true });
+      setTimeout(() => { window.location.href = 'Qynbox App.dc.html'; }, 650);
+    } catch (error) {
+      this.setState({ loading: false, err: error instanceof Error ? error.message : 'Could not continue' });
+    }
+  }
+
+  eye(open) {
+    if (open) {
+      return React.createElement('svg', { width: 19, height: 19, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+        React.createElement('path', { d: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z' }),
+        React.createElement('circle', { cx: 12, cy: 12, r: 3 }));
+    }
+    return React.createElement('svg', { width: 19, height: 19, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      React.createElement('path', { d: 'M3 3l18 18' }),
+      React.createElement('path', { d: 'M10.6 6.1A9.7 9.7 0 0 1 12 6c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 13s3.5 7 10 7c1.5 0 2.9-.3 4.1-.8' }),
+      React.createElement('path', { d: 'M9.5 9.6a3 3 0 0 0 4.2 4.2' }));
+  }
+
+  renderVals() {
+    const mode = this.state.mode;
+    const isLogin = mode === 'login';
+    const isSignup = mode === 'signup';
+    const adultDobMax = (() => {
+      const now = new Date();
+      const cutoff = new Date(now.getFullYear() - 18, now.getMonth(), now.getDate());
+      const pad = (value) => String(value).padStart(2, '0');
+      return `${cutoff.getFullYear()}-${pad(cutoff.getMonth() + 1)}-${pad(cutoff.getDate())}`;
+    })();
+    const len = this.state.pwd.length;
+    const ratio = Math.min(len / 12, 1);
+    const strengthColor = len === 0 ? '#9AA4AB' : ratio < 0.34 ? '#FF8A4A' : ratio < 0.7 ? '#E0A91F' : '#0BBF9E';
+    const strengthLabel = ratio < 0.34 ? 'Weak' : ratio < 0.7 ? 'Good' : 'Strong';
+
+    const featData = [
+      'AI triage clears the noise for you',
+      'Voice that runs your calendar',
+      'Email, tasks & meetings in one view'
+    ];
+    const features = featData.map((t, i) => {
+      const on = i === this.state.active;
+      return {
+        t,
+        bg: on ? 'rgba(255,255,255,.09)' : 'rgba(255,255,255,0)',
+        op: on ? '1' : '.5',
+        x: on ? '6px' : '0px',
+        shadow: on ? '0 12px 30px -16px rgba(11,191,158,.8)' : 'none'
+      };
+    });
+
+    return {
+      features,
+      pillX: isLogin ? '0%' : '100%',
+      loginColor: isLogin ? '#0B1417' : '#7A858C',
+      signupColor: isSignup ? '#0B1417' : '#7A858C',
+      headline: isLogin ? 'Welcome back.' : 'Create your Qynbox ID.',
+      sub: isLogin ? 'Log in to your luminous workspace.' : 'Create your Qynbox account — it takes seconds.',
+      setLogin: () => this.setState({ mode: 'login', done: false, loading: false, err: '' }),
+      setSignup: () => this.setState({ mode: 'signup', done: false, loading: false, err: '' }),
+      toggleMode: () => this.setState(s => ({ mode: s.mode === 'login' ? 'signup' : 'login', done: false, loading: false, err: '' })),
+      switchPrompt: isLogin ? "Don't have an account?" : 'Already have an account?',
+      switchAction: isLogin ? 'Sign up' : 'Log in',
+      firstName: this.state.firstName,
+      lastName: this.state.lastName,
+      dob: this.state.dob,
+      adultDobMax,
+      username: this.state.username,
+      pwd: this.state.pwd,
+      err: this.state.err,
+      onFirstName: e => this.setState({ firstName: e.target.value, err: '' }),
+      onLastName: e => this.setState({ lastName: e.target.value, err: '' }),
+      onDob: e => this.setState({ dob: e.target.value, err: '' }),
+      onUsername: e => this.setState({ username: e.target.value, err: '' }),
+      onPwd: e => this.setState({ pwd: e.target.value, err: '' }),
+      show: this.state.show,
+      pwdType: this.state.show ? 'text' : 'password',
+      eyeIcon: this.eye(this.state.show),
+      toggleShow: () => this.setState(s => ({ show: !s.show })),
+      loading: this.state.loading,
+      done: this.state.done,
+      idle: !this.state.loading && !this.state.done,
+      submitLabel: isLogin ? 'Log in' : 'Create Qynbox ID',
+      doneLabel: isLogin ? 'Logged in' : 'Account created',
+      submit: () => { void this.submitAuth(); },
+      googleLabel: isLogin ? 'Log in with Google' : 'Sign up with Google',
+      googleAuth: () => {
+        window.location.href = this.getGoogleAuthBase() + '/auth/google';
+      },
+      nameWrapStyle: isSignup ? 'max-height:190px;opacity:1;margin-bottom:16px;' : 'max-height:0;opacity:0;margin-bottom:0;pointer-events:none;',
+      strengthWrapStyle: len > 0 ? 'max-height:34px;opacity:1;' : 'max-height:0;opacity:0;',
+      strengthPct: len === 0 ? '6%' : Math.max(ratio * 100, 12) + '%',
+      strengthColor,
+      strengthLabel: len === 0 ? '' : strengthLabel,
+      forgotStyle: isLogin ? 'max-width:80px;opacity:1;' : 'max-width:0;opacity:0;',
+      legalStyle: isSignup ? 'max-height:60px;opacity:1;' : 'max-height:0;opacity:0;margin-top:0;'
+    };
+  }
+}
+</script>
+</body>
+</html>
+

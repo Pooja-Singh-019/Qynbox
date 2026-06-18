@@ -1,0 +1,7 @@
+# File: c:\Users\Asus\Music\Pooja Pinescript\Frontend(Pooja)\Qynbox\Backend\.gitignore
+# Backend local-only files and generated runtime artifacts.
+
+.env
+data/
+__pycache__/
+*.pyc

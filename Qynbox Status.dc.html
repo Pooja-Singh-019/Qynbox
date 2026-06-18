@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::selection{background:#06C6A9;color:#04201b;}
+  @keyframes qb-sheen{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(360%) skewX(-18deg)}}
+  @keyframes qb-blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+  html[data-qynbox-theme="dark"] [style*="background: rgb(238, 243, 245)"]{background:#07141B !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgb(255, 255, 255)"]{background:#0F2530 !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgba(255, 255, 255"]{background:rgba(16,37,48,.72) !important;}
+  html[data-qynbox-theme="dark"] [style*="linear-gradient(rgba(255, 255, 255"]{background:rgba(12,28,36,.85) !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(11, 20, 23)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(42, 54, 61)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(60, 72, 80)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(67, 82, 90)"]{color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(90, 102, 110)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(106, 119, 128)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(122, 133, 140)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(154, 164, 171)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(194, 201, 206)"]{color:#9FB8B6 !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(11, 20, 23"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(255, 255, 255"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] input,html[data-qynbox-theme="dark"] textarea,html[data-qynbox-theme="dark"] select{background:rgba(255,255,255,.05) !important;color:#EAF6F4 !important;border-color:rgba(120,154,164,.22) !important;caret-color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] input::placeholder,html[data-qynbox-theme="dark"] textarea::placeholder{color:#7F989D !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="light"]{display:none !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="dark"]{display:inline-flex !important;}
+</style>
+<script>
+(function(){
+  var KEY='qynboxUiTheme';
+  function read(){try{return localStorage.getItem(KEY)==='dark'?'dark':'light';}catch(e){return 'light';}}
+  function apply(t){var n=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-qynbox-theme',n);try{localStorage.setItem(KEY,n);}catch(e){}}
+  apply(read());
+  if(!window.__qbThemeBound){window.__qbThemeBound=true;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qynbox-theme-toggle]');if(!b)return;var cur=document.documentElement.getAttribute('data-qynbox-theme')==='dark'?'dark':'light';apply(cur==='dark'?'light':'dark');});}
+}());
+</script>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;position:relative;background:#EEF3F5;color:#0B1417;min-height:100vh;">
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;">
+    <div style="position:absolute;top:-180px;left:-120px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.3),transparent 64%);filter:blur(50px);"></div>
+    <div style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(46,139,255,.24),transparent 64%);filter:blur(48px);"></div>
+  </div>
+
+  <div style="position:relative;z-index:1;">
+
+    <!-- NAV -->
+    <div style="position:sticky;top:0;z-index:40;padding:16px 28px 0;">
+      <div style="max-width:1240px;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.48));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 48px -24px rgba(11,20,23,.5);border-radius:20px;padding:10px 12px 10px 16px;">
+        <div style="position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(6,198,169,.7),rgba(46,139,255,.7),transparent);"></div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;padding:4px 6px;">
+            <span style="position:relative;width:33px;height:33px;border-radius:11px;background:linear-gradient(135deg,#0BBF9E 0%,#2E8BFF 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -5px rgba(11,191,158,.85),0 1px 0 rgba(255,255,255,.5) inset;overflow:hidden;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+              <span style="position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:qb-sheen 6s ease-in-out infinite;"></span>
+            </span>Qynbox
+          </a>
+          <div style="width:1px;height:22px;background:linear-gradient(180deg,transparent,rgba(11,20,23,.16),transparent);margin:0 4px;"></div>
+          <div style="display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:500;color:#3C4850;">
+            <a href="Qynbox Features.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Features</a>
+            <a href="Qynbox Voice.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Voice</a>
+            <a href="Qynbox Pricing.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Pricing</a>
+            <a href="Qynbox Docs.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.85);color:#0B1417;">Docs</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;">
+          <button type="button" data-qynbox-theme-toggle aria-label="Toggle theme" style="display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 15px;border:none;border-radius:12px;background:rgba(255,255,255,.58);box-shadow:0 14px 30px -20px rgba(11,20,23,.55),0 0 0 1px rgba(11,20,23,.12) inset;color:#0B1417;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .18s ease;" style-hover="transform:translateY(-1px);"><span data-theme-when="light" style="display:inline-flex;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>Dark</span><span data-theme-when="dark" style="display:none;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Light</span></button>
+          <a href="Qynbox Auth.dc.html" style="text-decoration:none;color:#2A363D;padding:11px 18px;border-radius:12px;border:1px solid rgba(11,20,23,.12);background:rgba(255,255,255,.5);white-space:nowrap;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.95);color:#0B1417;transform:translateY(-1px);">Log in</a>
+          <a href="Qynbox Auth.dc.html" style="text-decoration:none;background:linear-gradient(135deg,#0BBF9E 0%,#2E8BFF 100%);color:#fff;border-radius:12px;padding:12px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px -10px rgba(46,139,255,.7);white-space:nowrap;transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Get started <span style="display:flex;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);align-items:center;justify-content:center;font-size:12px;">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER -->
+    <div style="max-width:860px;margin:0 auto;padding:60px 28px 0;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;color:#06A98E;text-transform:uppercase;">System status</div>
+      <div style="display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,rgba(6,198,158,.14),rgba(46,139,255,.1));border:1px solid rgba(6,198,158,.3);border-radius:20px;padding:26px 30px;margin-top:14px;">
+        <span style="width:46px;height:46px;border-radius:13px;background:#1E9E78;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 6px rgba(6,198,158,.18);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>
+        <div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;">All systems operational</div>
+          <div style="font-size:14px;color:#5A666E;margin-top:2px;">Updated just now · 90-day uptime 99.99%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div style="max-width:860px;margin:24px auto 0;padding:0 28px;">
+      <div style="background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 24px 50px -40px rgba(11,40,60,.5);overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid rgba(11,20,23,.06);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9AA4AB;"><span>Service</span><span>90-day uptime</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 26px;border-bottom:1px solid rgba(11,20,23,.05);"><div style="display:flex;align-items:center;gap:11px;"><span style="width:9px;height:9px;border-radius:50%;background:#1E9E78;animation:qb-blip 2.4s ease-in-out infinite;"></span><span style="font-size:15px;font-weight:600;">Mail sync</span></div><div style="display:flex;align-items:center;gap:14px;"><span style="font-family:'Space Mono',monospace;font-size:13px;color:#5A666E;">99.99%</span><span style="font-size:12.5px;color:#1E9E78;font-weight:600;">Operational</span></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 26px;border-bottom:1px solid rgba(11,20,23,.05);"><div style="display:flex;align-items:center;gap:11px;"><span style="width:9px;height:9px;border-radius:50%;background:#1E9E78;animation:qb-blip 2.4s ease-in-out infinite;"></span><span style="font-size:15px;font-weight:600;">Calendar &amp; tasks</span></div><div style="display:flex;align-items:center;gap:14px;"><span style="font-family:'Space Mono',monospace;font-size:13px;color:#5A666E;">100%</span><span style="font-size:12.5px;color:#1E9E78;font-weight:600;">Operational</span></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 26px;border-bottom:1px solid rgba(11,20,23,.05);"><div style="display:flex;align-items:center;gap:11px;"><span style="width:9px;height:9px;border-radius:50%;background:#1E9E78;animation:qb-blip 2.4s ease-in-out infinite;"></span><span style="font-size:15px;font-weight:600;">Qynbox Voice</span></div><div style="display:flex;align-items:center;gap:14px;"><span style="font-family:'Space Mono',monospace;font-size:13px;color:#5A666E;">99.98%</span><span style="font-size:12.5px;color:#1E9E78;font-weight:600;">Operational</span></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 26px;border-bottom:1px solid rgba(11,20,23,.05);"><div style="display:flex;align-items:center;gap:11px;"><span style="width:9px;height:9px;border-radius:50%;background:#E0A23B;"></span><span style="font-size:15px;font-weight:600;">Search index</span></div><div style="display:flex;align-items:center;gap:14px;"><span style="font-family:'Space Mono',monospace;font-size:13px;color:#5A666E;">99.91%</span><span style="font-size:12.5px;color:#B07A12;font-weight:600;">Degraded</span></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 26px;"><div style="display:flex;align-items:center;gap:11px;"><span style="width:9px;height:9px;border-radius:50%;background:#1E9E78;animation:qb-blip 2.4s ease-in-out infinite;"></span><span style="font-size:15px;font-weight:600;">Web &amp; API</span></div><div style="display:flex;align-items:center;gap:14px;"><span style="font-family:'Space Mono',monospace;font-size:13px;color:#5A666E;">100%</span><span style="font-size:12.5px;color:#1E9E78;font-weight:600;">Operational</span></div></div>
+      </div>
+    </div>
+
+    <!-- INCIDENTS -->
+    <div style="max-width:860px;margin:36px auto 0;padding:0 28px;">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;">Recent incidents</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
+        <div style="background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:20px 24px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:12.5px;color:#B07A12;font-weight:700;background:rgba(224,162,59,.16);border-radius:6px;padding:3px 9px;">MONITORING</span><span style="font-family:'Space Mono',monospace;font-size:12px;color:#9AA4AB;">JUNE 13, 2026 · 14:20 UTC</span></div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-top:10px;">Elevated search latency in EU region</div>
+          <p style="font-size:14px;color:#5A666E;line-height:1.6;margin:6px 0 0;">We identified increased latency on the search index and deployed a fix. We’re monitoring to confirm full recovery.</p>
+        </div>
+        <div style="background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:20px 24px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:12.5px;color:#1E7D3C;font-weight:700;background:rgba(56,193,114,.16);border-radius:6px;padding:3px 9px;">RESOLVED</span><span style="font-family:'Space Mono',monospace;font-size:12px;color:#9AA4AB;">JUNE 6, 2026 · 09:05 UTC</span></div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-top:10px;">Delayed Outlook calendar sync</div>
+          <p style="font-size:14px;color:#5A666E;line-height:1.6;margin:6px 0 0;">A provider-side change slowed Outlook sync for ~40 minutes. Fully resolved; no data was lost.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:24px;font-size:14px;color:#7A858C;">Subscribe to updates from the <a href="Qynbox App.dc.html" style="color:#06A98E;font-weight:600;">app</a> or <a href="Qynbox Contact.dc.html" style="color:#06A98E;font-weight:600;">contact support</a>.</div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="max-width:1240px;margin:80px auto 0;padding:40px 28px 56px;border-top:1px solid rgba(11,20,23,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px 24px;">
+      <div>
+        <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;"><span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#06C6A9,#2E8BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;">Q</span>Qynbox</a>
+        <p style="font-size:14px;color:#6A7780;line-height:1.55;margin:14px 0 0;max-width:260px;">The luminous workspace that runs your day — email, calendar, tasks, and voice in one.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Product</div><a href="Qynbox Features.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Features</a><a href="Qynbox Voice.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Voice</a><a href="Qynbox Pricing.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Pricing</a><a href="Qynbox Changelog.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Changelog</a></div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Company</div><a href="Qynbox About.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">About</a><a href="Qynbox Careers.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Careers</a><a href="Qynbox Blog.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Blog</a><a href="Qynbox Contact.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Contact</a></div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#5A666E;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#9AA4AB;text-transform:uppercase;">Legal</div><a href="Qynbox Privacy.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Privacy</a><a href="Qynbox Terms.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Terms</a><a href="Qynbox Security.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#06A98E;">Security</a><a href="Qynbox Status.dc.html" style="text-decoration:none;color:#06A98E;font-weight:600;">Status</a></div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 28px 40px;font-family:'Space Mono',monospace;font-size:11.5px;color:#9AA4AB;letter-spacing:.03em;">© 2026 QYNBOX — ALL SYSTEMS NOMINAL</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

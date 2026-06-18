@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  ::selection{background:#06C6A9;color:#04201b;}
+  @keyframes qb-aurora{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,-30px) scale(1.18)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes qb-ring{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.1);opacity:0}}
+  @keyframes qb-wave{0%,100%{transform:scaleY(.28)}50%{transform:scaleY(1)}}
+  @keyframes qb-sheen{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(360%) skewX(-18deg)}}
+  @keyframes qb-pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+
+  html[data-qynbox-theme="dark"] [style*="background: rgb(238, 243, 245)"]{background:#07141B !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgb(255, 255, 255)"]{background:#0F2530 !important;}
+  html[data-qynbox-theme="dark"] [style*="background: rgba(255, 255, 255"]{background:rgba(16,37,48,.72) !important;}
+  html[data-qynbox-theme="dark"] [style*="linear-gradient(rgba(255, 255, 255"]{background:rgba(12,28,36,.85) !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(11, 20, 23)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(42, 54, 61)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(60, 72, 80)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(67, 82, 90)"]{color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] [style*="color: rgb(90, 102, 110)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(106, 119, 128)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(122, 133, 140)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(154, 164, 171)"],
+  html[data-qynbox-theme="dark"] [style*="color: rgb(194, 201, 206)"]{color:#9FB8B6 !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(11, 20, 23"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] [style*="solid rgba(255, 255, 255"]{border-color:rgba(120,154,164,.2) !important;}
+  html[data-qynbox-theme="dark"] input,html[data-qynbox-theme="dark"] textarea,html[data-qynbox-theme="dark"] select{background:rgba(255,255,255,.05) !important;color:#EAF6F4 !important;border-color:rgba(120,154,164,.22) !important;caret-color:#EAF6F4 !important;}
+  html[data-qynbox-theme="dark"] input::placeholder,html[data-qynbox-theme="dark"] textarea::placeholder{color:#7F989D !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="light"]{display:none !important;}
+  html[data-qynbox-theme="dark"] [data-theme-when="dark"]{display:inline-flex !important;}
+</style>
+<script>
+(function(){
+  var KEY='qynboxUiTheme';
+  function read(){try{return localStorage.getItem(KEY)==='dark'?'dark':'light';}catch(e){return 'light';}}
+  function apply(t){var n=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-qynbox-theme',n);try{localStorage.setItem(KEY,n);}catch(e){}}
+  apply(read());
+  if(!window.__qbThemeBound){window.__qbThemeBound=true;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qynbox-theme-toggle]');if(!b)return;var cur=document.documentElement.getAttribute('data-qynbox-theme')==='dark'?'dark':'light';apply(cur==='dark'?'light':'dark');});}
+}());
+</script>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;position:relative;overflow:hidden;background:#07151C;color:#EAF6F4;min-height:100vh;">
+  <!-- dark aurora -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;">
+    <div style="position:absolute;top:-200px;left:-120px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.34),transparent 64%);filter:blur(50px);animation:qb-aurora 24s ease-in-out infinite;"></div>
+    <div style="position:absolute;top:120px;right:-160px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(46,139,255,.3),transparent 64%);filter:blur(54px);animation:qb-aurora 28s ease-in-out infinite reverse;"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 16%,#000,transparent 76%);-webkit-mask-image:radial-gradient(circle at 50% 16%,#000,transparent 76%);"></div>
+  </div>
+
+  <div style="position:relative;z-index:1;">
+
+    <!-- NAV (dark variant) -->
+    <div style="position:sticky;top:0;z-index:40;padding:16px 28px 0;">
+      <div style="max-width:1240px;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 48px -24px rgba(0,0,0,.6);border-radius:20px;padding:10px 12px 10px 16px;">
+        <div style="position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(6,198,169,.7),rgba(46,139,255,.7),transparent);"></div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:#EAF6F4;display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;padding:4px 6px;">
+            <span style="position:relative;width:33px;height:33px;border-radius:11px;background:linear-gradient(135deg,#0BBF9E 0%,#2E8BFF 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -5px rgba(11,191,158,.85);overflow:hidden;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+              <span style="position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:qb-sheen 6s ease-in-out infinite;"></span>
+            </span>Qynbox
+          </a>
+          <div style="width:1px;height:22px;background:rgba(255,255,255,.16);margin:0 4px;"></div>
+          <div style="display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:500;color:#A8C4C2;">
+            <a href="Qynbox Features.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.1);color:#fff;">Features</a>
+            <a href="Qynbox Voice.dc.html" style="text-decoration:none;color:#fff;padding:8px 13px;border-radius:11px;background:rgba(255,255,255,.12);font-weight:600;">Voice</a>
+            <a href="Qynbox Pricing.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.1);color:#fff;">Pricing</a>
+            <a href="Qynbox Docs.dc.html" style="text-decoration:none;color:inherit;padding:8px 13px;border-radius:11px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.1);color:#fff;">Docs</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;">
+          <button type="button" data-qynbox-theme-toggle aria-label="Toggle theme" style="display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 15px;border:none;border-radius:12px;background:rgba(255,255,255,.58);box-shadow:0 14px 30px -20px rgba(11,20,23,.55),0 0 0 1px rgba(11,20,23,.12) inset;color:#0B1417;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .18s ease;" style-hover="transform:translateY(-1px);"><span data-theme-when="light" style="display:inline-flex;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>Dark</span><span data-theme-when="dark" style="display:none;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Light</span></button>
+          <a href="Qynbox Auth.dc.html" style="text-decoration:none;color:#EAF6F4;padding:11px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.16);white-space:nowrap;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.1);">Log in</a>
+          <a href="Qynbox Auth.dc.html" style="text-decoration:none;background:linear-gradient(135deg,#0BBF9E 0%,#2E8BFF 100%);color:#fff;border-radius:12px;padding:12px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px -10px rgba(46,139,255,.7);white-space:nowrap;transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Get started <span style="display:flex;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);align-items:center;justify-content:center;font-size:12px;">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div style="max-width:1240px;margin:0 auto;padding:74px 28px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:54px;align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:9px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7FEAD6;background:rgba(255,255,255,.06);border:1px solid rgba(6,198,158,.35);border-radius:999px;padding:7px 14px;">
+          <span style="position:relative;width:7px;height:7px;border-radius:50%;background:#29E0C2;"><span style="position:absolute;inset:0;border-radius:50%;background:#29E0C2;animation:qb-ring 2.4s ease-out infinite;"></span></span>Qynbox Voice
+        </div>
+        <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,5.8vw,76px);line-height:1.0;letter-spacing:-.04em;margin:22px 0 0;">Just say<br>the word.</h1>
+        <p style="font-size:20px;line-height:1.55;color:#A8C4C2;max-width:480px;margin:20px 0 0;">Your AI chief of staff. Speak naturally and Qynbox acts across email, calendar and tasks at once — no menus, no tab-switching, just outcomes.</p>
+        <div style="display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;">
+          <a href="Qynbox Auth.dc.html" style="text-decoration:none;background:linear-gradient(100deg,#06C6A9,#2E8BFF);color:#04201b;font-weight:700;font-size:16px;border-radius:13px;padding:15px 28px;display:flex;align-items:center;gap:9px;box-shadow:0 18px 40px -14px rgba(6,180,200,.9);transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Try Qynbox Voice <span>→</span></a>
+          <a href="Qynbox Pricing.dc.html" style="text-decoration:none;border:1px solid rgba(255,255,255,.22);color:#EAF6F4;font-weight:600;font-size:16px;border-radius:13px;padding:15px 24px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.08);">See pricing</a>
+        </div>
+      </div>
+
+      <!-- live voice panel -->
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:28px;backdrop-filter:blur(12px);box-shadow:0 50px 110px -44px rgba(0,0,0,.8);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:9px;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#7FEAD6;"><span style="position:relative;width:7px;height:7px;border-radius:50%;background:#29E0C2;"><span style="position:absolute;inset:0;border-radius:50%;background:#29E0C2;animation:qb-ring 2s ease-out infinite;"></span></span>Listening</div>
+          <div style="font-family:'Space Mono',monospace;font-size:11.5px;color:#5E8B8B;letter-spacing:.06em;">00:04</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <div style="position:relative;width:64px;height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+            <span style="position:absolute;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.5),transparent 68%);filter:blur(8px);"></span>
+            <span style="position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(41,224,194,.6);animation:qb-ring 2.4s ease-out infinite;"></span>
+            <span style="position:relative;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#06C6A9,#2E8BFF);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -6px rgba(11,191,158,.9);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:3px;height:56px;flex:1;">
+            <span style="width:3px;height:18px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.2s ease-in-out infinite;"></span>
+            <span style="width:3px;height:32px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.05s ease-in-out infinite .08s;"></span>
+            <span style="width:3px;height:46px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.3s ease-in-out infinite .16s;"></span>
+            <span style="width:3px;height:24px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave .95s ease-in-out infinite .24s;"></span>
+            <span style="width:3px;height:54px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.15s ease-in-out infinite .32s;"></span>
+            <span style="width:3px;height:30px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.4s ease-in-out infinite .4s;"></span>
+            <span style="width:3px;height:48px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1s ease-in-out infinite .48s;"></span>
+            <span style="width:3px;height:22px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.25s ease-in-out infinite .56s;"></span>
+            <span style="width:3px;height:40px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.1s ease-in-out infinite .64s;"></span>
+            <span style="width:3px;height:26px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave .9s ease-in-out infinite .72s;"></span>
+            <span style="width:3px;height:50px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.35s ease-in-out infinite .8s;"></span>
+            <span style="width:3px;height:34px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.05s ease-in-out infinite .88s;"></span>
+            <span style="width:3px;height:44px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave 1.2s ease-in-out infinite .96s;"></span>
+            <span style="width:3px;height:20px;border-radius:99px;background:linear-gradient(#3FE7CB,#2E8BFF);animation:qb-wave .98s ease-in-out infinite 1.04s;"></span>
+          </div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:500;margin-top:22px;line-height:1.4;color:#EAF6F4;">“Clear my afternoon and prep the board deck.”</div>
+        <div style="height:1px;background:rgba(255,255,255,.12);margin:18px 0;"></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#BFE0DD;"><span style="width:18px;height:18px;border-radius:6px;background:rgba(41,224,194,.2);display:flex;align-items:center;justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#29E0C2" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Moved 3 meetings, blocked 2–5pm</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#BFE0DD;"><span style="width:18px;height:18px;border-radius:6px;background:rgba(41,224,194,.2);display:flex;align-items:center;justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#29E0C2" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Pulled deck + last quarter’s notes</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#BFE0DD;"><span style="width:18px;height:18px;border-radius:6px;background:rgba(41,224,194,.2);display:flex;align-items:center;justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#29E0C2" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Drafted “running late” notes to 2 guests</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMAND LIBRARY -->
+    <div style="max-width:1180px;margin:104px auto 0;padding:0 28px;">
+      <div style="text-align:center;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;color:#7FEAD6;text-transform:uppercase;">Command library</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,46px);letter-spacing:-.03em;margin:12px 0 0;">Talk. It’s already done.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:38px;">
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px;">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#3FE7CB;">Email</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;font-size:14.5px;color:#CFE8E5;">
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“Reply that I’ll review by Friday”</div>
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“Summarize the thread with legal”</div>
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“Snooze this until Monday 9am”</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px;">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7FC0FF;">Calendar</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;font-size:14.5px;color:#CFE8E5;">
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“Move my 2pm to tomorrow”</div>
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“Block 2 hours for deep work”</div>
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“Find 30 min with Maya this week”</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px;">
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#FFB78A;">Tasks</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;font-size:14.5px;color:#CFE8E5;">
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“Add ‘review deck’ to today”</div>
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“Remind me to call Sana at 4”</div>
+            <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px 13px;">“What’s left for the launch?”</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div style="max-width:1180px;margin:104px auto 0;padding:0 28px;">
+      <div style="text-align:center;margin-bottom:38px;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;color:#7FEAD6;text-transform:uppercase;">How it works</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.8vw,42px);letter-spacing:-.03em;margin:12px 0 0;">Three words to a finished task.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px;"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:#3FE7CB;">01</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;margin-top:10px;">Speak</div><p style="font-size:14.5px;color:#A8C4C2;line-height:1.55;margin:8px 0 0;">Tap the orb or say “Hey Qynbox” and talk naturally — full sentences, context and all.</p></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px;"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:#7FC0FF;">02</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;margin-top:10px;">Confirm</div><p style="font-size:14.5px;color:#A8C4C2;line-height:1.55;margin:8px 0 0;">Qynbox shows exactly what it’s about to do across your apps. One glance, one tap.</p></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px;"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:#FFB78A;">03</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;margin-top:10px;">Done</div><p style="font-size:14.5px;color:#A8C4C2;line-height:1.55;margin:8px 0 0;">Emails sent, events moved, tasks captured — all at once, while you move on.</p></div>
+      </div>
+    </div>
+
+    <!-- PRIVACY -->
+    <div style="max-width:1180px;margin:104px auto 0;padding:0 28px;">
+      <div style="background:linear-gradient(120deg,rgba(6,198,158,.12),rgba(46,139,255,.1));border:1px solid rgba(6,198,158,.25);border-radius:22px;padding:34px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;">
+        <span style="width:54px;height:54px;border-radius:15px;background:rgba(6,198,158,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3FE7CB" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <div style="flex:1;min-width:260px;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;">Private by design.</div>
+          <p style="font-size:15px;color:#A8C4C2;line-height:1.6;margin:6px 0 0;max-width:640px;">Voice is processed securely and never used to train models. You can review, edit or delete any command — and turn off voice entirely — anytime.</p>
+        </div>
+        <a href="Qynbox Security.dc.html" style="text-decoration:none;color:#04201b;background:linear-gradient(100deg,#06C6A9,#2E8BFF);font-weight:600;font-size:14.5px;border-radius:12px;padding:12px 20px;white-space:nowrap;transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Read security →</a>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="max-width:1240px;margin:104px auto 0;padding:0 28px;">
+      <div style="position:relative;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px -40px rgba(0,0,0,.8);padding:60px 40px;text-align:center;">
+        <div style="position:absolute;top:-140px;left:50%;transform:translateX(-50%);width:600px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(41,224,194,.4),transparent 65%);filter:blur(30px);"></div>
+        <div style="position:relative;">
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(36px,4.6vw,52px);letter-spacing:-.035em;line-height:1.04;margin:0;">Let your voice run the day.</h2>
+          <p style="font-size:18px;color:#A8C4C2;margin:16px auto 0;max-width:440px;line-height:1.55;">Every plan includes Qynbox Voice. Start free for 14 days.</p>
+          <div style="display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
+            <a href="Qynbox Auth.dc.html" style="text-decoration:none;background:linear-gradient(100deg,#06C6A9,#2E8BFF);color:#04201b;font-weight:700;font-size:16.5px;border-radius:13px;padding:16px 30px;display:flex;align-items:center;gap:9px;box-shadow:0 18px 40px -14px rgba(6,180,200,.9);transition:transform .18s ease;" style-hover="transform:translateY(-2px);">Start free trial <span>→</span></a>
+            <a href="Qynbox Docs.dc.html" style="text-decoration:none;border:1px solid rgba(255,255,255,.22);color:#EAF6F4;font-weight:600;font-size:16.5px;border-radius:13px;padding:16px 26px;transition:all .18s ease;" style-hover="background:rgba(255,255,255,.08);">Voice commands docs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER (dark) -->
+    <div style="max-width:1240px;margin:96px auto 0;padding:40px 28px 56px;border-top:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px 24px;">
+      <div>
+        <a href="Qynbox Landing.dc.html" style="text-decoration:none;color:#EAF6F4;display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em;"><span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#06C6A9,#2E8BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;">Q</span>Qynbox</a>
+        <p style="font-size:14px;color:#7E9B98;line-height:1.55;margin:14px 0 0;max-width:260px;">The luminous workspace that runs your day — email, calendar, tasks, and voice in one.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#A8C4C2;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#5E8B8B;text-transform:uppercase;">Product</div><a href="Qynbox Features.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Features</a><a href="Qynbox Voice.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Voice</a><a href="Qynbox Pricing.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Pricing</a><a href="Qynbox Changelog.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Changelog</a></div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#A8C4C2;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#5E8B8B;text-transform:uppercase;">Company</div><a href="Qynbox About.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">About</a><a href="Qynbox Careers.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Careers</a><a href="Qynbox Blog.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Blog</a><a href="Qynbox Contact.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Contact</a></div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#A8C4C2;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#5E8B8B;text-transform:uppercase;">Legal</div><a href="Qynbox Privacy.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Privacy</a><a href="Qynbox Terms.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Terms</a><a href="Qynbox Security.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Security</a><a href="Qynbox Status.dc.html" style="text-decoration:none;color:inherit;transition:color .15s ease;" style-hover="color:#3FE7CB;">Status</a></div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 28px 40px;font-family:'Space Mono',monospace;font-size:11.5px;color:#5E8B8B;letter-spacing:.03em;">© 2026 QYNBOX — ALL SYSTEMS NOMINAL</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

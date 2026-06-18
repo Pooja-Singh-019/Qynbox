@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  @keyframes qb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+  @keyframes qb-float2{0%,100%{transform:translateY(0)}50%{transform:translateY(28px)}}
+  @keyframes qb-pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+  @keyframes qb-ring{0%{transform:scale(.7);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+  @keyframes qb-wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+  @keyframes qb-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes qb-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes qb-spin{to{transform:rotate(360deg)}}
+  @keyframes qb-aurora{0%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.12)}66%{transform:translate(-30px,30px) scale(.95)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes qb-drift{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+  @keyframes qb-drift2{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(18px) rotate(-2deg)}}
+  @keyframes qb-toast{0%{opacity:0;transform:translateY(14px) scale(.96)}12%,84%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-14px) scale(.96)}}
+  @keyframes qb-type{from{width:0}to{width:100%}}
+  @keyframes qb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes qb-fill{from{width:0}}
+  @keyframes qb-sheen{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+  @keyframes qb-rise{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+</style>
+</helmet>
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;background:#E9E6E1;background-image:radial-gradient(circle at 1px 1px, rgba(15,17,21,.05) 1px, transparent 0);background-size:26px 26px;padding:56px 40px 80px;display:flex;flex-direction:column;align-items:center;gap:60px;color:#0F1115;">
+
+  <!-- ============ CANVAS HEADER ============ -->
+  <div style="width:1440px;display:flex;align-items:flex-end;justify-content:space-between;">
+    <div>
+      <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:40px;letter-spacing:-.02em;line-height:1;">Qynbox <span style="color:#5A4BFF;">— website</span></div>
+      <div style="color:#5B606B;font-size:16px;margin-top:10px;">The command center for your day · email · calendar · tasks · voice AI</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <span style="font-size:13px;background:#fff;border:1px solid rgba(15,17,21,.1);border-radius:999px;padding:7px 14px;font-weight:600;">Bricolage Grotesque</span>
+      <span style="font-size:13px;background:#fff;border:1px solid rgba(15,17,21,.1);border-radius:999px;padding:7px 14px;font-weight:600;">Hanken Grotesk</span>
+      <span style="font-size:13px;background:#0F1115;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;display:flex;align-items:center;gap:7px;"><span style="width:12px;height:12px;border-radius:3px;background:#5A4BFF;display:inline-block;"></span>#5A4BFF</span>
+      <span style="font-size:13px;background:#0F1115;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;display:flex;align-items:center;gap:7px;"><span style="width:12px;height:12px;border-radius:3px;background:#FF6B57;display:inline-block;"></span>#FF6B57</span>
+    </div>
+  </div>
+
+  <!-- ============ 01 LANDING ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">01</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Landing page</span>
+  </div>
+
+  <div data-screen-label="Landing" style="width:1440px;background:#FBFAF8;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);">
+
+    <!-- nav -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid rgba(15,17,21,.06);position:sticky;top:0;background:rgba(251,250,248,.85);backdrop-filter:blur(10px);">
+      <div style="display:flex;align-items:center;gap:42px;">
+        <div style="display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;">
+          <span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;box-shadow:0 6px 18px -4px rgba(90,75,255,.7);">Q</span>
+          Qynbox
+        </div>
+        <div style="display:flex;gap:28px;font-size:15px;font-weight:500;color:#3A3E47;">
+          <span>Product</span><span>Features</span><span>Docs</span><span>Pricing</span><span>Company</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px;font-size:15px;font-weight:600;">
+        <span style="color:#3A3E47;">Log in</span>
+        <span style="background:#0F1115;color:#fff;border-radius:999px;padding:11px 22px;display:flex;align-items:center;gap:8px;">Get started <span style="font-size:13px;">→</span></span>
+      </div>
+    </div>
+
+    <!-- hero -->
+    <div style="padding:84px 48px 0;text-align:center;background:radial-gradient(120% 90% at 50% -10%, #EFEBFF 0%, #FBFAF8 55%);">
+      <div style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(90,75,255,.25);color:#5A4BFF;font-weight:600;font-size:14px;border-radius:999px;padding:7px 15px;box-shadow:0 4px 14px -6px rgba(90,75,255,.4);">
+        <span style="width:7px;height:7px;border-radius:50%;background:#FF6B57;"></span> Now with Qynbox Voice — your AI chief of staff
+      </div>
+      <h1 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:78px;line-height:1.02;letter-spacing:-.035em;margin:26px auto 0;max-width:980px;">The inbox that <span style="background:linear-gradient(120deg,#5A4BFF,#8A6BFF 60%,#FF6B57);-webkit-background-clip:text;background-clip:text;color:transparent;">runs your day.</span></h1>
+      <p style="font-size:21px;line-height:1.5;color:#4A4E58;max-width:620px;margin:26px auto 0;font-weight:450;">Email, calendar, tasks and a voice assistant in one calm, blazing-fast workspace. Qynbox triages your inbox, plans your day, and gets things done — just ask.</p>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:34px;">
+        <span style="background:#5A4BFF;color:#fff;font-weight:600;font-size:17px;border-radius:999px;padding:16px 30px;box-shadow:0 14px 30px -10px rgba(90,75,255,.8);display:flex;align-items:center;gap:9px;">Start free trial <span>→</span></span>
+        <span style="background:#fff;border:1px solid rgba(15,17,21,.14);font-weight:600;font-size:17px;border-radius:999px;padding:16px 28px;display:flex;align-items:center;gap:10px;"><span style="width:22px;height:22px;border-radius:50%;background:#0F1115;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;">▶</span> Watch the tour</span>
+      </div>
+      <div style="font-size:14px;color:#7A7E87;margin-top:18px;">Free for 14 days · No credit card · macOS, Windows, iOS & web</div>
+
+      <!-- app preview window -->
+      <div style="max-width:1180px;margin:62px auto -1px;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -2px 0 rgba(15,17,21,.04),0 50px 90px -40px rgba(15,17,21,.45);border:1px solid rgba(15,17,21,.1);border-bottom:none;background:#fff;text-align:left;">
+        <!-- window bar -->
+        <div style="display:flex;align-items:center;gap:14px;padding:13px 18px;background:#F4F2EF;border-bottom:1px solid rgba(15,17,21,.06);">
+          <div style="display:flex;gap:7px;"><span style="width:12px;height:12px;border-radius:50%;background:#FF6B57;"></span><span style="width:12px;height:12px;border-radius:50%;background:#FFC24B;"></span><span style="width:12px;height:12px;border-radius:50%;background:#38C172;"></span></div>
+          <div style="flex:1;display:flex;justify-content:center;"><div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:8px;padding:5px 16px;font-size:13px;color:#7A7E87;display:flex;gap:8px;align-items:center;"><span style="color:#5A4BFF;">⌘K</span> Ask Qynbox anything…</div></div>
+        </div>
+        <div style="display:flex;height:520px;">
+          <!-- rail -->
+          <div style="width:74px;background:#0F1115;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:6px;">
+            <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:20px;margin-bottom:14px;">Q</div>
+            <div style="width:44px;height:44px;border-radius:13px;background:rgba(90,75,255,.25);display:flex;align-items:center;justify-content:center;color:#fff;">✉</div>
+            <div style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#7B8090;">📅</div>
+            <div style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#7B8090;">✓</div>
+            <div style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#7B8090;">🎙</div>
+            <div style="margin-top:auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);"></div>
+          </div>
+          <!-- inbox list -->
+          <div style="width:430px;border-right:1px solid rgba(15,17,21,.07);display:flex;flex-direction:column;">
+            <div style="padding:20px 22px 14px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;">Inbox <span style="color:#5A4BFF;font-size:15px;">3</span></div>
+              <div style="font-size:13px;color:#7A7E87;background:#F1EFFE;color:#5A4BFF;font-weight:600;padding:4px 10px;border-radius:999px;">Important first</div>
+            </div>
+            <div style="overflow:hidden;">
+              <div style="padding:14px 22px;border-left:3px solid #5A4BFF;background:#F7F5FF;display:flex;gap:13px;">
+                <div style="width:38px;height:38px;border-radius:50%;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">MR</div>
+                <div style="min-width:0;line-height:1.4;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:700;font-size:15px;">Maya Rivera</div><div style="font-size:12px;color:#9A9EA7;">9:42 AM</div></div><div style="font-weight:600;font-size:14px;margin-top:1px;">Q3 board deck — final review 🚀</div><div style="font-size:13px;color:#7A7E87;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Sending the revised numbers ahead of Thursday…</div></div>
+              </div>
+              <div style="padding:14px 22px;display:flex;gap:13px;">
+                <div style="width:38px;height:38px;border-radius:50%;background:#FF6B57;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">JC</div>
+                <div style="min-width:0;line-height:1.4;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:600;font-size:15px;">James Chen</div><div style="font-size:12px;color:#9A9EA7;">9:15 AM</div></div><div style="font-weight:500;font-size:14px;margin-top:1px;">Re: Contract redlines</div><div style="font-size:13px;color:#7A7E87;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Legal signed off. One small change on page 4…</div></div>
+              </div>
+              <div style="padding:14px 22px;display:flex;gap:13px;">
+                <div style="width:38px;height:38px;border-radius:50%;background:#38C172;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">AT</div>
+                <div style="min-width:0;line-height:1.4;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:600;font-size:15px;">Aria Thompson</div><div style="font-size:12px;color:#9A9EA7;">8:50 AM</div></div><div style="font-weight:500;font-size:14px;margin-top:1px;">Lunch next week?</div><div style="font-size:13px;color:#7A7E87;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Would love to catch up — Tuesday or Wed?</div></div>
+              </div>
+              <div style="padding:10px 22px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A0A4AD;">Snoozed by Qynbox · later</div>
+              <div style="padding:14px 22px;display:flex;gap:13px;opacity:.6;">
+                <div style="width:38px;height:38px;border-radius:50%;background:#E6E3F8;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">N</div>
+                <div style="min-width:0;line-height:1.4;"><div style="font-weight:500;font-size:15px;">Newsletter · The Brief</div><div style="font-size:13px;color:#7A7E87;margin-top:2px;">5 stories to start your morning</div></div>
+              </div>
+            </div>
+          </div>
+          <!-- right pane: today + voice -->
+          <div style="flex:1;background:linear-gradient(180deg,#FBFAFF,#fff);display:flex;flex-direction:column;padding:22px;gap:16px;">
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:18px;">Today · Tue, Jun 11</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:2px;">10:00</div><div style="flex:1;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:9px;padding:10px 13px;"><div style="font-weight:600;font-size:14px;">Board prep w/ Maya</div><div style="font-size:12px;color:#5A4BFF;">30 min · Zoom</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:2px;">13:00</div><div style="flex:1;background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:9px;padding:10px 13px;"><div style="font-weight:600;font-size:14px;">Lunch — Aria</div><div style="font-size:12px;color:#FF6B57;">Tartine, 12th St</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:2px;">15:30</div><div style="flex:1;background:#F2F1F4;border-left:3px solid #B9BDC7;border-radius:9px;padding:10px 13px;"><div style="font-weight:600;font-size:14px;">Deep work — deck</div><div style="font-size:12px;color:#7A7E87;">90 min · Focus</div></div></div>
+            <!-- voice -->
+            <div style="margin-top:auto;background:#0F1115;border-radius:16px;padding:16px;color:#fff;position:relative;overflow:hidden;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="position:relative;width:42px;height:42px;flex-shrink:0;">
+                  <div style="position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);animation:qb-pulse 2.2s ease-in-out infinite;"></div>
+                  <div style="position:absolute;inset:0;border-radius:50%;border:2px solid #8A6BFF;animation:qb-ring 2.2s ease-out infinite;"></div>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:3px;height:26px;">
+                  <span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span>
+                  <span style="width:3px;height:100%;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .15s;"></span>
+                  <span style="width:3px;height:100%;background:#FF6B57;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .3s;"></span>
+                  <span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .45s;"></span>
+                  <span style="width:3px;height:100%;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .6s;"></span>
+                </div>
+              </div>
+              <div style="font-size:13px;color:#B9BDC7;margin-top:12px;">“Reply to Maya, move my 3:30 to tomorrow, and add <span style="color:#fff;">‘finish deck’</span> to today.”</div>
+              <div style="font-size:12px;color:#8A6BFF;margin-top:6px;font-weight:600;">✓ Done — 3 actions completed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- trust bar -->
+    <div style="background:#0F1115;padding:30px 48px;display:flex;align-items:center;justify-content:center;gap:46px;flex-wrap:wrap;">
+      <span style="color:#7B8090;font-size:14px;font-weight:600;">Trusted by fast-moving teams at</span>
+      <div style="display:flex;gap:40px;align-items:center;color:#E6E7EA;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;opacity:.85;">
+        <span>Northwind</span><span>Lumen</span><span>Vertex</span><span style="font-style:italic;">forma</span><span>Cobalt</span><span>Halcyon</span>
+      </div>
+    </div>
+
+    <!-- FEATURE: voice -->
+    <div style="padding:104px 48px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1240px;margin:0 auto;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#5A4BFF;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;">🎙 Qynbox voice</div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:46px;line-height:1.06;letter-spacing:-.03em;margin:16px 0 0;">Just say it.<br>Consider it done.</h2>
+        <p style="font-size:18px;line-height:1.6;color:#4A4E58;margin:18px 0 0;max-width:460px;">Your hands-free chief of staff. Draft replies, reschedule meetings, capture tasks and search everything — out loud, in plain language. Qynbox understands context across your whole workspace.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:28px;">
+          <div style="display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;"><span style="width:26px;height:26px;border-radius:8px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span> Natural multi-step commands</div>
+          <div style="display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;"><span style="width:26px;height:26px;border-radius:8px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span> Reads & summarizes your inbox aloud</div>
+          <div style="display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;"><span style="width:26px;height:26px;border-radius:8px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:13px;">✓</span> Private by default — runs on-device</div>
+        </div>
+      </div>
+      <div style="background:linear-gradient(160deg,#15171E,#0B0C12);border-radius:24px;padding:40px;position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 40px 80px -30px rgba(15,17,21,.6);">
+        <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.5),transparent 70%);top:-60px;right:-60px;filter:blur(10px);"></div>
+        <div style="position:relative;width:150px;height:150px;">
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.5);animation:qb-ring 2.6s ease-out infinite;"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.5);animation:qb-ring 2.6s ease-out infinite 1.3s;"></div>
+          <div style="position:absolute;inset:22px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 50px rgba(90,75,255,.7);animation:qb-pulse 2.6s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:42px;">🎙</div>
+        </div>
+        <div style="margin-top:38px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 20px;color:#fff;max-width:340px;text-align:center;">
+          <div style="font-size:12px;color:#8A6BFF;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Listening</div>
+          <div style="font-size:16px;margin-top:8px;line-height:1.4;">“Summarize unread from my team and<br>schedule focus time this afternoon.”<span style="display:inline-block;width:2px;height:17px;background:#fff;margin-left:2px;vertical-align:-3px;animation:qb-caret 1s step-end infinite;"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE: calendar + tasks -->
+    <div style="padding:24px 48px 104px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1240px;margin:0 auto;">
+      <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:24px;padding:26px;box-shadow:0 30px 70px -40px rgba(15,17,21,.4);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">June 2026</div><div style="display:flex;gap:6px;"><span style="width:28px;height:28px;border-radius:8px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;color:#7A7E87;">‹</span><span style="width:28px;height:28px;border-radius:8px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;color:#7A7E87;">›</span></div></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px;color:#9A9EA7;font-weight:600;margin-bottom:6px;"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;">
+          <span style="padding:8px 0;color:#C3C6CD;">26</span><span style="padding:8px 0;color:#C3C6CD;">27</span><span style="padding:8px 0;color:#C3C6CD;">28</span><span style="padding:8px 0;color:#C3C6CD;">29</span><span style="padding:8px 0;color:#C3C6CD;">30</span><span style="padding:8px 0;color:#C3C6CD;">31</span><span style="padding:8px 0;">1</span>
+          <span style="padding:8px 0;">2</span><span style="padding:8px 0;">3</span><span style="padding:8px 0;">4</span><span style="padding:8px 0;">5</span><span style="padding:8px 0;">6</span><span style="padding:8px 0;color:#C3C6CD;">7</span><span style="padding:8px 0;color:#C3C6CD;">8</span>
+          <span style="padding:8px 0;">9</span><span style="padding:8px 0;">10</span><span style="padding:8px 0;background:#5A4BFF;color:#fff;border-radius:9px;font-weight:700;">11</span><span style="padding:8px 0;position:relative;">12<span style="position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#FF6B57;"></span></span><span style="padding:8px 0;">13</span><span style="padding:8px 0;color:#C3C6CD;">14</span><span style="padding:8px 0;color:#C3C6CD;">15</span>
+          <span style="padding:8px 0;">16</span><span style="padding:8px 0;">17</span><span style="padding:8px 0;">18</span><span style="padding:8px 0;">19</span><span style="padding:8px 0;">20</span><span style="padding:8px 0;color:#C3C6CD;">21</span><span style="padding:8px 0;color:#C3C6CD;">22</span>
+        </div>
+        <div style="margin-top:16px;border-top:1px solid rgba(15,17,21,.07);padding-top:14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:10px;align-items:center;font-size:14px;"><span style="width:9px;height:9px;border-radius:3px;background:#5A4BFF;"></span> Board prep w/ Maya · 10:00</div>
+          <div style="display:flex;gap:10px;align-items:center;font-size:14px;"><span style="width:9px;height:9px;border-radius:3px;background:#FF6B57;"></span> Lunch — Aria · 13:00</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#FF6B57;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;">📅 calendar + ✓ tasks</div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:46px;line-height:1.06;letter-spacing:-.03em;margin:16px 0 0;">Your whole day,<br>one calm view.</h2>
+        <p style="font-size:18px;line-height:1.6;color:#4A4E58;margin:18px 0 0;max-width:460px;">Email, meetings and to-dos live side by side. Turn any message into a task or event in one keystroke. Qynbox auto-blocks focus time and protects it from the chaos.</p>
+        <div style="display:flex;gap:14px;margin-top:28px;">
+          <div style="flex:1;background:#F7F5FF;border-radius:16px;padding:18px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:30px;color:#5A4BFF;">2.4h</div><div style="font-size:14px;color:#4A4E58;margin-top:2px;">focus time saved daily</div></div>
+          <div style="flex:1;background:#FFF1ED;border-radius:16px;padding:18px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:30px;color:#FF6B57;">0</div><div style="font-size:14px;color:#4A4E58;margin-top:2px;">double-bookings, ever</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- speed cards -->
+    <div style="background:#F4F2EF;padding:96px 48px;">
+      <div style="max-width:1240px;margin:0 auto;text-align:center;">
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.03em;margin:0;">Built for speed. Designed to disappear.</h2>
+        <p style="font-size:18px;color:#4A4E58;margin:14px auto 0;max-width:560px;">Every interaction is a keystroke away. Qynbox stays out of your way so you can move at the speed of thought.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;text-align:left;">
+          <div style="background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:20px;padding:28px;">
+            <div style="width:46px;height:46px;border-radius:13px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:20px;">⌘</div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:18px;">Command bar</div>
+            <p style="font-size:15px;color:#5B606B;line-height:1.55;margin:8px 0 0;">Do anything in one shortcut — reply, snooze, schedule, search. ⌘K is your superpower.</p>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:20px;padding:28px;">
+            <div style="width:46px;height:46px;border-radius:13px;background:#FFF1ED;color:#FF6B57;display:flex;align-items:center;justify-content:center;font-size:20px;">✦</div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:18px;">AI triage</div>
+            <p style="font-size:15px;color:#5B606B;line-height:1.55;margin:8px 0 0;">Qynbox sorts what matters, drafts replies in your voice, and snoozes the noise automatically.</p>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:20px;padding:28px;">
+            <div style="width:46px;height:46px;border-radius:13px;background:#E9F8EF;color:#38C172;display:flex;align-items:center;justify-content:center;font-size:20px;">⚡</div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:18px;">Instant everything</div>
+            <p style="font-size:15px;color:#5B606B;line-height:1.55;margin:8px 0 0;">Sub-100ms search across mail, events and tasks. No spinners. No waiting. Ever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- docs preview callout -->
+    <div style="padding:96px 48px;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;color:#5A4BFF;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;">📖 docs & guides</div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1.07;letter-spacing:-.03em;margin:16px 0 0;">Everything you need to master Qynbox.</h2>
+        <p style="font-size:18px;line-height:1.6;color:#4A4E58;margin:18px 0 0;max-width:440px;">Searchable docs, keyboard-shortcut reference, voice command library and step-by-step setup guides. Get productive in minutes.</p>
+        <span style="display:inline-flex;align-items:center;gap:9px;margin-top:26px;background:#0F1115;color:#fff;font-weight:600;font-size:16px;border-radius:999px;padding:14px 26px;">Read the docs →</span>
+      </div>
+      <div style="background:#0F1115;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -36px rgba(15,17,21,.6);">
+        <div style="display:flex;height:300px;">
+          <div style="width:160px;background:rgba(255,255,255,.03);padding:20px 16px;font-size:13px;color:#9A9EA7;display:flex;flex-direction:column;gap:13px;border-right:1px solid rgba(255,255,255,.06);">
+            <div style="color:#fff;font-weight:700;">Getting started</div>
+            <div style="color:#8A6BFF;font-weight:600;">↳ Quick setup</div>
+            <div>↳ Connect mail</div>
+            <div style="color:#fff;font-weight:700;margin-top:6px;">Voice</div>
+            <div>↳ Commands</div>
+            <div>↳ Privacy</div>
+            <div style="color:#fff;font-weight:700;margin-top:6px;">Shortcuts</div>
+          </div>
+          <div style="flex:1;padding:24px 26px;color:#fff;">
+            <div style="font-size:12px;color:#8A6BFF;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Getting started</div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:24px;margin-top:8px;">Quick setup</div>
+            <p style="font-size:14px;color:#B9BDC7;line-height:1.6;margin:12px 0 0;">Connect your accounts and Qynbox imports mail, calendar and contacts in seconds — then triages your first inbox automatically.</p>
+            <div style="margin-top:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:13px 15px;font-family:ui-monospace,monospace;font-size:13px;color:#8A6BFF;">⌘ K → “connect google workspace”</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- testimonial -->
+    <div style="background:linear-gradient(135deg,#EFEBFF,#FFF1ED);padding:90px 48px;text-align:center;">
+      <div style="max-width:880px;margin:0 auto;">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:34px;line-height:1.32;letter-spacing:-.02em;">“I get to inbox zero before my coffee's cold. Qynbox Voice plans my entire day while I walk to the office — it's the first tool that actually <span style="color:#5A4BFF;">gives me time back.</span>”</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:13px;margin-top:30px;"><div style="width:48px;height:48px;border-radius:50%;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">DK</div><div style="text-align:left;"><div style="font-weight:700;font-size:16px;">Devon Kerr</div><div style="font-size:14px;color:#5B606B;">COO, Northwind</div></div></div>
+      </div>
+    </div>
+
+    <!-- final CTA -->
+    <div style="background:#0B0C12;padding:104px 48px;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.4),transparent 70%);top:-180px;left:50%;transform:translateX(-50%);filter:blur(20px);"></div>
+      <div style="position:relative;">
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:58px;letter-spacing:-.03em;color:#fff;margin:0;line-height:1.05;">Take back your day.</h2>
+        <p style="font-size:19px;color:#9EA2AC;margin:18px auto 0;max-width:480px;">Join thousands of executives who run their work — and their inbox — from one calm command center.</p>
+        <div style="display:flex;gap:14px;justify-content:center;margin-top:34px;">
+          <span style="background:#5A4BFF;color:#fff;font-weight:600;font-size:17px;border-radius:999px;padding:16px 32px;box-shadow:0 16px 36px -12px rgba(90,75,255,.9);">Start free trial →</span>
+          <span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:17px;border-radius:999px;padding:16px 30px;">Book a demo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div style="background:#0B0C12;border-top:1px solid rgba(255,255,255,.07);padding:54px 48px;display:flex;justify-content:space-between;color:#8A8E98;font-size:14px;">
+      <div style="max-width:280px;">
+        <div style="display:flex;align-items:center;gap:9px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:20px;color:#fff;"><span style="width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;font-size:15px;">Q</span> Qynbox</div>
+        <p style="margin:14px 0 0;line-height:1.6;">The command center for your day. Email, calendar, tasks & voice — beautifully fast.</p>
+      </div>
+      <div style="display:flex;gap:64px;">
+        <div style="display:flex;flex-direction:column;gap:11px;"><div style="color:#fff;font-weight:600;">Product</div><span>Features</span><span>Voice</span><span>Pricing</span><span>Download</span></div>
+        <div style="display:flex;flex-direction:column;gap:11px;"><div style="color:#fff;font-weight:600;">Resources</div><span>Docs</span><span>Shortcuts</span><span>Blog</span><span>Support</span></div>
+        <div style="display:flex;flex-direction:column;gap:11px;"><div style="color:#fff;font-weight:600;">Company</div><span>About</span><span>Careers</span><span>Privacy</span><span>Terms</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 02 DOCS ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">02</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Docs page</span>
+  </div>
+
+  <div data-screen-label="Docs" style="width:1440px;height:920px;background:#FBFAF8;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);display:flex;flex-direction:column;">
+    <!-- docs nav -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid rgba(15,17,21,.07);background:#fff;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="display:flex;align-items:center;gap:9px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:21px;"><span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;">Q</span> Qynbox</div>
+        <span style="color:#C3C6CD;">/</span><span style="color:#5B606B;font-weight:600;font-size:16px;">Docs</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="background:#F4F2EF;border:1px solid rgba(15,17,21,.08);border-radius:10px;padding:9px 16px;width:300px;display:flex;align-items:center;gap:9px;color:#9A9EA7;font-size:14px;"><span>⌕</span> Search docs… <span style="margin-left:auto;font-size:12px;background:#fff;border:1px solid rgba(15,17,21,.1);border-radius:5px;padding:1px 6px;">⌘K</span></div>
+        <span style="font-size:15px;font-weight:600;color:#3A3E47;">Log in</span>
+      </div>
+    </div>
+    <div style="display:flex;flex:1;min-height:0;">
+      <!-- sidebar -->
+      <div style="width:264px;border-right:1px solid rgba(15,17,21,.07);padding:28px 22px;background:#FBFAF8;overflow:hidden;font-size:14px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A0A4AD;margin-bottom:12px;">Getting started</div>
+        <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:22px;">
+          <div style="padding:8px 12px;border-radius:9px;background:#EFEBFF;color:#5A4BFF;font-weight:700;">Introduction</div>
+          <div style="padding:8px 12px;color:#4A4E58;">Quick setup</div>
+          <div style="padding:8px 12px;color:#4A4E58;">Connect your accounts</div>
+          <div style="padding:8px 12px;color:#4A4E58;">The command bar</div>
+        </div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A0A4AD;margin-bottom:12px;">Qynbox Voice</div>
+        <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:22px;">
+          <div style="padding:8px 12px;color:#4A4E58;">Voice commands</div>
+          <div style="padding:8px 12px;color:#4A4E58;">Multi-step actions</div>
+          <div style="padding:8px 12px;color:#4A4E58;">Privacy & on-device</div>
+        </div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A0A4AD;margin-bottom:12px;">Workflows</div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="padding:8px 12px;color:#4A4E58;">Calendar & scheduling</div>
+          <div style="padding:8px 12px;color:#4A4E58;">Tasks & to-dos</div>
+          <div style="padding:8px 12px;color:#4A4E58;">Keyboard shortcuts</div>
+        </div>
+      </div>
+      <!-- content -->
+      <div style="flex:1;padding:46px 64px;overflow:hidden;">
+        <div style="font-size:13px;color:#7A7E87;display:flex;gap:8px;align-items:center;">Getting started <span style="color:#C3C6CD;">›</span> <span style="color:#5A4BFF;font-weight:600;">Introduction</span></div>
+        <h1 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:48px;letter-spacing:-.03em;margin:14px 0 0;">Welcome to Qynbox</h1>
+        <p style="font-size:19px;line-height:1.6;color:#4A4E58;margin:18px 0 0;max-width:620px;">Qynbox brings your email, calendar, tasks and a voice assistant into a single, blazing-fast workspace. This guide will get you set up and productive in under five minutes.</p>
+        <div style="display:flex;gap:14px;margin:28px 0;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:20px;"><div style="font-size:22px;">⚡</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:17px;margin-top:8px;">Quick setup</div><div style="font-size:14px;color:#5B606B;margin-top:4px;">Connect accounts in 60 seconds.</div></div>
+          <div style="flex:1;min-width:200px;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:20px;"><div style="font-size:22px;">🎙</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:17px;margin-top:8px;">Voice commands</div><div style="font-size:14px;color:#5B606B;margin-top:4px;">Learn the phrases that save hours.</div></div>
+        </div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:27px;letter-spacing:-.02em;margin:30px 0 0;">Install & sign in</h2>
+        <p style="font-size:16px;line-height:1.65;color:#4A4E58;margin:12px 0 0;max-width:620px;">Download Qynbox for macOS, Windows or iOS — or use it right in your browser. Sign in with Google or Microsoft and your data syncs instantly across every device.</p>
+        <div style="background:#0F1115;border-radius:14px;padding:18px 22px;margin:18px 0;font-family:ui-monospace,monospace;font-size:14px;color:#E6E7EA;max-width:620px;">
+          <div style="color:#8A6BFF;">$ Qynbox connect</div>
+          <div style="color:#7B8090;margin-top:6px;"># importing mail, calendar & contacts…</div>
+          <div style="color:#38C172;margin-top:4px;">✓ 12,480 messages triaged · ready in 4.2s</div>
+        </div>
+        <div style="background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:0 12px 12px 0;padding:16px 20px;max-width:620px;margin-top:8px;"><div style="font-weight:700;font-size:14px;color:#FF6B57;">💡 Tip</div><div style="font-size:15px;color:#4A4E58;margin-top:4px;line-height:1.55;">Press <strong>⌘K</strong> anywhere to open the command bar — it's the fastest way to do literally anything in Qynbox.</div></div>
+      </div>
+      <!-- on this page -->
+      <div style="width:200px;border-left:1px solid rgba(15,17,21,.07);padding:46px 24px;font-size:13px;color:#7A7E87;">
+        <div style="font-weight:700;color:#A0A4AD;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-bottom:14px;">On this page</div>
+        <div style="display:flex;flex-direction:column;gap:11px;"><span style="color:#5A4BFF;font-weight:600;border-left:2px solid #5A4BFF;padding-left:10px;">Welcome</span><span style="padding-left:10px;">Install & sign in</span><span style="padding-left:10px;">Connect accounts</span><span style="padding-left:10px;">First triage</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 03 LOGIN ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">03</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Log in · animated</span>
+  </div>
+
+  <div data-screen-label="Login" style="width:1440px;height:880px;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.45);border:1px solid rgba(15,17,21,.08);display:flex;background:#07080C;position:relative;">
+    <!-- animated aurora -->
+    <div style="position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.55),transparent 65%);top:-200px;left:-120px;filter:blur(40px);animation:qb-aurora 16s ease-in-out infinite;"></div>
+    <div style="position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,87,.4),transparent 65%);bottom:-200px;left:180px;filter:blur(40px);animation:qb-aurora 20s ease-in-out infinite 2s;"></div>
+    <div style="position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(56,193,180,.32),transparent 65%);top:120px;left:480px;filter:blur(46px);animation:qb-aurora 24s ease-in-out infinite 1s;"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:46px 46px;"></div>
+
+    <!-- LEFT showcase -->
+    <div style="flex:1;position:relative;z-index:1;padding:48px 56px;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:11px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;color:#fff;"><span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 8px 22px -6px rgba(90,75,255,.8);">Q</span> Qynbox</div>
+        <div style="font-size:12px;font-weight:600;color:#8A6BFF;background:rgba(138,107,255,.12);border:1px solid rgba(138,107,255,.3);border-radius:999px;padding:6px 13px;">v3.0 · Voice</div>
+      </div>
+
+      <!-- center stage -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+        <!-- floating result cards -->
+        <div style="position:absolute;top:34px;left:6px;background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:11px;animation:qb-drift 7s ease-in-out infinite;box-shadow:0 16px 40px -16px rgba(0,0,0,.6);">
+          <span style="width:30px;height:30px;border-radius:9px;background:rgba(56,193,114,.22);color:#5CE49B;display:flex;align-items:center;justify-content:center;">✓</span><div><div style="color:#fff;font-weight:600;font-size:13px;">Replied to Maya</div><div style="color:#8A8E98;font-size:11px;">in your voice · 2s ago</div></div>
+        </div>
+        <div style="position:absolute;top:90px;right:0;background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:11px;animation:qb-drift2 8.5s ease-in-out infinite .6s;box-shadow:0 16px 40px -16px rgba(0,0,0,.6);">
+          <span style="width:30px;height:30px;border-radius:9px;background:rgba(90,75,255,.22);color:#A99BFF;display:flex;align-items:center;justify-content:center;">📅</span><div><div style="color:#fff;font-weight:600;font-size:13px;">Moved 3:30 → tomorrow</div><div style="color:#8A8E98;font-size:11px;">calendar updated</div></div>
+        </div>
+        <div style="position:absolute;bottom:46px;left:40px;background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:11px;animation:qb-drift 9s ease-in-out infinite 1.2s;box-shadow:0 16px 40px -16px rgba(0,0,0,.6);">
+          <span style="width:30px;height:30px;border-radius:9px;background:rgba(255,107,87,.22);color:#FF9B87;display:flex;align-items:center;justify-content:center;">✓</span><div><div style="color:#fff;font-weight:600;font-size:13px;">Added “finish deck”</div><div style="color:#8A8E98;font-size:11px;">to today · high priority</div></div>
+        </div>
+
+        <!-- orb -->
+        <div style="position:relative;width:184px;height:184px;animation:qb-bob 5s ease-in-out infinite;">
+          <div style="position:absolute;inset:-28px;border-radius:50%;background:conic-gradient(from 0deg,#5A4BFF,#8A6BFF,#FF6B57,#38C1B4,#5A4BFF);filter:blur(22px);opacity:.5;animation:qb-spin 9s linear infinite;"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite;"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite 1.5s;"></div>
+          <div style="position:absolute;inset:34px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 60px rgba(90,75,255,.8);animation:qb-pulse 3s ease-in-out infinite;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:38px;">
+            <span style="width:4px;height:18px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:4px;height:30px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .12s;"></span><span style="width:4px;height:22px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .24s;"></span><span style="width:4px;height:34px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .36s;"></span><span style="width:4px;height:20px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .48s;"></span>
+          </div>
+        </div>
+
+        <!-- typed command -->
+        <div style="margin-top:40px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 20px;max-width:380px;">
+          <div style="font-size:11px;color:#8A6BFF;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:#FF6B57;animation:qb-pulse 1.4s ease-in-out infinite;"></span> Listening</div>
+          <div style="margin-top:9px;white-space:nowrap;"><span style="display:inline-block;white-space:nowrap;border-right:2px solid #fff;padding-right:3px;animation:qb-caret 1s step-end infinite;color:#fff;font-size:15px;">“Catch me up and plan my morning.”</span></div>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:42px;line-height:1.05;letter-spacing:-.03em;color:#fff;margin:0;">Welcome back to calm.</h2>
+        <div style="display:flex;align-items:center;gap:22px;margin-top:20px;color:#6B6F79;font-size:13px;font-weight:600;"><span>Trusted by teams at</span><span style="color:#C7CAD2;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;">Northwind</span><span style="color:#C7CAD2;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;">Lumen</span><span style="color:#C7CAD2;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-style:italic;">forma</span><span style="color:#C7CAD2;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;">Cobalt</span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT form -->
+    <div style="width:600px;background:rgba(9,10,16,.82);border-left:1px solid rgba(255,255,255,.09);padding:64px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;">
+      <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:36px;color:#fff;letter-spacing:-.02em;">Log in</div>
+      <div style="font-size:15px;color:#9EA2AC;margin-top:8px;">New to Qynbox? <span style="color:#8A6BFF;font-weight:600;">Create your workspace →</span></div>
+      <div style="display:flex;gap:10px;margin-top:30px;">
+        <div style="flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px;text-align:center;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;"><span style="width:18px;height:18px;border-radius:50%;background:#fff;color:#0B0C12;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">G</span> Google</div>
+        <div style="flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px;text-align:center;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;"><span style="color:#5A4BFF;font-size:16px;">⊞</span> Microsoft</div>
+        <div style="flex:0 0 52px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px;text-align:center;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin:24px 0;color:#6B6F79;font-size:13px;"><div style="flex:1;height:1px;background:rgba(255,255,255,.12);"></div> or continue with email <div style="flex:1;height:1px;background:rgba(255,255,255,.12);"></div></div>
+      <label style="font-size:13px;color:#9EA2AC;font-weight:600;">Work email</label>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;margin-top:7px;color:#fff;font-size:15px;display:flex;align-items:center;gap:10px;"><span style="color:#6B6F79;">✉</span> devon@northwind.co</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;"><label style="font-size:13px;color:#9EA2AC;font-weight:600;">Password</label><span style="color:#8A6BFF;font-weight:600;font-size:13px;">Forgot?</span></div>
+      <div style="background:rgba(255,255,255,.05);border:1px solid #5A4BFF;box-shadow:0 0 0 4px rgba(90,75,255,.18);border-radius:12px;padding:14px 16px;margin-top:7px;color:#fff;font-size:15px;display:flex;align-items:center;gap:10px;"><span style="color:#6B6F79;">🔒</span> ••••••••••••<span style="margin-left:auto;color:#8A6BFF;font-size:13px;font-weight:600;">show</span></div>
+      <label style="display:flex;align-items:center;gap:9px;margin-top:18px;font-size:14px;color:#9EA2AC;"><span style="width:18px;height:18px;border-radius:5px;background:#5A4BFF;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;">✓</span> Keep me signed in on this device</label>
+      <div style="position:relative;overflow:hidden;background:linear-gradient(120deg,#5A4BFF,#8A6BFF,#5A4BFF);background-size:200% 100%;animation:qb-shift 4s ease infinite;color:#fff;font-weight:700;font-size:16px;border-radius:12px;padding:16px;text-align:center;margin-top:24px;box-shadow:0 14px 34px -10px rgba(90,75,255,.8);display:flex;align-items:center;justify-content:center;gap:9px;">
+        <span style="position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:qb-sheen 3.4s ease-in-out infinite;"></span>
+        Log in <span>→</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;">
+        <span style="color:#9EA2AC;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;">✦ Email me a magic link</span>
+        <span style="width:4px;height:4px;border-radius:50%;background:#3A3E47;"></span>
+        <span style="color:#9EA2AC;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;">⊡ Face ID</span>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#6B6F79;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:7px;"><span style="color:#5CE49B;">🔒</span> End-to-end encrypted · SOC 2 Type II</div>
+    </div>
+  </div>
+
+  <!-- ============ 04 SIGN UP ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">04</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Sign up · animated</span>
+  </div>
+
+  <div data-screen-label="Signup" style="width:1440px;height:900px;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.45);border:1px solid rgba(15,17,21,.08);display:flex;background:#FBFAF8;position:relative;">
+    <!-- left form -->
+    <div style="width:600px;padding:44px 64px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;overflow:hidden;">
+      <div style="display:flex;align-items:center;gap:11px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;color:#0F1115;margin-bottom:22px;"><span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;">Q</span> Qynbox</div>
+      <!-- steps -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:26px;font-size:13px;font-weight:600;">
+        <span style="width:24px;height:24px;border-radius:50%;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;">1</span><span style="color:#0F1115;">Account</span>
+        <span style="flex:0 0 30px;height:2px;background:#5A4BFF;border-radius:2px;"></span>
+        <span style="width:24px;height:24px;border-radius:50%;background:#E6E3F8;color:#5A4BFF;display:flex;align-items:center;justify-content:center;">2</span><span style="color:#9A9EA7;">Connect</span>
+        <span style="flex:0 0 30px;height:2px;background:#E6E3F8;border-radius:2px;"></span>
+        <span style="width:24px;height:24px;border-radius:50%;background:#F2F1F4;color:#9A9EA7;display:flex;align-items:center;justify-content:center;">3</span><span style="color:#9A9EA7;">Voice</span>
+      </div>
+      <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:40px;letter-spacing:-.03em;margin:0;">Create your workspace</h2>
+      <p style="font-size:16px;color:#5B606B;margin:10px 0 0;display:flex;align-items:center;gap:8px;"><span style="width:18px;height:18px;border-radius:50%;background:#E9F8EF;color:#38C172;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">✓</span> 14-day free trial · no credit card required</p>
+      <div style="display:flex;gap:10px;margin-top:22px;">
+        <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.12);border-radius:12px;padding:12px;text-align:center;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;"><span style="width:18px;height:18px;border-radius:50%;background:#0F1115;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;">G</span> Google</div>
+        <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.12);border-radius:12px;padding:12px;text-align:center;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;"><span style="color:#5A4BFF;font-size:15px;">⊞</span> Microsoft</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin:20px 0;color:#9A9EA7;font-size:13px;"><div style="flex:1;height:1px;background:rgba(15,17,21,.1);"></div> or with email <div style="flex:1;height:1px;background:rgba(15,17,21,.1);"></div></div>
+      <div style="display:flex;gap:14px;">
+        <div style="flex:1;"><label style="font-size:13px;color:#5B606B;font-weight:600;">First name</label><div style="background:#fff;border:1px solid rgba(15,17,21,.12);border-radius:12px;padding:13px 15px;margin-top:7px;font-size:15px;">Devon</div></div>
+        <div style="flex:1;"><label style="font-size:13px;color:#5B606B;font-weight:600;">Last name</label><div style="background:#fff;border:1px solid rgba(15,17,21,.12);border-radius:12px;padding:13px 15px;margin-top:7px;font-size:15px;">Kerr</div></div>
+      </div>
+      <label style="font-size:13px;color:#5B606B;font-weight:600;margin-top:16px;display:block;">Work email</label>
+      <div style="background:#fff;border:1px solid #5A4BFF;box-shadow:0 0 0 4px rgba(90,75,255,.14);border-radius:12px;padding:13px 15px;margin-top:7px;font-size:15px;display:flex;align-items:center;gap:9px;"><span style="color:#9A9EA7;">✉</span> devon@northwind.co<span style="margin-left:auto;color:#38C172;font-size:13px;font-weight:600;">✓ valid</span></div>
+      <label style="font-size:13px;color:#5B606B;font-weight:600;margin-top:16px;display:block;">Password</label>
+      <div style="background:#fff;border:1px solid rgba(15,17,21,.12);border-radius:12px;padding:13px 15px;margin-top:7px;font-size:15px;display:flex;align-items:center;gap:9px;"><span style="color:#9A9EA7;">🔒</span> ••••••••••••<span style="margin-left:auto;color:#5A4BFF;font-size:13px;font-weight:600;">show</span></div>
+      <div style="display:flex;gap:5px;margin-top:10px;"><span style="flex:1;height:5px;border-radius:3px;background:#38C172;"></span><span style="flex:1;height:5px;border-radius:3px;background:#38C172;"></span><span style="flex:1;height:5px;border-radius:3px;background:#38C172;"></span><span style="flex:1;height:5px;border-radius:3px;background:#E6E3F8;overflow:hidden;"><span style="display:block;height:100%;background:#38C172;animation:qb-fill 2.4s ease-in-out infinite;"></span></span></div>
+      <div style="font-size:12px;color:#38C172;margin-top:6px;font-weight:600;">Strong — nice and secure</div>
+      <label style="font-size:13px;color:#5B606B;font-weight:600;margin-top:18px;display:block;">Your role</label>
+      <div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;">
+        <span style="background:#5A4BFF;color:#fff;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;">Executive</span>
+        <span style="background:#fff;border:1px solid rgba(15,17,21,.14);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:#5B606B;">Founder</span>
+        <span style="background:#fff;border:1px solid rgba(15,17,21,.14);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:#5B606B;">Manager</span>
+        <span style="background:#fff;border:1px solid rgba(15,17,21,.14);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:#5B606B;">Other</span>
+      </div>
+      <label style="display:flex;align-items:flex-start;gap:9px;margin-top:20px;font-size:13px;color:#5B606B;line-height:1.5;"><span style="width:18px;height:18px;border-radius:5px;background:#5A4BFF;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;flex-shrink:0;margin-top:1px;">✓</span> I agree to the <span style="color:#5A4BFF;font-weight:600;">Terms</span> &amp; <span style="color:#5A4BFF;font-weight:600;">Privacy Policy</span></label>
+      <div style="position:relative;overflow:hidden;background:linear-gradient(120deg,#5A4BFF,#8A6BFF,#5A4BFF);background-size:200% 100%;animation:qb-shift 4s ease infinite;color:#fff;font-weight:700;font-size:16px;border-radius:12px;padding:16px;text-align:center;margin-top:22px;box-shadow:0 14px 34px -10px rgba(90,75,255,.8);display:flex;align-items:center;justify-content:center;gap:9px;"><span style="position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:qb-sheen 3.4s ease-in-out infinite;"></span>Continue to setup <span>→</span></div>
+      <div style="text-align:center;font-size:14px;color:#5B606B;margin-top:16px;">Already have an account? <span style="color:#5A4BFF;font-weight:600;">Log in</span></div>
+    </div>
+    <!-- right panel -->
+    <div style="flex:1;background:linear-gradient(160deg,#15171E,#0B0C12);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:64px;">
+      <div style="position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.5),transparent 68%);top:-120px;right:-120px;filter:blur(22px);animation:qb-float 9s ease-in-out infinite;"></div>
+      <div style="position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,87,.38),transparent 68%);bottom:-120px;right:80px;filter:blur(22px);animation:qb-float2 11s ease-in-out infinite;"></div>
+      <div style="position:relative;z-index:1;color:#fff;display:flex;flex-direction:column;height:100%;justify-content:center;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A6BFF;display:flex;align-items:center;gap:8px;"><span style="width:7px;height:7px;border-radius:50%;background:#8A6BFF;animation:qb-pulse 1.4s ease-in-out infinite;"></span> Setting up</div>
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:36px;letter-spacing:-.02em;line-height:1.1;margin-top:12px;max-width:380px;">Your workspace is<br>assembling itself.</div>
+        <div style="margin-top:24px;max-width:400px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:#9EA2AC;margin-bottom:9px;"><span>Importing 12,480 messages…</span><span style="color:#8A6BFF;font-weight:700;">78%</span></div>
+          <div style="height:9px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;"><div style="width:78%;height:100%;background:linear-gradient(90deg,#5A4BFF,#8A6BFF);border-radius:5px;position:relative;overflow:hidden;"><span style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:qb-sheen 2s linear infinite;"></span></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;max-width:420px;">
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;animation:qb-bob 5s ease-in-out infinite;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="width:38px;height:38px;border-radius:11px;background:rgba(90,75,255,.3);display:flex;align-items:center;justify-content:center;font-size:18px;">✉</span><span style="font-size:11px;color:#5CE49B;font-weight:700;">● connected</span></div><div style="font-weight:700;font-size:15px;margin-top:13px;">Mail</div><div style="font-size:12px;color:#9EA2AC;">2 accounts</div></div>
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;animation:qb-bob 5s ease-in-out infinite .4s;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="width:38px;height:38px;border-radius:11px;background:rgba(255,107,87,.3);display:flex;align-items:center;justify-content:center;font-size:18px;">📅</span><span style="font-size:11px;color:#5CE49B;font-weight:700;">● synced</span></div><div style="font-weight:700;font-size:15px;margin-top:13px;">Calendar</div><div style="font-size:12px;color:#9EA2AC;">4 calendars</div></div>
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;animation:qb-bob 5s ease-in-out infinite .8s;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="width:38px;height:38px;border-radius:11px;background:rgba(56,193,114,.28);display:flex;align-items:center;justify-content:center;font-size:18px;">✓</span><span style="font-size:11px;color:#FFC24B;font-weight:700;display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border:2px solid #FFC24B;border-right-color:transparent;border-radius:50%;display:inline-block;animation:qb-spin .8s linear infinite;"></span> importing</span></div><div style="font-weight:700;font-size:15px;margin-top:13px;">Tasks</div><div style="font-size:12px;color:#9EA2AC;">from 6 sources</div></div>
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;animation:qb-bob 5s ease-in-out infinite 1.2s;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 0 20px rgba(90,75,255,.6);">🎙</span><span style="font-size:11px;color:#A99BFF;font-weight:700;">● ready</span></div><div style="font-weight:700;font-size:15px;margin-top:13px;">Voice</div><div style="font-size:12px;color:#9EA2AC;">your AI chief of staff</div></div>
+        </div>
+        <div style="margin-top:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;max-width:420px;display:flex;gap:13px;align-items:center;animation:qb-drift 8s ease-in-out infinite;">
+          <div style="display:flex;align-items:flex-end;gap:3px;height:24px;flex-shrink:0;"><span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:3px;height:100%;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .15s;"></span><span style="width:3px;height:100%;background:#FF6B57;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .3s;"></span><span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .45s;"></span></div>
+          <div style="font-size:13px;color:#C7CAD2;line-height:1.45;">Qynbox Voice is calibrating to your writing style…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 05 APP DASHBOARD ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">05</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">App dashboard · voice active</span>
+  </div>
+
+  <div data-screen-label="Dashboard" style="width:1440px;height:752px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);display:flex;">
+    <!-- rail -->
+    <div style="width:88px;background:linear-gradient(180deg,#17181F,#0A0B10);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:7px;position:relative;">
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 24px -6px rgba(90,75,255,.9);">Q</div>
+      <div style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;margin:12px 0 16px;" title="Compose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div style="position:relative;width:48px;height:46px;display:flex;align-items:center;justify-content:center;"><span style="position:absolute;left:-20px;width:4px;height:24px;border-radius:0 4px 4px 0;background:linear-gradient(#5A4BFF,#8A6BFF);box-shadow:0 0 12px rgba(90,75,255,.9);"></span><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,rgba(90,75,255,.35),rgba(138,107,255,.18));box-shadow:inset 0 0 0 1px rgba(138,107,255,.45);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 6Z"/><path d="M3 6h18M9 10l3 3 3-3"/></svg></div><span style="position:absolute;top:4px;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#FF6B57;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #14151C;">3</span></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Calendar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Tasks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;background:rgba(90,75,255,.16);box-shadow:inset 0 0 0 1px rgba(138,107,255,.3);display:flex;align-items:center;justify-content:center;color:#A99BFF;" title="Voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;align-items:center;"><div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></svg></div><div style="position:relative;width:40px;height:40px;"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">DK</div><span style="position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#38C172;border:2px solid #0A0B10;"></span></div></div>
+    </div>
+    <!-- inbox -->
+    <div style="width:440px;border-right:1px solid rgba(15,17,21,.07);display:flex;flex-direction:column;">
+      <div style="padding:24px 24px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(15,17,21,.06);">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;">Inbox</div>
+        <div style="display:flex;gap:8px;align-items:center;"><span style="background:#F1EFFE;color:#5A4BFF;font-weight:600;font-size:13px;padding:5px 11px;border-radius:999px;">3 important</span><span style="width:34px;height:34px;border-radius:10px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;">✎</span></div>
+      </div>
+      <div style="overflow:hidden;flex:1;">
+        <div style="padding:16px 24px;border-left:3px solid #5A4BFF;background:#F7F5FF;display:flex;gap:13px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">MR</div>
+          <div style="min-width:0;line-height:1.4;flex:1;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:700;font-size:15px;">Maya Rivera</div><div style="font-size:12px;color:#9A9EA7;">9:42 AM</div></div><div style="font-weight:600;font-size:14px;margin-top:1px;">Q3 board deck — final review 🚀</div><div style="font-size:13px;color:#7A7E87;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Sending the revised numbers ahead of Thursday's…</div></div>
+        </div>
+        <div style="padding:16px 24px;display:flex;gap:13px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#FF6B57;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">JC</div>
+          <div style="min-width:0;line-height:1.4;flex:1;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:600;font-size:15px;">James Chen</div><div style="font-size:12px;color:#9A9EA7;">9:15 AM</div></div><div style="font-weight:500;font-size:14px;margin-top:1px;">Re: Contract redlines</div><div style="font-size:13px;color:#7A7E87;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Legal signed off. One small change on page 4…</div></div>
+        </div>
+        <div style="padding:16px 24px;display:flex;gap:13px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#38C172;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">AT</div>
+          <div style="min-width:0;line-height:1.4;flex:1;"><div style="display:flex;justify-content:space-between;white-space:nowrap;gap:8px;"><div style="font-weight:600;font-size:15px;">Aria Thompson</div><div style="font-size:12px;color:#9A9EA7;">8:50 AM</div></div><div style="font-weight:500;font-size:14px;margin-top:1px;">Lunch next week?</div><div style="font-size:13px;color:#7A7E87;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Would love to catch up — Tuesday or Wed?</div></div>
+        </div>
+        <div style="padding:11px 24px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A0A4AD;">Done for now · auto-snoozed</div>
+        <div style="padding:16px 24px;display:flex;gap:13px;opacity:.55;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#E6E3F8;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">F</div>
+          <div style="min-width:0;line-height:1.4;flex:1;"><div style="font-weight:500;font-size:15px;">Figma</div><div style="font-size:13px;color:#7A7E87;margin-top:3px;">3 people commented on Board Deck</div></div>
+        </div>
+        <div style="padding:16px 24px;display:flex;gap:13px;opacity:.55;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#FFE9D6;color:#FF6B57;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">B</div>
+          <div style="min-width:0;line-height:1.4;flex:1;"><div style="font-weight:500;font-size:15px;">The Brief</div><div style="font-size:13px;color:#7A7E87;margin-top:3px;">5 stories to start your morning</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- right: today + tasks + voice -->
+    <div style="flex:1;display:flex;flex-direction:column;background:linear-gradient(180deg,#FBFAFF,#fff);">
+      <div style="padding:24px 28px;display:flex;gap:24px;flex:1;min-height:0;">
+        <!-- today schedule -->
+        <div style="flex:1;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">Today · Tue, Jun 11</div><div style="display:flex;gap:6px;"><span style="width:30px;height:30px;border-radius:9px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;color:#7A7E87;">‹</span><span style="width:30px;height:30px;border-radius:9px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;color:#7A7E87;">›</span></div></div>
+          <!-- Qynbox brief -->
+          <div style="background:linear-gradient(135deg,#EFEBFF,#F7F5FF);border:1px solid rgba(90,75,255,.18);border-radius:14px;padding:16px 18px;margin-bottom:18px;display:flex;gap:13px;align-items:flex-start;">
+            <span style="width:30px;height:30px;border-radius:9px;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;">✦</span>
+            <div><div style="font-weight:700;font-size:14px;color:#3A2E9E;">Your morning brief</div><div style="font-size:13px;color:#4A4E58;margin-top:3px;line-height:1.5;">3 emails need a reply, your board deck is due Thursday, and you have 2.5h of focus time protected this afternoon.</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:3px;">08:30</div><div style="flex:1;background:#F2F1F4;border-left:3px solid #B9BDC7;border-radius:10px;padding:11px 14px;"><div style="font-weight:600;font-size:14px;">Morning focus block</div><div style="font-size:12px;color:#7A7E87;">Triage + plan · protected</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:3px;">10:00</div><div style="flex:1;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:10px;padding:11px 14px;"><div style="font-weight:600;font-size:14px;">Board prep w/ Maya</div><div style="font-size:12px;color:#5A4BFF;">30 min · Zoom</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:3px;">11:30</div><div style="flex:1;background:#F2F1F4;border-left:3px solid #B9BDC7;border-radius:10px;padding:11px 14px;"><div style="font-weight:600;font-size:14px;">1:1 with James</div><div style="font-size:12px;color:#7A7E87;">25 min · Contract redlines</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:3px;">13:00</div><div style="flex:1;background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:10px;padding:11px 14px;"><div style="font-weight:600;font-size:14px;">Lunch — Aria</div><div style="font-size:12px;color:#FF6B57;">Tartine, 12th St</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:3px;">15:30</div><div style="flex:1;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:10px;padding:11px 14px;"><div style="font-weight:600;font-size:14px;">Deep work — board deck</div><div style="font-size:12px;color:#5A4BFF;">90 min · protected by Qynbox</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:12px;color:#9A9EA7;width:46px;padding-top:3px;">17:00</div><div style="flex:1;background:#F2F1F4;border-left:3px solid #B9BDC7;border-radius:10px;padding:11px 14px;"><div style="font-weight:600;font-size:14px;">Review &amp; wrap up</div><div style="font-size:12px;color:#7A7E87;">Clear inbox to zero</div></div></div>
+          </div>
+        </div>
+        <!-- tasks -->
+        <div style="width:248px;display:flex;flex-direction:column;">
+          <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;margin-bottom:16px;">To-do</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
+            <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:11px;padding:12px;"><span style="width:20px;height:20px;border-radius:6px;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</span><span style="color:#9A9EA7;text-decoration:line-through;">Send agenda to Maya</span></div>
+            <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #5A4BFF;border-radius:11px;padding:12px;box-shadow:0 4px 14px -8px rgba(90,75,255,.5);"><span style="width:20px;height:20px;border-radius:6px;border:2px solid #5A4BFF;"></span><span style="font-weight:600;">Finish board deck</span><span style="margin-left:auto;font-size:11px;background:#FFF1ED;color:#FF6B57;padding:2px 7px;border-radius:6px;font-weight:600;">today</span></div>
+            <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:11px;padding:12px;"><span style="width:20px;height:20px;border-radius:6px;border:2px solid #C3C6CD;"></span><span>Review James' redlines</span></div>
+            <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:11px;padding:12px;"><span style="width:20px;height:20px;border-radius:6px;border:2px solid #C3C6CD;"></span><span>Confirm lunch w/ Aria</span></div>
+            <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:11px;padding:12px;"><span style="width:20px;height:20px;border-radius:6px;border:2px solid #C3C6CD;"></span><span>Sign Q3 invoices</span></div>
+            <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:11px;padding:12px;"><span style="width:20px;height:20px;border-radius:6px;border:2px solid #C3C6CD;"></span><span>Book flights — NYC</span></div>
+            <div style="display:flex;gap:10px;align-items:center;border:1.5px dashed rgba(90,75,255,.35);border-radius:11px;padding:12px;color:#8A7FE0;font-weight:600;"><span style="font-size:17px;line-height:1;">+</span> Add a task</div>
+          </div>
+          <div style="margin-top:14px;background:#F7F5FF;border-radius:11px;padding:13px 14px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:#5B606B;font-weight:600;margin-bottom:7px;"><span>2 of 6 done</span><span style="color:#5A4BFF;">33%</span></div><div style="height:6px;border-radius:4px;background:#E6E3F8;overflow:hidden;"><div style="width:33%;height:100%;background:linear-gradient(90deg,#5A4BFF,#8A6BFF);border-radius:4px;"></div></div></div>
+          <div style="margin-top:12px;background:linear-gradient(135deg,#EFEBFF,#FFF1ED);border:1px solid rgba(90,75,255,.16);border-radius:11px;padding:12px 13px;display:flex;gap:10px;align-items:center;"><span style="width:26px;height:26px;border-radius:8px;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;">✦</span><div style="font-size:12px;color:#4A4E58;line-height:1.4;">Qynbox suggests doing <strong>Finish board deck</strong> in your 15:30 focus block.</div></div>
+        </div>
+      </div>
+      <!-- voice bar -->
+      <div style="margin:0 28px 28px;background:#0F1115;border-radius:18px;padding:20px 24px;color:#fff;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden;">
+        <div style="position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.4),transparent 70%);top:-120px;right:40px;filter:blur(10px);"></div>
+        <div style="position:relative;width:52px;height:52px;flex-shrink:0;">
+          <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.5);animation:qb-ring 2.4s ease-out infinite;"></div>
+          <div style="position:absolute;inset:8px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 30px rgba(90,75,255,.7);animation:qb-pulse 2.4s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:20px;">🎙</div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:3px;height:30px;flex-shrink:0;">
+          <span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:3px;height:100%;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .12s;"></span><span style="width:3px;height:100%;background:#FF6B57;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .24s;"></span><span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .36s;"></span><span style="width:3px;height:100%;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .48s;"></span><span style="width:3px;height:100%;background:#FF6B57;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .6s;"></span>
+        </div>
+        <div style="flex:1;position:relative;">
+          <div style="font-size:12px;color:#8A6BFF;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Qynbox voice · listening</div>
+          <div style="font-size:16px;margin-top:4px;">“Reply to Maya I'll review tonight, and block 30 minutes tomorrow morning.”<span style="display:inline-block;width:2px;height:17px;background:#fff;margin-left:3px;vertical-align:-3px;animation:qb-caret 1s step-end infinite;"></span></div>
+        </div>
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 16px;font-size:13px;font-weight:600;position:relative;">⌘K</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 06 FEATURES ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">06</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Features page · bento</span>
+  </div>
+  <div data-screen-label="Features" style="width:1440px;background:#FBFAF8;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid rgba(15,17,21,.06);">
+      <div style="display:flex;align-items:center;gap:42px;">
+        <div style="display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;"><span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;">Q</span> Qynbox</div>
+        <div style="display:flex;gap:28px;font-size:15px;font-weight:500;color:#3A3E47;"><span style="color:#5A4BFF;font-weight:600;">Features</span><span>Docs</span><span>Pricing</span><span>Company</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px;font-size:15px;font-weight:600;"><span style="color:#3A3E47;">Log in</span><span style="background:#0F1115;color:#fff;border-radius:999px;padding:11px 22px;">Get started →</span></div>
+    </div>
+    <div style="padding:80px 48px 28px;text-align:center;">
+      <div style="display:inline-flex;align-items:center;gap:8px;color:#5A4BFF;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;">✦ Features</div>
+      <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:54px;letter-spacing:-.03em;margin:14px 0 0;line-height:1.04;">Everything your day needs,<br>in one calm place.</h2>
+      <p style="font-size:19px;color:#4A4E58;margin:16px auto 0;max-width:560px;">Email, calendar, tasks and a voice assistant — woven into a single workspace that works the way you think.</p>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:24px 48px 90px;display:flex;flex-direction:column;gap:18px;">
+      <!-- row 1 -->
+      <div style="display:flex;gap:18px;">
+        <div style="flex:1.5;background:linear-gradient(160deg,#15171E,#0B0C12);border-radius:22px;padding:34px;color:#fff;position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.45),transparent 70%);top:-80px;right:-60px;filter:blur(10px);"></div>
+          <div style="position:relative;">
+            <div style="display:flex;align-items:center;gap:14px;"><div style="position:relative;width:58px;height:58px;flex-shrink:0;"><div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.5);animation:qb-ring 2.6s ease-out infinite;"></div><div style="position:absolute;inset:9px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 30px rgba(90,75,255,.7);animation:qb-pulse 2.6s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:22px;">🎙</div></div><div style="display:flex;align-items:flex-end;gap:3px;height:28px;"><span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:3px;height:100%;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .15s;"></span><span style="width:3px;height:100%;background:#FF6B57;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .3s;"></span><span style="width:3px;height:100%;background:#8A6BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .45s;"></span></div></div>
+            <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.02em;margin-top:22px;">Qynbox Voice</div>
+            <p style="font-size:16px;color:#B9BDC7;line-height:1.55;margin:10px 0 0;max-width:420px;">Your hands-free chief of staff. Speak in plain language — Qynbox drafts, schedules, captures and searches across your whole workspace.</p>
+          </div>
+          <div style="position:relative;display:flex;gap:9px;flex-wrap:wrap;">
+            <span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 14px;font-size:13px;">Multi-step commands</span><span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 14px;font-size:13px;">On-device privacy</span><span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 14px;font-size:13px;">Reads inbox aloud</span>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:18px;">
+          <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:22px;padding:28px;"><div style="width:46px;height:46px;border-radius:13px;background:#EFEBFF;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:20px;">✦</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:16px;">AI triage</div><p style="font-size:15px;color:#5B606B;line-height:1.5;margin:6px 0 0;">Important first. Noise auto-snoozed. Replies drafted in your voice.</p></div>
+          <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:22px;padding:28px;"><div style="width:46px;height:46px;border-radius:13px;background:#FFF1ED;color:#FF6B57;display:flex;align-items:center;justify-content:center;font-size:20px;">📅</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:16px;">Calendar</div><p style="font-size:15px;color:#5B606B;line-height:1.5;margin:6px 0 0;">Auto-blocks focus time and guards it from the chaos.</p></div>
+        </div>
+      </div>
+      <!-- row 2 -->
+      <div style="display:flex;gap:18px;">
+        <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:22px;padding:28px;"><div style="width:46px;height:46px;border-radius:13px;background:#F1EFFE;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:18px;">⌘</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:16px;">Command bar</div><p style="font-size:15px;color:#5B606B;line-height:1.5;margin:6px 0 0;">⌘K does anything — reply, snooze, schedule, search.</p><div style="margin-top:16px;background:#0F1115;border-radius:10px;padding:11px 14px;font-family:ui-monospace,monospace;font-size:13px;color:#8A6BFF;">⌘K  reply &amp; archive</div></div>
+        <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:22px;padding:28px;"><div style="width:46px;height:46px;border-radius:13px;background:#E9F8EF;color:#38C172;display:flex;align-items:center;justify-content:center;font-size:18px;">✓</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:16px;">Tasks &amp; to-dos</div><p style="font-size:15px;color:#5B606B;line-height:1.5;margin:6px 0 0;">Turn any email into a task in one keystroke.</p><div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;align-items:center;gap:9px;font-size:13px;"><span style="width:16px;height:16px;border-radius:5px;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;">✓</span><span style="color:#9A9EA7;text-decoration:line-through;">Send agenda</span></div><div style="display:flex;align-items:center;gap:9px;font-size:13px;"><span style="width:16px;height:16px;border-radius:5px;border:2px solid #C3C6CD;"></span> Finish board deck</div></div></div>
+        <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:22px;padding:28px;"><div style="width:46px;height:46px;border-radius:13px;background:#FFF6E6;color:#E0A23B;display:flex;align-items:center;justify-content:center;font-size:18px;">⌕</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:16px;">Instant search</div><p style="font-size:15px;color:#5B606B;line-height:1.5;margin:6px 0 0;">Sub-100ms across mail, events and tasks. No spinners.</p><div style="margin-top:16px;background:#F4F2EF;border-radius:10px;padding:10px 13px;font-size:13px;color:#7A7E87;display:flex;align-items:center;gap:8px;">⌕ “contract from James”</div></div>
+      </div>
+      <!-- row 3 -->
+      <div style="display:flex;gap:18px;">
+        <div style="flex:1.5;background:#fff;border:1px solid rgba(15,17,21,.07);border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;">Works with your stack</div><p style="font-size:15px;color:#5B606B;line-height:1.5;margin:6px 0 0;max-width:340px;">Google, Microsoft, Slack, Notion, Zoom, Linear and 40+ more — connected in one click.</p></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <span style="width:48px;height:48px;border-radius:12px;background:#F4F2EF;display:flex;align-items:center;justify-content:center;font-size:19px;">📧</span><span style="width:48px;height:48px;border-radius:12px;background:#F4F2EF;display:flex;align-items:center;justify-content:center;font-size:19px;">💬</span><span style="width:48px;height:48px;border-radius:12px;background:#F4F2EF;display:flex;align-items:center;justify-content:center;font-size:19px;">📝</span><span style="width:48px;height:48px;border-radius:12px;background:#F4F2EF;display:flex;align-items:center;justify-content:center;font-size:19px;">🎥</span><span style="width:48px;height:48px;border-radius:12px;background:#F4F2EF;display:flex;align-items:center;justify-content:center;font-size:19px;">📊</span><span style="width:48px;height:48px;border-radius:12px;background:#F4F2EF;display:flex;align-items:center;justify-content:center;font-size:19px;">⚡</span>
+          </div>
+        </div>
+        <div style="flex:1;background:linear-gradient(135deg,#EFEBFF,#FFF1ED);border:1px solid rgba(90,75,255,.15);border-radius:22px;padding:28px;"><div style="width:46px;height:46px;border-radius:13px;background:#fff;color:#5A4BFF;display:flex;align-items:center;justify-content:center;font-size:18px;">🔒</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;margin-top:16px;">Private &amp; secure</div><p style="font-size:15px;color:#4A4E58;line-height:1.5;margin:6px 0 0;">End-to-end encryption, SOC 2 Type II, and on-device voice. Your data stays yours.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 07 PRICING ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">07</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Pricing page</span>
+  </div>
+  <div data-screen-label="Pricing" style="width:1440px;background:#FBFAF8;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid rgba(15,17,21,.06);">
+      <div style="display:flex;align-items:center;gap:42px;">
+        <div style="display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;"><span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;">Q</span> Qynbox</div>
+        <div style="display:flex;gap:28px;font-size:15px;font-weight:500;color:#3A3E47;"><span>Features</span><span>Docs</span><span style="color:#5A4BFF;font-weight:600;">Pricing</span><span>Company</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px;font-size:15px;font-weight:600;"><span style="color:#3A3E47;">Log in</span><span style="background:#0F1115;color:#fff;border-radius:999px;padding:11px 22px;">Get started →</span></div>
+    </div>
+    <div style="padding:78px 48px 26px;text-align:center;">
+      <div style="display:inline-flex;align-items:center;gap:8px;color:#5A4BFF;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;">Pricing</div>
+      <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:54px;letter-spacing:-.03em;margin:14px 0 0;line-height:1.04;">Pay for focus,<br>not features.</h2>
+      <p style="font-size:19px;color:#4A4E58;margin:16px auto 0;max-width:520px;">Every plan includes Qynbox Voice. Start free for 14 days, no card required.</p>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:#F1EFFE;border-radius:999px;padding:5px;margin-top:28px;font-size:14px;font-weight:600;">
+        <span style="color:#5B606B;padding:8px 18px;border-radius:999px;">Monthly</span>
+        <span style="background:#fff;color:#0F1115;padding:8px 18px;border-radius:999px;box-shadow:0 2px 8px -2px rgba(15,17,21,.2);">Yearly <span style="color:#38C172;font-size:12px;">save 20%</span></span>
+      </div>
+    </div>
+    <div style="max-width:1140px;margin:0 auto;padding:30px 48px 60px;display:flex;gap:22px;align-items:stretch;">
+      <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:34px;display:flex;flex-direction:column;">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:20px;">Starter</div>
+        <p style="font-size:14px;color:#7A7E87;margin:6px 0 0;">For individuals getting organized.</p>
+        <div style="margin-top:22px;display:flex;align-items:baseline;gap:5px;"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:48px;letter-spacing:-.03em;">$12</span><span style="color:#7A7E87;font-size:15px;">/mo</span></div>
+        <div style="background:#F4F2EF;color:#0F1115;font-weight:600;font-size:15px;border-radius:11px;padding:13px;text-align:center;margin-top:22px;">Start free trial</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px;font-size:15px;color:#3A3E47;">
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> Unified inbox &amp; calendar</div>
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> Tasks &amp; to-dos</div>
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> Voice — 50 commands/day</div>
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> 1 mail account</div>
+        </div>
+      </div>
+      <div style="flex:1;background:linear-gradient(165deg,#15171E,#0B0C12);border-radius:22px;padding:34px;display:flex;flex-direction:column;position:relative;overflow:hidden;color:#fff;box-shadow:0 40px 80px -30px rgba(90,75,255,.6);transform:translateY(-12px);">
+        <div style="position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.45),transparent 70%);top:-100px;right:-80px;filter:blur(10px);"></div>
+        <div style="position:relative;display:flex;justify-content:space-between;align-items:center;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:20px;">Pro</div><span style="background:#5A4BFF;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;">Most popular</span></div>
+        <p style="font-size:14px;color:#B9BDC7;margin:6px 0 0;position:relative;">For professionals who run on email.</p>
+        <div style="margin-top:22px;display:flex;align-items:baseline;gap:5px;position:relative;"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:48px;letter-spacing:-.03em;">$24</span><span style="color:#9EA2AC;font-size:15px;">/mo</span></div>
+        <div style="position:relative;overflow:hidden;background:linear-gradient(120deg,#5A4BFF,#8A6BFF,#5A4BFF);background-size:200% 100%;animation:qb-shift 4s ease infinite;color:#fff;font-weight:700;font-size:15px;border-radius:11px;padding:13px;text-align:center;margin-top:22px;"><span style="position:absolute;top:0;bottom:0;width:50px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:qb-sheen 3.4s ease-in-out infinite;"></span>Start free trial</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px;font-size:15px;color:#E6E7EA;position:relative;">
+          <div style="display:flex;gap:10px;"><span style="color:#8A6BFF;">✓</span> Everything in Starter</div>
+          <div style="display:flex;gap:10px;"><span style="color:#8A6BFF;">✓</span> <strong>Unlimited</strong> Qynbox Voice</div>
+          <div style="display:flex;gap:10px;"><span style="color:#8A6BFF;">✓</span> AI triage &amp; smart replies</div>
+          <div style="display:flex;gap:10px;"><span style="color:#8A6BFF;">✓</span> Unlimited accounts</div>
+          <div style="display:flex;gap:10px;"><span style="color:#8A6BFF;">✓</span> Focus-time auto-blocking</div>
+        </div>
+      </div>
+      <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:34px;display:flex;flex-direction:column;">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:20px;">Teams</div>
+        <p style="font-size:14px;color:#7A7E87;margin:6px 0 0;">For leadership teams &amp; EAs.</p>
+        <div style="margin-top:22px;display:flex;align-items:baseline;gap:5px;"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:48px;letter-spacing:-.03em;">$39</span><span style="color:#7A7E87;font-size:15px;">/user/mo</span></div>
+        <div style="background:#F4F2EF;color:#0F1115;font-weight:600;font-size:15px;border-radius:11px;padding:13px;text-align:center;margin-top:22px;">Talk to sales</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px;font-size:15px;color:#3A3E47;">
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> Everything in Pro</div>
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> Shared inboxes &amp; delegation</div>
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> SSO &amp; SCIM</div>
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> Admin controls &amp; audit log</div>
+          <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;">✓</span> Priority support</div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(15,17,21,.06);padding:26px 48px;display:flex;justify-content:center;gap:36px;color:#7A7E87;font-size:14px;font-weight:500;"><span>✓ Cancel anytime</span><span>✓ 14-day free trial</span><span>✓ No credit card to start</span><span>✓ SOC 2 Type II</span></div>
+  </div>
+
+  <!-- ============ 08 SETTINGS ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">08</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Settings · voice &amp; assistant</span>
+  </div>
+  <div data-screen-label="Settings" style="width:1440px;height:880px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);display:flex;">
+    <div style="width:88px;background:linear-gradient(180deg,#17181F,#0A0B10);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:7px;position:relative;">
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 24px -6px rgba(90,75,255,.9);">Q</div>
+      <div style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;margin:12px 0 16px;" title="Compose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Mail"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 6Z"/><path d="M3 6h18M9 10l3 3 3-3"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Calendar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Tasks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;background:rgba(90,75,255,.16);box-shadow:inset 0 0 0 1px rgba(138,107,255,.3);display:flex;align-items:center;justify-content:center;color:#A99BFF;" title="Voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;align-items:center;"><div style="position:relative;width:48px;height:46px;display:flex;align-items:center;justify-content:center;"><span style="position:absolute;left:-20px;width:4px;height:24px;border-radius:0 4px 4px 0;background:linear-gradient(#5A4BFF,#8A6BFF);box-shadow:0 0 12px rgba(90,75,255,.9);"></span><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,rgba(90,75,255,.35),rgba(138,107,255,.18));box-shadow:inset 0 0 0 1px rgba(138,107,255,.45);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></svg></div></div><div style="position:relative;width:40px;height:40px;"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">DK</div><span style="position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#38C172;border:2px solid #0A0B10;"></span></div></div>
+    </div>
+    <!-- settings nav -->
+    <div style="width:248px;border-right:1px solid rgba(15,17,21,.07);padding:28px 18px;background:#FBFAF8;">
+      <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;padding:0 8px 18px;">Settings</div>
+      <div style="display:flex;flex-direction:column;gap:3px;font-size:14px;">
+        <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;display:flex;gap:10px;align-items:center;"><span>👤</span> Account</div>
+        <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;display:flex;gap:10px;align-items:center;"><span>✉</span> Inbox rules</div>
+        <div style="padding:10px 12px;border-radius:10px;background:#EFEBFF;color:#5A4BFF;font-weight:700;display:flex;gap:10px;align-items:center;"><span>🎙</span> Voice &amp; assistant</div>
+        <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;display:flex;gap:10px;align-items:center;"><span>📅</span> Calendar</div>
+        <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;display:flex;gap:10px;align-items:center;"><span>🔔</span> Notifications</div>
+        <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;display:flex;gap:10px;align-items:center;"><span>🔒</span> Privacy &amp; security</div>
+        <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;display:flex;gap:10px;align-items:center;"><span>🧩</span> Integrations</div>
+        <div style="padding:10px 12px;border-radius:10px;color:#4A4E58;display:flex;gap:10px;align-items:center;"><span>💳</span> Billing</div>
+      </div>
+    </div>
+    <!-- settings content -->
+    <div style="flex:1;padding:40px 48px;overflow:hidden;">
+      <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.02em;">Voice &amp; assistant</div>
+      <p style="font-size:15px;color:#5B606B;margin:6px 0 0;">Choose how Qynbox Voice sounds, listens and acts on your behalf.</p>
+
+      <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A0A4AD;margin:30px 0 14px;">Assistant voice</div>
+      <div style="display:flex;gap:16px;">
+        <div style="flex:1;border:2px solid #5A4BFF;background:#F7F5FF;border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);"></div><div style="flex:1;"><div style="font-weight:700;font-size:16px;">Nova</div><div style="font-size:13px;color:#5B606B;">Warm · neutral</div></div><div style="display:flex;align-items:flex-end;gap:2px;height:20px;"><span style="width:3px;height:60%;background:#5A4BFF;border-radius:2px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:3px;height:100%;background:#8A6BFF;border-radius:2px;animation:qb-wave 1s ease-in-out infinite .15s;"></span><span style="width:3px;height:50%;background:#5A4BFF;border-radius:2px;animation:qb-wave 1s ease-in-out infinite .3s;"></span></div></div>
+        <div style="flex:1;border:1px solid rgba(15,17,21,.12);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);"></div><div style="flex:1;"><div style="font-weight:700;font-size:16px;">Atlas</div><div style="font-size:13px;color:#5B606B;">Deep · calm</div></div><span style="color:#9A9EA7;font-size:18px;">▶</span></div>
+        <div style="flex:1;border:1px solid rgba(15,17,21,.12);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#38C1B4,#3BA8C1);"></div><div style="flex:1;"><div style="font-weight:700;font-size:16px;">Aria</div><div style="font-size:13px;color:#5B606B;">Bright · quick</div></div><span style="color:#9A9EA7;font-size:18px;">▶</span></div>
+      </div>
+
+      <div style="display:flex;gap:24px;margin-top:28px;">
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A0A4AD;margin-bottom:12px;">Wake phrase</div>
+          <div style="background:#F4F2EF;border:1px solid rgba(15,17,21,.1);border-radius:12px;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:10px;">🎙 “Hey Qynbox”<span style="margin-left:auto;color:#5A4BFF;font-size:13px;font-weight:600;">Edit</span></div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A0A4AD;margin:22px 0 12px;">Speaking rate</div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:13px;color:#9A9EA7;">Slow</span><div style="flex:1;height:6px;border-radius:4px;background:#E6E3F8;position:relative;"><div style="position:absolute;left:0;top:0;bottom:0;width:62%;background:#5A4BFF;border-radius:4px;"></div><div style="position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #5A4BFF;box-shadow:0 2px 6px rgba(0,0,0,.15);"></div></div><span style="font-size:13px;color:#9A9EA7;">Fast</span></div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A0A4AD;margin:22px 0 12px;">Language</div>
+          <div style="background:#F4F2EF;border:1px solid rgba(15,17,21,.1);border-radius:12px;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:10px;">🌐 English (US)<span style="margin-left:auto;color:#9A9EA7;">▾</span></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A0A4AD;margin-bottom:12px;">Permissions</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;"><div><div style="font-weight:600;font-size:15px;">Read inbox aloud</div><div style="font-size:13px;color:#7A7E87;">Summaries on demand</div></div><div style="width:42px;height:24px;border-radius:999px;background:#5A4BFF;position:relative;"><span style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></span></div></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;"><div><div style="font-weight:600;font-size:15px;">Draft replies</div><div style="font-size:13px;color:#7A7E87;">In your writing style</div></div><div style="width:42px;height:24px;border-radius:999px;background:#5A4BFF;position:relative;"><span style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></span></div></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;"><div><div style="font-weight:600;font-size:15px;">Auto-schedule</div><div style="font-size:13px;color:#7A7E87;">Block focus time</div></div><div style="width:42px;height:24px;border-radius:999px;background:#5A4BFF;position:relative;"><span style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></span></div></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px 16px;"><div><div style="font-weight:600;font-size:15px;">Send without confirming</div><div style="font-size:13px;color:#7A7E87;">Always ask first</div></div><div style="width:42px;height:24px;border-radius:999px;background:#D8DAE0;position:relative;"><span style="position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 09 MOBILE ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">09</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Mobile app</span>
+  </div>
+  <div data-screen-label="Mobile" style="width:1440px;height:880px;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);background:radial-gradient(120% 100% at 50% 0%, #EFEBFF, #FBFAF8 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;">
+    <div style="text-align:center;">
+      <div style="display:inline-flex;align-items:center;gap:8px;color:#5A4BFF;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;">Qynbox mobile</div>
+      <h2 style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.03em;margin:12px 0 0;">Your command center, in your pocket.</h2>
+    </div>
+    <div style="display:flex;gap:40px;align-items:center;">
+      <!-- phone 1: inbox -->
+      <div style="width:288px;height:600px;background:#0F1115;border-radius:46px;padding:11px;box-shadow:0 40px 80px -30px rgba(15,17,21,.6);">
+        <div style="width:100%;height:100%;background:#FBFAF8;border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;">
+          <div style="position:absolute;top:13px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0F1115;border-radius:14px;z-index:3;"></div>
+          <div style="padding:16px 22px 8px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#0F1115;"><span>9:41</span><span>5G ▮</span></div>
+          <div style="padding:14px 22px 12px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:26px;">Inbox</div><div style="font-size:13px;color:#5A4BFF;font-weight:600;margin-top:2px;">3 important today</div></div>
+          <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:0 14px;">
+            <div style="background:#F7F5FF;border-radius:14px;padding:13px;display:flex;gap:11px;"><div style="width:36px;height:36px;border-radius:50%;background:#5A4BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex-shrink:0;">MR</div><div style="min-width:0;line-height:1.35;"><div style="font-weight:700;font-size:14px;">Maya Rivera</div><div style="font-size:13px;color:#3A3E47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Q3 board deck — review</div></div></div>
+            <div style="border-radius:14px;padding:13px;display:flex;gap:11px;"><div style="width:36px;height:36px;border-radius:50%;background:#FF6B57;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex-shrink:0;">JC</div><div style="min-width:0;line-height:1.35;"><div style="font-weight:600;font-size:14px;">James Chen</div><div style="font-size:13px;color:#7A7E87;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Re: Contract redlines</div></div></div>
+            <div style="border-radius:14px;padding:13px;display:flex;gap:11px;"><div style="width:36px;height:36px;border-radius:50%;background:#38C172;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex-shrink:0;">AT</div><div style="min-width:0;line-height:1.35;"><div style="font-weight:600;font-size:14px;">Aria Thompson</div><div style="font-size:13px;color:#7A7E87;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Lunch next week?</div></div></div>
+          </div>
+          <!-- voice fab -->
+          <div style="position:absolute;bottom:84px;right:20px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 12px 28px -6px rgba(90,75,255,.8);display:flex;align-items:center;justify-content:center;font-size:24px;animation:qb-pulse 2.4s ease-in-out infinite;">🎙</div>
+          <div style="border-top:1px solid rgba(15,17,21,.07);padding:14px 28px 22px;display:flex;justify-content:space-between;font-size:20px;color:#B9BDC7;"><span style="color:#5A4BFF;">✉</span><span>📅</span><span>✓</span><span>⌕</span></div>
+        </div>
+      </div>
+      <!-- phone 2: voice (hero, larger) -->
+      <div style="width:300px;height:630px;background:#0F1115;border-radius:48px;padding:11px;box-shadow:0 50px 90px -28px rgba(15,17,21,.7);">
+        <div style="width:100%;height:100%;background:#07080C;border-radius:38px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div style="position:absolute;top:13px;left:50%;transform:translateX(-50%);width:100px;height:27px;background:#000;border-radius:14px;z-index:3;"></div>
+          <div style="position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.5),transparent 65%);top:60px;filter:blur(30px);animation:qb-aurora 14s ease-in-out infinite;"></div>
+          <div style="position:absolute;top:18px;left:0;right:0;padding:0 24px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#fff;"><span>9:41</span><span>5G ▮</span></div>
+          <div style="position:relative;width:150px;height:150px;animation:qb-bob 5s ease-in-out infinite;">
+            <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite;"></div>
+            <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite 1.5s;"></div>
+            <div style="position:absolute;inset:28px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 50px rgba(90,75,255,.8);animation:qb-pulse 3s ease-in-out infinite;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:32px;"><span style="width:4px;height:16px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:4px;height:26px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .12s;"></span><span style="width:4px;height:20px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .24s;"></span><span style="width:4px;height:28px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .36s;"></span></div>
+          </div>
+          <div style="position:relative;color:#8A6BFF;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:36px;">Listening</div>
+          <div style="position:relative;color:#fff;font-size:16px;text-align:center;padding:0 32px;margin-top:12px;line-height:1.45;">“Catch me up and plan my morning.”</div>
+          <div style="position:relative;display:flex;flex-direction:column;gap:8px;margin-top:26px;width:230px;">
+            <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px 13px;color:#fff;font-size:13px;display:flex;gap:9px;align-items:center;"><span style="color:#5CE49B;">✓</span> 3 replies drafted</div>
+            <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px 13px;color:#fff;font-size:13px;display:flex;gap:9px;align-items:center;"><span style="color:#A99BFF;">📅</span> Morning focus blocked</div>
+          </div>
+        </div>
+      </div>
+      <!-- phone 3: today -->
+      <div style="width:288px;height:600px;background:#0F1115;border-radius:46px;padding:11px;box-shadow:0 40px 80px -30px rgba(15,17,21,.6);">
+        <div style="width:100%;height:100%;background:#FBFAF8;border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;">
+          <div style="position:absolute;top:13px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0F1115;border-radius:14px;z-index:3;"></div>
+          <div style="padding:16px 22px 8px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#0F1115;"><span>9:41</span><span>5G ▮</span></div>
+          <div style="padding:14px 22px 12px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:26px;">Today</div><div style="font-size:13px;color:#7A7E87;font-weight:500;margin-top:2px;">Tue, Jun 11</div></div>
+          <div style="flex:1;overflow:hidden;padding:0 18px;display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:10px;padding:11px 13px;"><div style="font-weight:600;font-size:14px;">Board prep w/ Maya</div><div style="font-size:12px;color:#5A4BFF;">10:00 · 30 min</div></div>
+            <div style="background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:10px;padding:11px 13px;"><div style="font-weight:600;font-size:14px;">Lunch — Aria</div><div style="font-size:12px;color:#FF6B57;">13:00 · Tartine</div></div>
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:9px;"><span style="width:18px;height:18px;border-radius:5px;border:2px solid #5A4BFF;flex-shrink:0;"></span><span style="font-weight:600;font-size:14px;">Finish board deck</span></div>
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:9px;"><span style="width:18px;height:18px;border-radius:5px;border:2px solid #C3C6CD;flex-shrink:0;"></span><span style="font-size:14px;">Review redlines</span></div>
+          </div>
+          <div style="border-top:1px solid rgba(15,17,21,.07);padding:14px 28px 22px;display:flex;justify-content:space-between;font-size:20px;color:#B9BDC7;"><span>✉</span><span style="color:#5A4BFF;">📅</span><span>✓</span><span>⌕</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 11 COMPOSE ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">11</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Compose · rich editor + voice assist</span>
+  </div>
+  <div data-screen-label="Compose" style="width:1440px;height:820px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);display:flex;position:relative;">
+    <!-- rail (Mail active) -->
+    <div style="width:88px;background:linear-gradient(180deg,#17181F,#0A0B10);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:7px;flex-shrink:0;">
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 24px -6px rgba(90,75,255,.9);">Q</div>
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 8px 20px -6px rgba(90,75,255,.9);display:flex;align-items:center;justify-content:center;color:#fff;margin:12px 0 16px;" title="Compose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div style="position:relative;width:48px;height:46px;display:flex;align-items:center;justify-content:center;"><span style="position:absolute;left:-20px;width:4px;height:24px;border-radius:0 4px 4px 0;background:linear-gradient(#5A4BFF,#8A6BFF);box-shadow:0 0 12px rgba(90,75,255,.9);"></span><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,rgba(90,75,255,.35),rgba(138,107,255,.18));box-shadow:inset 0 0 0 1px rgba(138,107,255,.45);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 6Z"/><path d="M3 6h18M9 10l3 3 3-3"/></svg></div></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Calendar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Tasks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;" title="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;align-items:center;"><div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></svg></div><div style="position:relative;width:40px;height:40px;"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">DK</div><span style="position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#38C172;border:2px solid #0A0B10;"></span></div></div>
+    </div>
+    <!-- folders -->
+    <div style="width:220px;border-right:1px solid rgba(15,17,21,.07);padding:22px 16px;background:#FBFAF8;flex-shrink:0;">
+      <div style="background:#5A4BFF;color:#fff;border-radius:11px;padding:11px;text-align:center;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 22px -8px rgba(90,75,255,.7);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Compose</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#A0A4AD;margin:22px 0 10px;">Folders</div>
+      <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;background:#EFEBFF;color:#5A4BFF;font-weight:600;">📥 Inbox <span style="margin-left:auto;font-size:11px;background:#5A4BFF;color:#fff;border-radius:999px;padding:1px 7px;">3</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">✦ Important</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">⏱ Snoozed</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">➤ Sent</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">✎ Drafts <span style="margin-left:auto;font-size:11px;color:#9A9EA7;">2</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;color:#4A4E58;">🗑 Trash</div>
+      </div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#A0A4AD;margin:22px 0 10px;">Labels</div>
+      <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:7px 11px;color:#4A4E58;"><span style="width:9px;height:9px;border-radius:3px;background:#5A4BFF;"></span> Leadership</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:7px 11px;color:#4A4E58;"><span style="width:9px;height:9px;border-radius:3px;background:#FF6B57;"></span> Investors</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:7px 11px;color:#4A4E58;"><span style="width:9px;height:9px;border-radius:3px;background:#38C172;"></span> Product</div>
+      </div>
+    </div>
+    <!-- dimmed inbox behind -->
+    <div style="flex:1;background:#FBFAFF;position:relative;overflow:hidden;">
+      <div style="opacity:.4;filter:saturate(.6);padding:20px 26px;">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;">Inbox</div>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:2px;">
+          <div style="padding:14px;border-radius:12px;display:flex;gap:13px;"><div style="width:38px;height:38px;border-radius:50%;background:#5A4BFF;"></div><div style="flex:1;"><div style="height:11px;width:30%;background:#C9CCD3;border-radius:4px;"></div><div style="height:9px;width:60%;background:#E0E2E7;border-radius:4px;margin-top:7px;"></div></div></div>
+          <div style="padding:14px;border-radius:12px;display:flex;gap:13px;"><div style="width:38px;height:38px;border-radius:50%;background:#FF6B57;"></div><div style="flex:1;"><div style="height:11px;width:26%;background:#C9CCD3;border-radius:4px;"></div><div style="height:9px;width:54%;background:#E0E2E7;border-radius:4px;margin-top:7px;"></div></div></div>
+          <div style="padding:14px;border-radius:12px;display:flex;gap:13px;"><div style="width:38px;height:38px;border-radius:50%;background:#38C172;"></div><div style="flex:1;"><div style="height:11px;width:32%;background:#C9CCD3;border-radius:4px;"></div><div style="height:9px;width:48%;background:#E0E2E7;border-radius:4px;margin-top:7px;"></div></div></div>
+        </div>
+      </div>
+      <div style="position:absolute;inset:0;background:rgba(15,17,21,.18);"></div>
+      <!-- docked compose window -->
+      <div style="position:absolute;right:28px;bottom:0;width:600px;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -10px 60px -12px rgba(15,17,21,.45);border:1px solid rgba(15,17,21,.1);border-bottom:none;overflow:hidden;">
+        <div style="background:#0F1115;color:#fff;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:15px;">New message</span>
+          <div style="display:flex;gap:14px;color:#9EA2AC;font-size:15px;"><span>⤡</span><span>▢</span><span>✕</span></div>
+        </div>
+        <div style="padding:0 18px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(15,17,21,.07);"><span style="font-size:13px;color:#7A7E87;width:34px;">To</span><span style="background:#EFEBFF;color:#4A39E0;font-weight:600;font-size:13px;border-radius:999px;padding:3px 11px;">Maya Rivera ✕</span><span style="margin-left:auto;font-size:13px;color:#7A7E87;">Cc · Bcc</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(15,17,21,.07);"><span style="font-size:13px;color:#7A7E87;width:34px;">Subject</span><span style="font-weight:600;font-size:15px;">Re: Q3 board deck — final review</span></div>
+        </div>
+        <!-- toolbar -->
+        <div style="display:flex;align-items:center;gap:4px;padding:9px 14px;border-bottom:1px solid rgba(15,17,21,.07);flex-wrap:wrap;">
+          <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#3A3E47;">B</span>
+          <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:italic;font-size:14px;color:#3A3E47;font-family:Georgia,serif;">I</span>
+          <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;text-decoration:underline;font-size:14px;color:#3A3E47;">U</span>
+          <span style="width:1px;height:20px;background:rgba(15,17,21,.12);margin:0 3px;"></span>
+          <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#3A3E47;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+          <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#3A3E47;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 6h11M10 12h11M10 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+          <span style="width:1px;height:20px;background:rgba(15,17,21,.12);margin:0 3px;"></span>
+          <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#3A3E47;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>
+          <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#3A3E47;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.05 12.25 20.2a4.5 4.5 0 0 1-6.36-6.36l8.49-8.49a3 3 0 0 1 4.24 4.24l-8.49 8.49a1.5 1.5 0 0 1-2.12-2.12l7.78-7.78"/></svg></span>
+          <span style="width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#3A3E47;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></span>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:6px;background:#EFEBFF;color:#5A4BFF;font-weight:600;font-size:12px;border-radius:8px;padding:5px 10px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 5.2L19 8.8l-5.4 1.6L12 16l-1.6-5.6L5 8.8l5.4-1.6z"/></svg> Templates</span>
+        </div>
+        <!-- body -->
+        <div style="padding:18px;min-height:130px;font-size:15px;line-height:1.65;color:#22231F;">
+          Hi Maya,<br><br>The revised numbers look great — thanks for the quick turnaround. I'll review slide 14 tonight and send notes before Thursday.<span style="display:inline-block;width:2px;height:18px;background:#5A4BFF;margin-left:1px;vertical-align:-3px;animation:qb-caret 1s step-end infinite;"></span>
+        </div>
+        <!-- voice assist strip -->
+        <div style="margin:0 18px;background:linear-gradient(120deg,#15171E,#0B0C12);border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:12px;">
+          <span style="display:flex;align-items:center;gap:7px;color:#A99BFF;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Voice</span>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;border-radius:999px;padding:5px 12px;">✦ Rewrite</span>
+            <span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;border-radius:999px;padding:5px 12px;">Make shorter</span>
+            <span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;border-radius:999px;padding:5px 12px;">Change tone ▾</span>
+            <span style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;border-radius:999px;padding:5px 12px;">Fix grammar</span>
+          </div>
+        </div>
+        <!-- footer -->
+        <div style="padding:14px 18px 16px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:2px;">
+            <span style="background:#5A4BFF;color:#fff;font-weight:600;font-size:14px;border-radius:10px 0 0 10px;padding:11px 20px;">Send</span>
+            <span style="background:#5A4BFF;color:#fff;font-weight:600;font-size:13px;border-radius:0 10px 10px 0;padding:11px 12px;border-left:1px solid rgba(255,255,255,.25);">▾</span>
+            <span style="margin-left:12px;font-size:13px;color:#7A7E87;display:flex;align-items:center;gap:6px;">⏱ Schedule send</span>
+          </div>
+          <div style="display:flex;gap:6px;color:#7A7E87;font-size:16px;">
+            <span style="width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;">📎</span>
+            <span style="width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;">🗑</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 12 CALENDAR ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">12</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Calendar · week view</span>
+  </div>
+  <div data-screen-label="Calendar" style="width:1440px;height:820px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);display:flex;">
+    <div style="width:88px;background:linear-gradient(180deg,#17181F,#0A0B10);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:7px;flex-shrink:0;">
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 24px -6px rgba(90,75,255,.9);">Q</div>
+      <div style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;margin:12px 0 16px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 6Z"/><path d="M3 6h18M9 10l3 3 3-3"/></svg></div>
+      <div style="position:relative;width:48px;height:46px;display:flex;align-items:center;justify-content:center;"><span style="position:absolute;left:-20px;width:4px;height:24px;border-radius:0 4px 4px 0;background:linear-gradient(#5A4BFF,#8A6BFF);box-shadow:0 0 12px rgba(90,75,255,.9);"></span><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,rgba(90,75,255,.35),rgba(138,107,255,.18));box-shadow:inset 0 0 0 1px rgba(138,107,255,.45);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;align-items:center;"><div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></svg></div><div style="position:relative;width:40px;height:40px;"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">DK</div><span style="position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#38C172;border:2px solid #0A0B10;"></span></div></div>
+    </div>
+    <!-- cal sidebar -->
+    <div style="width:230px;border-right:1px solid rgba(15,17,21,.07);padding:22px 18px;background:#FBFAF8;flex-shrink:0;">
+      <div style="background:#5A4BFF;color:#fff;border-radius:11px;padding:11px;text-align:center;font-weight:600;font-size:14px;box-shadow:0 10px 22px -8px rgba(90,75,255,.7);">＋ New event</div>
+      <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:15px;">June 2026</div><div style="display:flex;gap:4px;color:#7A7E87;font-size:13px;"><span>‹</span><span>›</span></div></div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:10px;color:#9A9EA7;font-weight:600;margin-top:12px;"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:11px;color:#4A4E58;margin-top:4px;">
+        <span style="padding:5px 0;color:#C3C6CD;">26</span><span style="padding:5px 0;color:#C3C6CD;">27</span><span style="padding:5px 0;color:#C3C6CD;">28</span><span style="padding:5px 0;color:#C3C6CD;">29</span><span style="padding:5px 0;color:#C3C6CD;">30</span><span style="padding:5px 0;color:#C3C6CD;">31</span><span style="padding:5px 0;">1</span>
+        <span style="padding:5px 0;">2</span><span style="padding:5px 0;">3</span><span style="padding:5px 0;">4</span><span style="padding:5px 0;">5</span><span style="padding:5px 0;">6</span><span style="padding:5px 0;">7</span><span style="padding:5px 0;">8</span>
+        <span style="padding:5px 0;">9</span><span style="padding:5px 0;">10</span><span style="padding:5px 0;background:#5A4BFF;color:#fff;border-radius:7px;font-weight:700;">11</span><span style="padding:5px 0;">12</span><span style="padding:5px 0;">13</span><span style="padding:5px 0;">14</span><span style="padding:5px 0;">15</span>
+        <span style="padding:5px 0;">16</span><span style="padding:5px 0;">17</span><span style="padding:5px 0;">18</span><span style="padding:5px 0;">19</span><span style="padding:5px 0;">20</span><span style="padding:5px 0;">21</span><span style="padding:5px 0;">22</span>
+      </div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#A0A4AD;margin:22px 0 12px;">My calendars</div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:#3A3E47;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="width:16px;height:16px;border-radius:5px;background:#5A4BFF;"></span> Work</div>
+        <div style="display:flex;align-items:center;gap:10px;"><span style="width:16px;height:16px;border-radius:5px;background:#FF6B57;"></span> Personal</div>
+        <div style="display:flex;align-items:center;gap:10px;"><span style="width:16px;height:16px;border-radius:5px;background:#38C172;"></span> Focus time</div>
+        <div style="display:flex;align-items:center;gap:10px;color:#9A9EA7;"><span style="width:16px;height:16px;border-radius:5px;border:1.5px solid #C3C6CD;"></span> Holidays</div>
+      </div>
+    </div>
+    <!-- week grid -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 26px;border-bottom:1px solid rgba(15,17,21,.07);">
+        <div style="display:flex;align-items:center;gap:14px;"><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;">Jun 9 – 13</div><div style="display:flex;gap:6px;color:#7A7E87;"><span style="width:30px;height:30px;border-radius:8px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;">‹</span><span style="width:30px;height:30px;border-radius:8px;background:#F2F1F4;display:flex;align-items:center;justify-content:center;">›</span></div><span style="font-size:13px;color:#5A4BFF;font-weight:600;">Today</span></div>
+        <div style="display:flex;align-items:center;gap:6px;background:#F1EFFE;border-radius:999px;padding:4px;font-size:13px;font-weight:600;"><span style="color:#5B606B;padding:6px 14px;">Day</span><span style="background:#fff;color:#0F1115;padding:6px 14px;border-radius:999px;box-shadow:0 2px 6px -2px rgba(0,0,0,.2);">Week</span><span style="color:#5B606B;padding:6px 14px;">Month</span></div>
+      </div>
+      <!-- day headers -->
+      <div style="display:grid;grid-template-columns:56px repeat(5,1fr);border-bottom:1px solid rgba(15,17,21,.07);">
+        <div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">MON</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">9</div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">TUE</div><div style="width:34px;height:34px;margin:2px auto 0;background:#5A4BFF;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:18px;">11</div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">WED</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">12</div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">THU</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">13</div></div>
+        <div style="padding:12px 0;text-align:center;"><div style="font-size:12px;color:#9A9EA7;font-weight:600;">FRI</div><div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:19px;">14</div></div>
+      </div>
+      <!-- grid body -->
+      <div style="flex:1;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;display:grid;grid-template-columns:56px repeat(5,1fr);">
+          <div style="display:flex;flex-direction:column;font-size:11px;color:#9A9EA7;text-align:right;padding-right:8px;">
+            <div style="flex:1;border-top:1px solid transparent;padding-top:2px;">8 AM</div><div style="flex:1;border-top:1px solid transparent;padding-top:2px;">10</div><div style="flex:1;padding-top:2px;">12 PM</div><div style="flex:1;padding-top:2px;">2</div><div style="flex:1;padding-top:2px;">4</div><div style="flex:1;padding-top:2px;">6</div>
+          </div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);position:relative;"></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);position:relative;background:#FBFAFF;"></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);position:relative;"></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);position:relative;"></div>
+          <div style="border-left:1px solid rgba(15,17,21,.06);position:relative;"></div>
+        </div>
+        <!-- horizontal hour lines -->
+        <div style="position:absolute;left:56px;right:0;top:16.6%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:56px;right:0;top:33.3%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:56px;right:0;top:50%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:56px;right:0;top:66.6%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <div style="position:absolute;left:56px;right:0;top:83.3%;height:1px;background:rgba(15,17,21,.06);"></div>
+        <!-- events (positioned within the 5 columns; col width = (100%-56px)/5) -->
+        <div style="position:absolute;left:calc(56px + 0*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:8%;height:11%;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">Standup</div><div style="font-size:11px;color:#5A4BFF;">9:00</div></div>
+        <div style="position:absolute;left:calc(56px + 1*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:11%;height:9%;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">Board prep · Maya</div><div style="font-size:11px;color:#5A4BFF;">10:00</div></div>
+        <div style="position:absolute;left:calc(56px + 1*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:33%;height:8%;background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">Lunch · Aria</div><div style="font-size:11px;color:#FF6B57;">1:00</div></div>
+        <div style="position:absolute;left:calc(56px + 1*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:50%;height:17%;background:repeating-linear-gradient(135deg,#E9F8EF,#E9F8EF 8px,#DDF3E5 8px,#DDF3E5 16px);border-left:3px solid #38C172;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;color:#1E7D3C;">Deep work</div><div style="font-size:11px;color:#1E7D3C;">Protected focus</div></div>
+        <div style="position:absolute;left:calc(56px + 2*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:20%;height:10%;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">1:1 · James</div><div style="font-size:11px;color:#5A4BFF;">11:30</div></div>
+        <div style="position:absolute;left:calc(56px + 3*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:41%;height:13%;background:#FFF1ED;border-left:3px solid #FF6B57;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">Investor call</div><div style="font-size:11px;color:#FF6B57;">2:00</div></div>
+        <div style="position:absolute;left:calc(56px + 4*((100% - 56px)/5) + 4px);width:calc((100% - 56px)/5 - 8px);top:8%;height:9%;background:#EFEBFF;border-left:3px solid #5A4BFF;border-radius:8px;padding:7px 9px;"><div style="font-weight:600;font-size:12px;">Review</div><div style="font-size:11px;color:#5A4BFF;">9:00</div></div>
+        <!-- now indicator -->
+        <div style="position:absolute;left:56px;right:0;top:26%;height:2px;background:#FF6B57;"><span style="position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#FF6B57;"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 13 TASKS ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">13</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Tasks · board view</span>
+  </div>
+  <div data-screen-label="Tasks" style="width:1440px;height:760px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.08);display:flex;">
+    <div style="width:88px;background:linear-gradient(180deg,#17181F,#0A0B10);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:7px;flex-shrink:0;">
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 24px -6px rgba(90,75,255,.9);">Q</div>
+      <div style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;margin:12px 0 16px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 6Z"/><path d="M3 6h18M9 10l3 3 3-3"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div>
+      <div style="position:relative;width:48px;height:46px;display:flex;align-items:center;justify-content:center;"><span style="position:absolute;left:-20px;width:4px;height:24px;border-radius:0 4px 4px 0;background:linear-gradient(#5A4BFF,#8A6BFF);box-shadow:0 0 12px rgba(90,75,255,.9);"></span><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,rgba(90,75,255,.35),rgba(138,107,255,.18));box-shadow:inset 0 0 0 1px rgba(138,107,255,.45);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg></div></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;align-items:center;"><div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></svg></div><div style="position:relative;width:40px;height:40px;"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">DK</div><span style="position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#38C172;border:2px solid #0A0B10;"></span></div></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border-bottom:1px solid rgba(15,17,21,.07);">
+        <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:26px;">Tasks</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="display:flex;align-items:center;gap:6px;background:#F1EFFE;border-radius:999px;padding:4px;font-size:13px;font-weight:600;"><span style="background:#fff;color:#0F1115;padding:6px 14px;border-radius:999px;box-shadow:0 2px 6px -2px rgba(0,0,0,.2);">Board</span><span style="color:#5B606B;padding:6px 14px;">List</span></div>
+          <span style="background:#5A4BFF;color:#fff;font-weight:600;font-size:14px;border-radius:10px;padding:9px 18px;box-shadow:0 10px 22px -8px rgba(90,75,255,.7);">＋ New task</span>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;gap:18px;padding:22px 28px;min-height:0;">
+        <!-- Today -->
+        <div style="flex:1;background:#FBFAF8;border-radius:16px;padding:16px;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="width:9px;height:9px;border-radius:50%;background:#FF6B57;"></span> Today <span style="color:#9A9EA7;font-weight:500;">3</span></div><span style="color:#9A9EA7;">⋯</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px;box-shadow:0 4px 12px -8px rgba(15,17,21,.3);"><div style="display:flex;align-items:flex-start;gap:9px;"><span style="width:18px;height:18px;border-radius:6px;border:2px solid #5A4BFF;flex-shrink:0;margin-top:1px;"></span><div style="flex:1;"><div style="font-weight:600;font-size:14px;">Finish board deck</div><div style="display:flex;gap:6px;margin-top:8px;"><span style="font-size:11px;background:#FFE6E1;color:#C7402E;padding:2px 8px;border-radius:6px;font-weight:600;">Due 2pm</span><span style="font-size:11px;background:#EFEBFF;color:#5A4BFF;padding:2px 8px;border-radius:6px;font-weight:600;">Leadership</span></div></div></div></div>
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px;"><div style="display:flex;align-items:flex-start;gap:9px;"><span style="width:18px;height:18px;border-radius:6px;border:2px solid #C3C6CD;flex-shrink:0;margin-top:1px;"></span><div style="flex:1;"><div style="font-weight:600;font-size:14px;">Review James' redlines</div><div style="display:flex;gap:6px;margin-top:8px;"><span style="font-size:11px;background:#E9F8EF;color:#1E7D3C;padding:2px 8px;border-radius:6px;font-weight:600;">Legal</span></div></div></div></div>
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px;"><div style="display:flex;align-items:flex-start;gap:9px;"><span style="width:18px;height:18px;border-radius:6px;border:2px solid #C3C6CD;flex-shrink:0;margin-top:1px;"></span><div style="flex:1;"><div style="font-weight:600;font-size:14px;">Confirm lunch w/ Aria</div></div></div></div>
+            <div style="border:1.5px dashed rgba(90,75,255,.35);border-radius:12px;padding:11px;color:#8A7FE0;font-weight:600;font-size:13px;display:flex;align-items:center;gap:7px;justify-content:center;">＋ Add a task</div>
+          </div>
+        </div>
+        <!-- This week -->
+        <div style="flex:1;background:#FBFAF8;border-radius:16px;padding:16px;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="width:9px;height:9px;border-radius:50%;background:#5A4BFF;"></span> This week <span style="color:#9A9EA7;font-weight:500;">2</span></div><span style="color:#9A9EA7;">⋯</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px;"><div style="display:flex;align-items:flex-start;gap:9px;"><span style="width:18px;height:18px;border-radius:6px;border:2px solid #C3C6CD;flex-shrink:0;margin-top:1px;"></span><div style="flex:1;"><div style="font-weight:600;font-size:14px;">Send investor update</div><div style="display:flex;gap:6px;margin-top:8px;"><span style="font-size:11px;background:#FFF1ED;color:#C7402E;padding:2px 8px;border-radius:6px;font-weight:600;">Thu</span></div></div></div></div>
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px;"><div style="display:flex;align-items:flex-start;gap:9px;"><span style="width:18px;height:18px;border-radius:6px;border:2px solid #C3C6CD;flex-shrink:0;margin-top:1px;"></span><div style="flex:1;"><div style="font-weight:600;font-size:14px;">Book flights — NYC</div></div></div></div>
+          </div>
+        </div>
+        <!-- Upcoming -->
+        <div style="flex:1;background:#FBFAF8;border-radius:16px;padding:16px;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="width:9px;height:9px;border-radius:50%;background:#9A9EA7;"></span> Upcoming <span style="color:#9A9EA7;font-weight:500;">1</span></div><span style="color:#9A9EA7;">⋯</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px;"><div style="display:flex;align-items:flex-start;gap:9px;"><span style="width:18px;height:18px;border-radius:6px;border:2px solid #C3C6CD;flex-shrink:0;margin-top:1px;"></span><div style="flex:1;"><div style="font-weight:600;font-size:14px;">Q3 OKR planning</div><div style="display:flex;gap:6px;margin-top:8px;"><span style="font-size:11px;background:#EFEBFF;color:#5A4BFF;padding:2px 8px;border-radius:6px;font-weight:600;">Next week</span></div></div></div></div>
+          </div>
+        </div>
+        <!-- Done -->
+        <div style="flex:1;background:#FBFAF8;border-radius:16px;padding:16px;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#1E7D3C;"><span style="width:18px;height:18px;border-radius:6px;background:#38C172;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;">✓</span> Done <span style="color:#9A9EA7;font-weight:500;">2</span></div><span style="color:#9A9EA7;">⋯</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px;opacity:.6;"><div style="display:flex;align-items:flex-start;gap:9px;"><span style="width:18px;height:18px;border-radius:6px;background:#38C172;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</span><div style="flex:1;"><div style="font-weight:600;font-size:14px;text-decoration:line-through;color:#9A9EA7;">Send agenda to Maya</div></div></div></div>
+            <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:12px;padding:14px;opacity:.6;"><div style="display:flex;align-items:flex-start;gap:9px;"><span style="width:18px;height:18px;border-radius:6px;background:#38C172;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</span><div style="flex:1;"><div style="font-weight:600;font-size:14px;text-decoration:line-through;color:#9A9EA7;">Approve Q3 hiring plan</div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 14 VOICE ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-40px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">14</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Voice · full-screen assistant</span>
+  </div>
+  <div data-screen-label="Voice" style="width:1440px;height:760px;background:#07080C;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(15,17,21,.5);border:1px solid rgba(15,17,21,.5);display:flex;position:relative;">
+    <div style="position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.4),transparent 65%);top:-160px;left:50%;transform:translateX(-60%);filter:blur(50px);animation:qb-aurora 18s ease-in-out infinite;"></div>
+    <div style="position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,87,.28),transparent 65%);bottom:-180px;left:42%;filter:blur(50px);animation:qb-aurora 22s ease-in-out infinite 2s;"></div>
+    <!-- rail (voice active) -->
+    <div style="width:88px;background:rgba(10,11,16,.6);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:7px;flex-shrink:0;position:relative;z-index:1;">
+      <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 24px -6px rgba(90,75,255,.9);">Q</div>
+      <div style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;margin:12px 0 16px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 9.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 6Z"/><path d="M3 6h18M9 10l3 3 3-3"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg></div>
+      <div style="position:relative;width:48px;height:46px;display:flex;align-items:center;justify-content:center;"><span style="position:absolute;left:-20px;width:4px;height:24px;border-radius:0 4px 4px 0;background:linear-gradient(#5A4BFF,#8A6BFF);box-shadow:0 0 12px rgba(90,75,255,.9);"></span><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 22px rgba(90,75,255,.7);display:flex;align-items:center;justify-content:center;color:#fff;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+      <div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;align-items:center;"><div style="width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#7E8390;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></svg></div><div style="position:relative;width:40px;height:40px;"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B57,#FF9B57);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;">DK</div><span style="position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#38C172;border:2px solid #0A0B10;"></span></div></div>
+    </div>
+    <!-- stage -->
+    <div style="flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;">
+      <div style="position:absolute;top:28px;left:34px;color:#8A6BFF;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;border-radius:50%;background:#FF6B57;animation:qb-pulse 1.4s ease-in-out infinite;"></span> Listening</div>
+      <div style="position:relative;width:210px;height:210px;animation:qb-bob 5s ease-in-out infinite;">
+        <div style="position:absolute;inset:-30px;border-radius:50%;background:conic-gradient(from 0deg,#5A4BFF,#8A6BFF,#FF6B57,#38C1B4,#5A4BFF);filter:blur(26px);opacity:.55;animation:qb-spin 9s linear infinite;"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite;"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite 1.5s;"></div>
+        <div style="position:absolute;inset:38px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 70px rgba(90,75,255,.85);animation:qb-pulse 3s ease-in-out infinite;display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:46px;">
+          <span style="width:5px;height:20px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:5px;height:36px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .12s;"></span><span style="width:5px;height:26px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .24s;"></span><span style="width:5px;height:42px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .36s;"></span><span style="width:5px;height:24px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .48s;"></span>
+        </div>
+      </div>
+      <div style="margin-top:40px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:30px;color:#fff;text-align:center;letter-spacing:-.02em;max-width:600px;">“Catch me up and plan my morning.”<span style="display:inline-block;width:3px;height:28px;background:#fff;margin-left:3px;vertical-align:-5px;animation:qb-caret 1s step-end infinite;"></span></div>
+      <!-- result cards -->
+      <div style="display:flex;gap:14px;margin-top:34px;">
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;"><span style="width:34px;height:34px;border-radius:10px;background:rgba(56,193,114,.22);color:#5CE49B;display:flex;align-items:center;justify-content:center;">✓</span><div><div style="color:#fff;font-weight:600;font-size:14px;">3 replies drafted</div><div style="color:#8A8E98;font-size:12px;">ready to review</div></div></div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;"><span style="width:34px;height:34px;border-radius:10px;background:rgba(90,75,255,.25);color:#A99BFF;display:flex;align-items:center;justify-content:center;">📅</span><div><div style="color:#fff;font-weight:600;font-size:14px;">Focus time blocked</div><div style="color:#8A8E98;font-size:12px;">9–11 AM tomorrow</div></div></div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;"><span style="width:34px;height:34px;border-radius:10px;background:rgba(255,107,87,.22);color:#FF9B87;display:flex;align-items:center;justify-content:center;">✦</span><div><div style="color:#fff;font-weight:600;font-size:14px;">Daily brief ready</div><div style="color:#8A8E98;font-size:12px;">tap to hear it</div></div></div>
+      </div>
+    </div>
+    <!-- right history -->
+    <div style="width:280px;border-left:1px solid rgba(255,255,255,.08);background:rgba(10,11,16,.5);padding:28px 22px;position:relative;z-index:1;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A8E98;margin-bottom:16px;">Recent commands</div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="border-left:2px solid rgba(138,107,255,.5);padding-left:12px;"><div style="color:#fff;font-size:13.5px;">“Reschedule my 3:30 to tomorrow”</div><div style="color:#6B6F79;font-size:11px;margin-top:3px;">2 min ago · done</div></div>
+        <div style="border-left:2px solid rgba(255,255,255,.12);padding-left:12px;"><div style="color:#C7CAD2;font-size:13.5px;">“Summarize unread from Maya”</div><div style="color:#6B6F79;font-size:11px;margin-top:3px;">9:14 AM</div></div>
+        <div style="border-left:2px solid rgba(255,255,255,.12);padding-left:12px;"><div style="color:#C7CAD2;font-size:13.5px;">“Snooze newsletters til weekend”</div><div style="color:#6B6F79;font-size:11px;margin-top:3px;">8:50 AM</div></div>
+      </div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A8E98;margin:26px 0 14px;">Try saying</div>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 13px;color:#fff;font-size:13px;">“Clear my afternoon”</div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 13px;color:#fff;font-size:13px;">“What did James need?”</div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 13px;color:#fff;font-size:13px;">“Draft a thank-you to Dana”</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

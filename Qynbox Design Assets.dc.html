@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Architects+Daughter&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  @keyframes qb-pulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+  @keyframes qb-ring{0%{transform:scale(.7);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+  @keyframes qb-wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+  @keyframes qb-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes qb-spin{to{transform:rotate(360deg)}}
+  @keyframes qb-aurora{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+  @keyframes qb-appfade{from{opacity:0;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+  @keyframes qb-toastin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes qb-cardrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes qb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+  @keyframes qb-float2{0%,100%{transform:translateY(0)}50%{transform:translateY(28px)}}
+  @keyframes qb-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes qb-drift{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+  @keyframes qb-drift2{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(18px) rotate(-2deg)}}
+  @keyframes qb-toast{0%{opacity:0;transform:translateY(14px) scale(.96)}12%,84%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-14px) scale(.96)}}
+  @keyframes qb-type{from{width:0}to{width:100%}}
+  @keyframes qb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes qb-fill{from{width:0}}
+  @keyframes qb-sheen{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+  @keyframes qb-rise{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+</style>
+</helmet>
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;background:#E9E6E1;background-image:radial-gradient(circle at 1px 1px, rgba(15,17,21,.05) 1px, transparent 0);background-size:26px 26px;padding:56px 40px 90px;display:flex;flex-direction:column;align-items:center;gap:52px;color:#0F1115;">
+
+  <!-- ============ HEADER ============ -->
+  <div style="width:1440px;display:flex;align-items:flex-end;justify-content:space-between;">
+    <div>
+      <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:40px;letter-spacing:-.02em;line-height:1;">Qynbox <span style="color:#5A4BFF;">— design assets</span></div>
+      <div style="color:#5B606B;font-size:16px;margin-top:10px;">Every color, type style, button, shadow, radius &amp; animation used across the wireframes, website and prototype.</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <span style="font-size:13px;background:#fff;border:1px solid rgba(15,17,21,.1);border-radius:999px;padding:7px 14px;font-weight:600;">Hi-fi system</span>
+      <span style="font-size:13px;background:#fff;border:1px solid rgba(15,17,21,.1);border-radius:999px;padding:7px 14px;font-weight:600;">Wireframe kit</span>
+    </div>
+  </div>
+
+  <!-- ============ 01 TYPOGRAPHY ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-32px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">01</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Typography</span>
+  </div>
+  <div data-screen-label="Typography" style="width:1440px;display:flex;gap:18px;">
+    <div style="flex:1.6;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:36px 40px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;">Display — Bricolage Grotesque · 700 / 800</div>
+      <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:64px;line-height:1.02;letter-spacing:-.035em;margin-top:14px;">The inbox that <span style="background:linear-gradient(120deg,#5A4BFF,#8A6BFF 60%,#FF6B57);-webkit-background-clip:text;background-clip:text;color:transparent;">runs your day.</span></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:28px;">
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">H1 hero · 78px / 1.02 / -.035em</span><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:34px;letter-spacing:-.03em;">Calm, fast, in charge</span></div>
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">H2 section · 44–48px / -.03em</span><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:28px;letter-spacing:-.03em;">Welcome back to calm.</span></div>
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">H3 card · 24–27px / 700</span><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;">Quick setup</span></div>
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">Panel title · 21px / 700</span><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:21px;">Inbox <span style="color:#5A4BFF;font-size:15px;">3</span></span></div>
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">Eyebrow · 13–15px / .16em caps</span><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Landing page</span></div>
+      </div>
+      <div style="height:1px;background:rgba(15,17,21,.08);margin:26px 0;"></div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;">Body — Hanken Grotesk · 400 / 500 / 600 / 700</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">Lead · 21px / 1.5 / #4A4E58</span><span style="font-size:19px;line-height:1.5;color:#4A4E58;">Email, calendar, tasks and a voice assistant in one calm workspace.</span></div>
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">Body · 15–16px / 1.6</span><span style="font-size:15px;line-height:1.6;color:#4A4E58;">Qynbox triages your inbox, plans your day, and gets things done — just ask.</span></div>
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">Secondary · 13–14px / #7A7E87</span><span style="font-size:14px;color:#7A7E87;">Free for 14 days · No credit card · macOS, Windows, iOS &amp; web</span></div>
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">Meta · 12px / #9A9EA7</span><span style="font-size:12px;color:#9A9EA7;">9:42 AM</span></div>
+        <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9A9EA7;width:170px;flex-shrink:0;">Mono · ui-monospace 13–14px</span><span style="font-family:ui-monospace,monospace;font-size:13px;background:#0F1115;color:#8A6BFF;border-radius:8px;padding:5px 12px;">$ Qynbox connect</span></div>
+      </div>
+    </div>
+    <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:36px 40px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;">Wireframe fonts</div>
+      <div style="font-family:'Caveat';font-weight:700;font-size:42px;line-height:1.1;margin-top:14px;">Caveat — headings &amp; annotations</div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:19px;margin-top:8px;line-height:1.3;">↳ red Caveat = behaviour / interaction notes</div>
+      <div style="font-family:'Architects Daughter';font-size:16px;color:#5E5C54;margin-top:18px;">Architects Daughter — labels, captions, placeholder text</div>
+      <div style="font-family:'Kalam',cursive;font-size:16px;margin-top:14px;">Kalam — wireframe base body font</div>
+      <div style="height:1px;background:rgba(15,17,21,.08);margin:24px 0;"></div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;">Google Fonts loads</div>
+      <div style="font-family:ui-monospace,monospace;font-size:12px;line-height:1.8;color:#4A4E58;margin-top:12px;word-break:break-all;">
+        <div style="background:#F2F1F4;border-radius:10px;padding:12px 14px;">Bricolage+Grotesque:opsz,wght@12..96,400…800<br>Hanken+Grotesk:wght@400;500;600;700</div>
+        <div style="background:#F2F1F4;border-radius:10px;padding:12px 14px;margin-top:10px;">Caveat:wght@500;600;700<br>Architects+Daughter · Kalam:wght@400;700</div>
+      </div>
+      <div style="font-size:13px;color:#7A7E87;margin-top:16px;line-height:1.6;">Toolbar “I” glyph uses <span style="font-family:Georgia,serif;font-style:italic;">Georgia italic</span>. Inputs &amp; buttons inherit the page font (<span style="font-family:ui-monospace,monospace;font-size:12px;">font-family:inherit</span>).</div>
+    </div>
+  </div>
+
+  <!-- ============ 02 COLOR ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-32px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">02</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Color</span>
+  </div>
+  <div data-screen-label="Color" style="width:1440px;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:30px;">
+
+    <!-- brand -->
+    <div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:12px;">Brand core</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;">
+        <div><div style="height:84px;border-radius:14px;background:#5A4BFF;"></div><div style="font-family:ui-monospace,monospace;font-size:12px;margin-top:7px;font-weight:600;">#5A4BFF</div><div style="font-size:12px;color:#7A7E87;">Primary · indigo</div></div>
+        <div><div style="height:84px;border-radius:14px;background:#8A6BFF;"></div><div style="font-family:ui-monospace,monospace;font-size:12px;margin-top:7px;font-weight:600;">#8A6BFF</div><div style="font-size:12px;color:#7A7E87;">Violet · gradients, links on dark</div></div>
+        <div><div style="height:84px;border-radius:14px;background:#4A39E0;"></div><div style="font-family:ui-monospace,monospace;font-size:12px;margin-top:7px;font-weight:600;">#4A39E0</div><div style="font-size:12px;color:#7A7E87;">Indigo pressed / hover</div></div>
+        <div><div style="height:84px;border-radius:14px;background:#FF6B57;"></div><div style="font-family:ui-monospace,monospace;font-size:12px;margin-top:7px;font-weight:600;">#FF6B57</div><div style="font-size:12px;color:#7A7E87;">Coral accent · dots, avatars</div></div>
+        <div><div style="height:84px;border-radius:14px;background:#FF9B57;"></div><div style="font-family:ui-monospace,monospace;font-size:12px;margin-top:7px;font-weight:600;">#FF9B57</div><div style="font-size:12px;color:#7A7E87;">Coral light · gradient end</div></div>
+        <div><div style="height:84px;border-radius:14px;background:#0F1115;"></div><div style="font-family:ui-monospace,monospace;font-size:12px;margin-top:7px;font-weight:600;">#0F1115</div><div style="font-size:12px;color:#7A7E87;">Ink · text &amp; dark buttons</div></div>
+      </div>
+    </div>
+
+    <!-- semantic -->
+    <div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:12px;">Semantic &amp; support</div>
+      <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:12px;">
+        <div><div style="height:56px;border-radius:12px;background:#38C172;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">#38C172</div><div style="font-size:11px;color:#7A7E87;">Success</div></div>
+        <div><div style="height:56px;border-radius:12px;background:#5CE49B;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">#5CE49B</div><div style="font-size:11px;color:#7A7E87;">Success on dark</div></div>
+        <div><div style="height:56px;border-radius:12px;background:#1E7D3C;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">#1E7D3C</div><div style="font-size:11px;color:#7A7E87;">Success text</div></div>
+        <div><div style="height:56px;border-radius:12px;background:#38C1B4;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">#38C1B4</div><div style="font-size:11px;color:#7A7E87;">Teal · orb conic</div></div>
+        <div><div style="height:56px;border-radius:12px;background:#FFC24B;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">#FFC24B</div><div style="font-size:11px;color:#7A7E87;">Amber · traffic light</div></div>
+        <div><div style="height:56px;border-radius:12px;background:#E0A23B;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">#E0A23B</div><div style="font-size:11px;color:#7A7E87;">Amber icon</div></div>
+        <div><div style="height:56px;border-radius:12px;background:#C7402E;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">#C7402E</div><div style="font-size:11px;color:#7A7E87;">Danger text</div></div>
+        <div><div style="height:56px;border-radius:12px;background:#3BA8C1;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">#3BA8C1</div><div style="font-size:11px;color:#7A7E87;">Cyan avatar</div></div>
+      </div>
+    </div>
+
+    <!-- neutrals row -->
+    <div style="display:flex;gap:24px;">
+      <div style="flex:1;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:12px;">Text grays (light surfaces)</div>
+        <div style="display:flex;border-radius:12px;overflow:hidden;border:1px solid rgba(15,17,21,.08);">
+          <div style="flex:1;height:54px;background:#0F1115;"></div><div style="flex:1;height:54px;background:#3A3E47;"></div><div style="flex:1;height:54px;background:#44474F;"></div><div style="flex:1;height:54px;background:#4A4E58;"></div><div style="flex:1;height:54px;background:#5B606B;"></div><div style="flex:1;height:54px;background:#7A7E87;"></div><div style="flex:1;height:54px;background:#8A8E98;"></div><div style="flex:1;height:54px;background:#9A9EA7;"></div><div style="flex:1;height:54px;background:#A0A4AD;"></div><div style="flex:1;height:54px;background:#C3C6CD;"></div>
+        </div>
+        <div style="display:flex;font-family:ui-monospace,monospace;font-size:10px;color:#7A7E87;margin-top:6px;">
+          <span style="flex:1;">0F1115</span><span style="flex:1;">3A3E47</span><span style="flex:1;">44474F</span><span style="flex:1;">4A4E58</span><span style="flex:1;">5B606B</span><span style="flex:1;">7A7E87</span><span style="flex:1;">8A8E98</span><span style="flex:1;">9A9EA7</span><span style="flex:1;">A0A4AD</span><span style="flex:1;">C3C6CD</span>
+        </div>
+        <div style="font-size:12px;color:#7A7E87;margin-top:8px;">Ink → headings · #3A3E47 nav links · #4A4E58 body · #7A7E87 secondary · #9A9EA7 meta/timestamps</div>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:12px;">Text grays (dark surfaces)</div>
+        <div style="display:flex;border-radius:12px;overflow:hidden;background:#0F1115;padding:8px;gap:6px;">
+          <div style="flex:1;height:38px;border-radius:7px;background:#E6E7EA;"></div><div style="flex:1;height:38px;border-radius:7px;background:#B9BDC7;"></div><div style="flex:1;height:38px;border-radius:7px;background:#9EA2AC;"></div><div style="flex:1;height:38px;border-radius:7px;background:#7E8390;"></div><div style="flex:1;height:38px;border-radius:7px;background:#7B8090;"></div><div style="flex:1;height:38px;border-radius:7px;background:#6B6F79;"></div>
+        </div>
+        <div style="display:flex;font-family:ui-monospace,monospace;font-size:10px;color:#7A7E87;margin-top:6px;">
+          <span style="flex:1;">E6E7EA</span><span style="flex:1;">B9BDC7</span><span style="flex:1;">9EA2AC</span><span style="flex:1;">7E8390</span><span style="flex:1;">7B8090</span><span style="flex:1;">6B6F79</span>
+        </div>
+        <div style="font-size:12px;color:#7A7E87;margin-top:8px;">#9EA2AC body on dark · #7B8090 inactive rail icons · #6B6F79 fine print</div>
+      </div>
+    </div>
+
+    <!-- surfaces & tints -->
+    <div style="display:flex;gap:24px;">
+      <div style="flex:1.2;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:12px;">Surfaces</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+          <div><div style="height:46px;border-radius:10px;background:#FBFAF8;border:1px solid rgba(15,17,21,.1);"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#FBFAF8</div><div style="font-size:11px;color:#7A7E87;">Paper / app bg</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#F4F2EF;border:1px solid rgba(15,17,21,.08);"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#F4F2EF</div><div style="font-size:11px;color:#7A7E87;">Window bar</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#F2F1F4;border:1px solid rgba(15,17,21,.08);"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#F2F1F4</div><div style="font-size:11px;color:#7A7E87;">Chips / code bg</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#E9E6E1;border:1px solid rgba(15,17,21,.08);"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#E9E6E1</div><div style="font-size:11px;color:#7A7E87;">Canvas bg</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#FBFAFF;border:1px solid rgba(15,17,21,.08);"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#FBFAFF</div><div style="font-size:11px;color:#7A7E87;">Violet-white</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#07080C;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#07080C</div><div style="font-size:11px;color:#7A7E87;">Login bg</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#0B0C12;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#0B0C12</div><div style="font-size:11px;color:#7A7E87;">App shell bg</div></div>
+          <div><div style="height:46px;border-radius:10px;background:linear-gradient(180deg,#17181F,#0A0B10);"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#17181F→#0A0B10</div><div style="font-size:11px;color:#7A7E87;">Nav rail</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#15171E;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#15171E</div><div style="font-size:11px;color:#7A7E87;">Dark card</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#22231F;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#22231F</div><div style="font-size:11px;color:#7A7E87;">Voice panel / wf dark</div></div>
+        </div>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:12px;">Tints (badges, selected rows, icon chips)</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+          <div><div style="height:46px;border-radius:10px;background:#F7F5FF;border:1px solid rgba(15,17,21,.06);"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#F7F5FF</div><div style="font-size:11px;color:#7A7E87;">Selected row</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#F1EFFE;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#F1EFFE</div><div style="font-size:11px;color:#7A7E87;">Indigo chip</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#EFEBFF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#EFEBFF</div><div style="font-size:11px;color:#7A7E87;">Hero radial</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#E6E3F8;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#E6E3F8</div><div style="font-size:11px;color:#7A7E87;">Violet border</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#DAD2FF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#DAD2FF</div><div style="font-size:11px;color:#7A7E87;">Violet deep tint</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#FFF1ED;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#FFF1ED</div><div style="font-size:11px;color:#7A7E87;">Coral tint</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#E9F8EF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#E9F8EF</div><div style="font-size:11px;color:#7A7E87;">Green tint</div></div>
+          <div><div style="height:46px;border-radius:10px;background:#FFF6E6;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:5px;">#FFF6E6</div><div style="font-size:11px;color:#7A7E87;">Amber tint</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- borders -->
+    <div style="display:flex;gap:24px;">
+      <div style="flex:1;background:#FBFAF8;border:1px solid rgba(15,17,21,.08);border-radius:14px;padding:18px 22px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:10px;">Borders &amp; hairlines — light</div>
+        <div style="font-family:ui-monospace,monospace;font-size:12px;line-height:2;color:#4A4E58;">rgba(15,17,21,.06) — section dividers<br>rgba(15,17,21,.07–.08) — card borders<br>rgba(15,17,21,.10–.14) — inputs, secondary buttons</div>
+      </div>
+      <div style="flex:1;background:#0F1115;border-radius:14px;padding:18px 22px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7B8090;margin-bottom:10px;">Borders &amp; glass — dark</div>
+        <div style="font-family:ui-monospace,monospace;font-size:12px;line-height:2;color:#B9BDC7;">rgba(255,255,255,.06–.08) — fills (glass)<br>rgba(255,255,255,.12–.14) — borders, inputs<br>rgba(255,255,255,.16–.18) — hover states</div>
+      </div>
+      <div style="flex:1;background:#EDECE7;border:1px solid rgba(15,17,21,.08);border-radius:14px;padding:18px 22px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C8A82;margin-bottom:10px;">Wireframe palette</div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <span style="width:30px;height:30px;border-radius:7px;background:#2C2C26;"></span><span style="width:30px;height:30px;border-radius:7px;background:#22231F;"></span><span style="width:30px;height:30px;border-radius:7px;background:#5A5953;"></span><span style="width:30px;height:30px;border-radius:7px;background:#8C8A82;"></span><span style="width:30px;height:30px;border-radius:7px;background:#9C9990;"></span><span style="width:30px;height:30px;border-radius:7px;background:#C9C7BF;"></span><span style="width:30px;height:30px;border-radius:7px;background:#D8D6D0;"></span><span style="width:30px;height:30px;border-radius:7px;background:#EDECE7;border:1px solid #C9C7BF;"></span><span style="width:30px;height:30px;border-radius:7px;background:#D2552E;"></span>
+        </div>
+        <div style="font-family:ui-monospace,monospace;font-size:11px;line-height:1.9;color:#5A5953;">#2C2C26 ink frames · #9C9990 title bars<br>#D8D6D0 text bars · #C9C7BF dashed rules<br>#EDECE7 grid bg · <span style="color:#D2552E;font-weight:700;">#D2552E annotations</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 03 GRADIENTS / SHADOWS / RADII ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-32px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">03</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Gradients · Shadows · Radii</span>
+  </div>
+  <div data-screen-label="Gradients-Shadows-Radii" style="width:1440px;display:flex;gap:18px;">
+    <div style="flex:1.2;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px 36px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:14px;">Gradients</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:14px;"><span style="width:120px;height:44px;border-radius:12px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);flex-shrink:0;"></span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#4A4E58;">linear-gradient(135deg,#5A4BFF,#8A6BFF) — logo mark, orb core, icon chips</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><span style="width:120px;height:44px;border-radius:12px;background:linear-gradient(120deg,#5A4BFF,#8A6BFF);flex-shrink:0;"></span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#4A4E58;">linear-gradient(120deg,#5A4BFF,#8A6BFF) — primary gradient buttons</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><span style="width:120px;height:44px;border-radius:12px;background:linear-gradient(135deg,#FF6B57,#FF9B57);flex-shrink:0;"></span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#4A4E58;">linear-gradient(135deg,#FF6B57,#FF9B57) — avatar / coral chip</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><span style="width:120px;height:44px;border-radius:12px;background:linear-gradient(120deg,#5A4BFF,#8A6BFF 60%,#FF6B57);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;flex-shrink:0;">Aa</span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#4A4E58;">linear-gradient(120deg,#5A4BFF,#8A6BFF 60%,#FF6B57) + background-clip:text — hero headline</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><span style="width:120px;height:44px;border-radius:12px;background:radial-gradient(120% 90% at 50% -10%,#EFEBFF 0%,#FBFAF8 55%);border:1px solid rgba(15,17,21,.08);flex-shrink:0;"></span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#4A4E58;">radial-gradient(120% 90% at 50% -10%,#EFEBFF,#FBFAF8 55%) — hero glow</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><span style="width:120px;height:44px;border-radius:12px;background:#07080C;position:relative;overflow:hidden;flex-shrink:0;"><span style="position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.55),transparent 65%);top:-20px;left:-10px;filter:blur(10px);"></span><span style="position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,87,.4),transparent 65%);bottom:-20px;right:-6px;filter:blur(10px);"></span></span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#4A4E58;">aurora blobs — radial rgba(90,75,255,.55) + rgba(255,107,87,.4), blur(50px)</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><span style="width:120px;height:44px;border-radius:50%;background:conic-gradient(from 0deg,#5A4BFF,#8A6BFF,#FF6B57,#38C1B4,#5A4BFF);filter:blur(6px);opacity:.7;flex-shrink:0;"></span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#4A4E58;">conic-gradient(#5A4BFF,#8A6BFF,#FF6B57,#38C1B4,#5A4BFF) — orb halo (blur 22px, spin)</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><span style="width:120px;height:44px;border-radius:12px;background:linear-gradient(180deg,#17181F,#0A0B10);flex-shrink:0;"></span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#4A4E58;">linear-gradient(180deg,#17181F,#0A0B10) — app nav rail</span></div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px;">
+      <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px 36px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:14px;">Shadows</div>
+        <div style="display:flex;gap:14px;align-items:flex-end;">
+          <div style="text-align:center;"><div style="width:96px;height:64px;border-radius:14px;background:#fff;box-shadow:0 14px 30px -10px rgba(90,75,255,.8);border:1px solid rgba(15,17,21,.06);background:#5A4BFF;"></div><div style="font-family:ui-monospace,monospace;font-size:10px;color:#7A7E87;margin-top:10px;">0 14px 30px -10px<br>rgba(90,75,255,.8)<br>CTA glow</div></div>
+          <div style="text-align:center;"><div style="width:96px;height:64px;border-radius:14px;background:#fff;box-shadow:0 6px 18px -4px rgba(90,75,255,.7);border:1px solid rgba(15,17,21,.06);"></div><div style="font-family:ui-monospace,monospace;font-size:10px;color:#7A7E87;margin-top:10px;">0 6px 18px -4px<br>rgba(90,75,255,.7)<br>logo mark</div></div>
+          <div style="text-align:center;"><div style="width:96px;height:64px;border-radius:14px;background:#fff;box-shadow:0 40px 100px -30px rgba(15,17,21,.35);border:1px solid rgba(15,17,21,.06);"></div><div style="font-family:ui-monospace,monospace;font-size:10px;color:#7A7E87;margin-top:10px;">0 40px 100px -30px<br>rgba(15,17,21,.35)<br>screen frame</div></div>
+          <div style="text-align:center;"><div style="width:96px;height:64px;border-radius:14px;background:#fff;box-shadow:0 50px 90px -40px rgba(15,17,21,.45);border:1px solid rgba(15,17,21,.06);"></div><div style="font-family:ui-monospace,monospace;font-size:10px;color:#7A7E87;margin-top:10px;">0 50px 90px -40px<br>rgba(15,17,21,.45)<br>app preview</div></div>
+          <div style="text-align:center;"><div style="width:96px;height:64px;border-radius:10px;background:#fff;box-shadow:7px 7px 0 rgba(44,44,38,.12);border:2.5px solid #2C2C26;"></div><div style="font-family:ui-monospace,monospace;font-size:10px;color:#7A7E87;margin-top:10px;">7px 7px 0<br>rgba(44,44,38,.12)<br>wireframe offset</div></div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px 36px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:14px;">Radius scale</div>
+        <div style="display:flex;gap:12px;align-items:flex-end;">
+          <div style="text-align:center;"><div style="width:54px;height:54px;border-radius:7px;background:#F1EFFE;border:1px solid #DAD2FF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">7–8</div><div style="font-size:10px;color:#9A9EA7;">icons, tags</div></div>
+          <div style="text-align:center;"><div style="width:54px;height:54px;border-radius:10px;background:#F1EFFE;border:1px solid #DAD2FF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">9–11</div><div style="font-size:10px;color:#9A9EA7;">logo, chips</div></div>
+          <div style="text-align:center;"><div style="width:54px;height:54px;border-radius:12px;background:#F1EFFE;border:1px solid #DAD2FF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">12–13</div><div style="font-size:10px;color:#9A9EA7;">inputs, buttons</div></div>
+          <div style="text-align:center;"><div style="width:54px;height:54px;border-radius:14px;background:#F1EFFE;border:1px solid #DAD2FF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">14</div><div style="font-size:10px;color:#9A9EA7;">code blocks</div></div>
+          <div style="text-align:center;"><div style="width:54px;height:54px;border-radius:18px;background:#F1EFFE;border:1px solid #DAD2FF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">18</div><div style="font-size:10px;color:#9A9EA7;">app window</div></div>
+          <div style="text-align:center;"><div style="width:54px;height:54px;border-radius:22px;background:#F1EFFE;border:1px solid #DAD2FF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">22</div><div style="font-size:10px;color:#9A9EA7;">cards, frames</div></div>
+          <div style="text-align:center;"><div style="width:54px;height:54px;border-radius:999px;background:#F1EFFE;border:1px solid #DAD2FF;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;margin-top:6px;">999</div><div style="font-size:10px;color:#9A9EA7;">pills, avatars</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 04 BUTTONS & CONTROLS ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-32px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">04</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Buttons &amp; controls</span>
+  </div>
+  <div data-screen-label="Buttons" style="width:1440px;display:flex;gap:18px;">
+    <!-- light buttons -->
+    <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px 36px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:18px;">Marketing site — light</div>
+      <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:16px;"><span style="background:#5A4BFF;color:#fff;font-weight:600;font-size:17px;border-radius:999px;padding:16px 30px;box-shadow:0 14px 30px -10px rgba(90,75,255,.8);display:flex;align-items:center;gap:9px;cursor:pointer;" style-hover="background:#4A39E0;">Start free trial <span>→</span></span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;">Primary CTA · #5A4BFF · pill · 16/30 pad · indigo glow · hover #4A39E0</span></div>
+        <div style="display:flex;align-items:center;gap:16px;"><span style="background:#0F1115;color:#fff;border-radius:999px;padding:11px 22px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;cursor:pointer;">Get started <span style="font-size:13px;">→</span></span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;">Nav CTA · ink #0F1115 · pill · 11/22 pad</span></div>
+        <div style="display:flex;align-items:center;gap:16px;"><span style="background:#fff;border:1px solid rgba(15,17,21,.14);font-weight:600;font-size:17px;border-radius:999px;padding:16px 28px;display:flex;align-items:center;gap:10px;cursor:pointer;"><span style="width:22px;height:22px;border-radius:50%;background:#0F1115;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;">▶</span> Watch the tour</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;">Secondary · white + rgba(15,17,21,.14) border</span></div>
+        <div style="display:flex;align-items:center;gap:16px;"><span style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(90,75,255,.25);color:#5A4BFF;font-weight:600;font-size:14px;border-radius:999px;padding:7px 15px;box-shadow:0 4px 14px -6px rgba(90,75,255,.4);"><span style="width:7px;height:7px;border-radius:50%;background:#FF6B57;"></span> Now with Qynbox Voice</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;">Announcement badge · coral dot · violet border</span></div>
+        <div style="display:flex;align-items:center;gap:16px;"><span style="font-size:13px;background:#F1EFFE;color:#5A4BFF;font-weight:600;padding:4px 10px;border-radius:999px;">Important first</span><span style="font-size:13px;background:#E9F8EF;color:#1E7D3C;font-weight:600;padding:4px 10px;border-radius:999px;">Done</span><span style="font-size:13px;background:#FFF1ED;color:#C7402E;font-weight:600;padding:4px 10px;border-radius:999px;">Urgent</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;">Status chips · tint bg + deep text · 4/10 pad</span></div>
+        <div style="display:flex;align-items:center;gap:16px;"><span style="color:#3A3E47;font-weight:600;font-size:15px;cursor:pointer;" style-hover="color:#5A4BFF;">Log in</span><span style="color:#8A6BFF;font-weight:600;font-size:13px;cursor:pointer;">Forgot?</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;">Text links · #3A3E47 on light · #8A6BFF on dark</span></div>
+      </div>
+    </div>
+    <!-- dark buttons -->
+    <div style="flex:1;background:#0B0C12;border-radius:22px;padding:32px 36px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7B8090;margin-bottom:18px;">App &amp; auth — dark</div>
+      <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
+        <div style="display:flex;align-items:center;gap:16px;"><span style="background:linear-gradient(120deg,#5A4BFF,#8A6BFF);color:#fff;font-weight:700;font-size:16px;border-radius:12px;padding:15px 36px;box-shadow:0 14px 34px -10px rgba(90,75,255,.8);display:flex;align-items:center;gap:9px;cursor:pointer;" style-hover="filter:brightness(1.08);">Log in <span>→</span></span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#6B6F79;">Form CTA · gradient · radius 12 · hover brightness(1.08)</span></div>
+        <div style="display:flex;align-items:center;gap:16px;"><span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 24px;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:rgba(255,255,255,.12);"><span style="width:18px;height:18px;border-radius:50%;background:#fff;color:#0B0C12;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;">G</span> Google</span><span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 24px;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:rgba(255,255,255,.12);"><span style="color:#5A4BFF;font-size:16px;">⊞</span> Microsoft</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#6B6F79;">OAuth glass · white .06 fill / .12 border</span></div>
+        <div style="display:flex;align-items:center;gap:16px;"><input placeholder="you@company.com" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;color:#fff;font-size:15px;width:260px;font-family:inherit;" /><span style="font-family:ui-monospace,monospace;font-size:11px;color:#6B6F79;">Input · white .05 fill / .14 border · radius 12 · 14/16 pad</span></div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="display:flex;gap:7px;">
+            <span style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;box-shadow:0 10px 24px -6px rgba(90,75,255,.9);">Q</span>
+            <span style="width:44px;height:44px;border-radius:13px;background:rgba(90,75,255,.25);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;">✉</span>
+            <span style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#7B8090;cursor:pointer;" style-hover="background:rgba(255,255,255,.07);color:#fff;">📅</span>
+            <span style="width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;" style-hover="background:rgba(255,255,255,.16);">✎</span>
+          </span>
+          <span style="font-family:ui-monospace,monospace;font-size:11px;color:#6B6F79;">Rail icons · 44×44 · radius 13 · active rgba(90,75,255,.25) · idle #7B8090</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;"><span style="background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:8px;padding:5px 16px;font-size:13px;color:#7A7E87;display:flex;gap:8px;align-items:center;"><span style="color:#5A4BFF;">⌘K</span> Ask Qynbox anything…</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#6B6F79;">Command bar · ⌘K accent #5A4BFF</span></div>
+      </div>
+    </div>
+    <!-- wireframe controls -->
+    <div style="width:330px;background:#EDECE7;background-image:linear-gradient(rgba(120,120,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,120,120,.07) 1px,transparent 1px);background-size:22px 22px;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px 30px;">
+      <div style="font-family:'Architects Daughter';font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8C8A82;margin-bottom:18px;">Wireframe controls</div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;font-family:'Kalam',cursive;">
+        <span style="display:block;width:170px;height:34px;border:2px solid #2C2C26;border-radius:7px;background:#22231F;"></span>
+        <span style="font-family:'Architects Daughter';font-size:11px;color:#6E6C64;margin-top:-8px;">primary = solid ink, 2px border, r7</span>
+        <span style="display:block;width:170px;height:34px;border:2px solid #2C2C26;border-radius:7px;background:#fff;"></span>
+        <span style="font-family:'Architects Daughter';font-size:11px;color:#6E6C64;margin-top:-8px;">secondary = outline 2px</span>
+        <span style="display:block;width:170px;height:34px;border:1.5px solid #8C8A82;border-radius:7px;background:#fff;"></span>
+        <span style="font-family:'Architects Daughter';font-size:11px;color:#6E6C64;margin-top:-8px;">input = 1.5px #8C8A82</span>
+        <span style="width:140px;height:60px;border:2px dashed #8C8A82;border-radius:8px;background:repeating-linear-gradient(135deg,transparent,transparent 9px,rgba(140,138,130,.13) 9px,rgba(140,138,130,.13) 11px);display:flex;align-items:center;justify-content:center;"><span style="font-family:'Architects Daughter';color:#6E6C64;font-size:10px;background:#fff;padding:2px 7px;border:1.5px solid #8C8A82;border-radius:5px;">▥ image</span></span>
+        <span style="font-family:'Architects Daughter';font-size:11px;color:#6E6C64;margin-top:-8px;">placeholder = dashed + hatch</span>
+        <span style="display:inline-block;width:120px;height:10px;background:#9C9990;border-radius:5px;"></span>
+        <span style="display:inline-block;width:90px;height:8px;background:#D8D6D0;border-radius:4px;margin-top:-8px;"></span>
+        <span style="font-family:'Architects Daughter';font-size:11px;color:#6E6C64;margin-top:-4px;">text bars: #9C9990 titles · #D8D6D0 body</span>
+        <span style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;">↳ annotation in red Caveat</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 05 ANIMATIONS ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-32px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">05</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Animations — all keyframes, live</span>
+  </div>
+  <div data-screen-label="Animations" style="width:1440px;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:36px 40px;">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 28px rgba(90,75,255,.7);animation:qb-pulse 3s ease-in-out infinite;display:block;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-pulse</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">scale 1→1.06 · 3s · orb breathing</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;position:relative;width:84px;"><span style="position:absolute;inset:18px;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite;"></span><span style="position:absolute;inset:18px;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite 1.5s;"></span><span style="width:24px;height:24px;border-radius:50%;background:#5A4BFF;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-ring</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">expanding sonar · 3s, 1.5s offset</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:24px;"><span style="width:4px;height:16px;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:4px;height:26px;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .12s;"></span><span style="width:4px;height:20px;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .24s;"></span><span style="width:4px;height:28px;background:#5A4BFF;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .36s;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-wave</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">scaleY .3→1 · 1s · .12s stagger · voice bars</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="font-family:ui-monospace,monospace;font-size:15px;">Schedule it<span style="display:inline-block;width:2px;height:18px;background:#5A4BFF;margin-left:2px;vertical-align:middle;animation:qb-caret 1s step-end infinite;"></span></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-caret</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">blink 1s · typing cursor</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="width:46px;height:46px;border-radius:50%;background:conic-gradient(from 0deg,#5A4BFF,#8A6BFF,#FF6B57,#38C1B4,#5A4BFF);filter:blur(3px);animation:qb-spin 9s linear infinite;display:block;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-spin</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">rotate 360° · 9s linear · orb halo</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;width:100%;border-radius:12px;background:#07080C;position:relative;overflow:hidden;"><span style="position:absolute;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(90,75,255,.6),transparent 65%);top:-12px;left:8px;filter:blur(8px);animation:qb-aurora 8s ease-in-out infinite;"></span><span style="position:absolute;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,87,.45),transparent 65%);bottom:-14px;right:10px;filter:blur(8px);animation:qb-aurora 11s ease-in-out infinite 2s;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-aurora</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">translate+scale · 16–20s · login bg blobs</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="width:90px;height:56px;border-radius:10px;background:#FBFAF8;border:1px solid rgba(15,17,21,.12);animation:qb-appfade .5s ease both infinite alternate;display:block;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-appfade</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">fade + scale .99→1 · screen transitions</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;position:relative;width:100%;"><span style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#0F1115;color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:7px 14px;animation:qb-toastin .9s ease both infinite alternate;white-space:nowrap;">✓ Sent &amp; archived</span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-toastin</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">rise from below · prototype toasts</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="width:100px;height:50px;border-radius:12px;background:#fff;border:1px solid rgba(15,17,21,.1);box-shadow:0 14px 26px -14px rgba(15,17,21,.3);animation:qb-cardrise 1s ease both infinite alternate;display:block;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-cardrise</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">translateY 14→0 + fade · cards, panels</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;gap:18px;"><span style="width:34px;height:34px;border-radius:10px;background:#F1EFFE;border:1px solid #DAD2FF;animation:qb-float 4s ease-in-out infinite;display:block;"></span><span style="width:34px;height:34px;border-radius:10px;background:#FFF1ED;border:1px solid #FFE6E1;animation:qb-float2 4s ease-in-out infinite;display:block;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-float / qb-float2</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">±22–28px bob · hero floating cards</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:26px;background:linear-gradient(120deg,#5A4BFF,#8A6BFF,#FF6B57,#5A4BFF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qb-shift 5s ease infinite;">runs your day.</span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-shift</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">background-position sweep · gradient text</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;gap:18px;"><span style="width:60px;height:40px;border-radius:10px;background:#fff;border:1px solid rgba(15,17,21,.1);box-shadow:0 12px 22px -12px rgba(15,17,21,.35);animation:qb-drift 5s ease-in-out infinite;display:block;"></span><span style="width:60px;height:40px;border-radius:10px;background:#fff;border:1px solid rgba(15,17,21,.1);box-shadow:0 12px 22px -12px rgba(15,17,21,.35);animation:qb-drift2 5s ease-in-out infinite;display:block;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-drift / qb-drift2</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">bob ±2° rotate · floating UI cards</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;position:relative;width:100%;display:flex;align-items:center;justify-content:center;"><span style="background:#fff;border:1px solid rgba(15,17,21,.1);border-radius:12px;padding:9px 14px;font-size:11px;font-weight:600;box-shadow:0 14px 26px -14px rgba(15,17,21,.3);animation:qb-toast 4s ease infinite;display:flex;align-items:center;gap:7px;"><span style="color:#38C172;">✓</span> Meeting scheduled</span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-toast</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">in-hold-out cycle · website demo toasts</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;width:100%;"><span style="font-family:ui-monospace,monospace;font-size:13px;color:#4A4E58;white-space:nowrap;overflow:hidden;display:inline-block;animation:qb-type 3s steps(28) infinite;">“Clear my Friday afternoon.”</span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-type</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">width 0→100% · typewriter reveal</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:19px;animation:qb-bob 2s ease-in-out infinite;">Q</span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-bob</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">gentle ±6px · small icons</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%;"><span style="height:8px;border-radius:999px;background:#F2F1F4;overflow:hidden;display:block;"><span style="display:block;height:100%;width:72%;border-radius:999px;background:linear-gradient(90deg,#5A4BFF,#8A6BFF);animation:qb-fill 2.4s ease infinite;"></span></span><span style="height:8px;border-radius:999px;background:#F2F1F4;overflow:hidden;display:block;"><span style="display:block;height:100%;width:46%;border-radius:999px;background:linear-gradient(90deg,#FF6B57,#FF9B57);animation:qb-fill 2.4s ease infinite .3s;"></span></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-fill</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">bar width from 0 · stats &amp; progress</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="position:relative;overflow:hidden;background:#5A4BFF;color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:12px 26px;display:inline-block;">Start free trial<span style="position:absolute;top:0;bottom:0;width:36px;background:rgba(255,255,255,.35);animation:qb-sheen 2.6s ease infinite;display:block;"></span></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-sheen</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">skewed highlight sweep · CTA shine</div></div></div>
+
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div style="height:84px;display:flex;align-items:center;justify-content:center;"><span style="width:100px;height:46px;border-radius:12px;background:#EFEBFF;border:1px solid #DAD2FF;animation:qb-rise 1.2s ease both infinite alternate;display:block;"></span></div><div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;">qb-rise</div><div style="font-size:11px;color:#7A7E87;margin-top:3px;">translateY 20→0 + fade · scroll-in sections</div></div></div>
+
+      <!-- voice orb assembled -->
+      <div style="border:1px solid rgba(15,17,21,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#07080C;grid-column:span 2;">
+        <div style="height:110px;display:flex;align-items:center;justify-content:center;position:relative;width:110px;">
+          <span style="position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,#5A4BFF,#8A6BFF,#FF6B57,#38C1B4,#5A4BFF);filter:blur(14px);opacity:.5;animation:qb-spin 9s linear infinite;"></span>
+          <span style="position:absolute;inset:8px;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite;"></span>
+          <span style="position:absolute;inset:8px;border-radius:50%;border:2px solid rgba(138,107,255,.45);animation:qb-ring 3s ease-out infinite 1.5s;"></span>
+          <span style="position:absolute;inset:26px;border-radius:50%;background:linear-gradient(135deg,#5A4BFF,#8A6BFF);box-shadow:0 0 36px rgba(90,75,255,.8);animation:qb-pulse 3s ease-in-out infinite;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:16px;"><span style="width:3px;height:11px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite;"></span><span style="width:3px;height:18px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .12s;"></span><span style="width:3px;height:14px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .24s;"></span><span style="width:3px;height:19px;background:#fff;border-radius:3px;animation:qb-wave 1s ease-in-out infinite .36s;"></span></span>
+        </div>
+        <div style="text-align:center;"><div style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600;color:#fff;">Voice orb — assembled</div><div style="font-size:11px;color:#7B8090;margin-top:3px;">qb-spin halo + qb-ring ×2 (1.5s offset) + qb-pulse core + qb-wave ×4 bars</div></div>
+      </div>
+    </div>
+    <div style="margin-top:22px;background:#F2F1F4;border-radius:14px;padding:16px 20px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.9;color:#4A4E58;">
+      <span style="font-weight:700;color:#0F1115;">Timing reference:</span> micro-interactions .5–1s ease · toasts .9s / 4s cycle · orb 3s ease-in-out · halo 9s linear · floats/drifts 4–5s ease-in-out · aurora 16–20s ease-in-out · hover transitions ~.2s (style-hover) · stagger step .12s (waveform) / .3s (bars)
+    </div>
+  </div>
+
+  <!-- ============ 06 COPY / VOICE ============ -->
+  <div style="width:1440px;display:flex;align-items:baseline;gap:13px;margin-bottom:-32px;">
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:13px;background:#0F1115;color:#fff;border-radius:7px;padding:4px 9px;">06</span>
+    <span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#44474F;">Copy &amp; voice</span>
+  </div>
+  <div data-screen-label="Copy" style="width:1440px;display:flex;gap:18px;">
+    <div style="flex:1;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px 36px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:16px;">Key strings</div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.5;">
+        <div style="display:flex;gap:14px;"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;width:120px;flex-shrink:0;padding-top:2px;">Hero H1</span><span style="font-weight:600;">The inbox that runs your day.</span></div>
+        <div style="display:flex;gap:14px;"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;width:120px;flex-shrink:0;padding-top:2px;">Hero sub</span><span style="color:#4A4E58;">Email, calendar, tasks and a voice assistant in one calm, blazing-fast workspace. Qynbox triages your inbox, plans your day, and gets things done — just ask.</span></div>
+        <div style="display:flex;gap:14px;"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;width:120px;flex-shrink:0;padding-top:2px;">Badge</span><span style="color:#4A4E58;">Now with Qynbox Voice — your AI chief of staff</span></div>
+        <div style="display:flex;gap:14px;"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;width:120px;flex-shrink:0;padding-top:2px;">Login H1</span><span style="font-weight:600;">Welcome back to calm.</span></div>
+        <div style="display:flex;gap:14px;"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;width:120px;flex-shrink:0;padding-top:2px;">CTAs</span><span style="color:#4A4E58;">Start free trial · Get started · Watch the tour · Log in · Create your workspace</span></div>
+        <div style="display:flex;gap:14px;"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;width:120px;flex-shrink:0;padding-top:2px;">Reassurance</span><span style="color:#4A4E58;">Free for 14 days · No credit card · macOS, Windows, iOS &amp; web — 🔒 End-to-end encrypted · SOC 2 Type II</span></div>
+        <div style="display:flex;gap:14px;"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;width:120px;flex-shrink:0;padding-top:2px;">Command bar</span><span style="color:#4A4E58;">⌘K Ask Qynbox anything…</span></div>
+        <div style="display:flex;gap:14px;"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#9A9EA7;width:120px;flex-shrink:0;padding-top:2px;">Social proof</span><span style="color:#4A4E58;">Trusted by teams at Northwind · Lumen · forma · Cobalt</span></div>
+      </div>
+    </div>
+    <div style="width:470px;background:#fff;border:1px solid rgba(15,17,21,.08);border-radius:22px;padding:32px 36px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A9EA7;margin-bottom:16px;">Voice rules</div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.6;color:#4A4E58;">
+        <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;font-weight:700;">·</span><span><b style="color:#0F1115;">Calm + capable.</b> Short sentences, period-confident headlines (“…runs your day.”).</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;font-weight:700;">·</span><span><b style="color:#0F1115;">Middle dots</b> (·) separate meta facts instead of commas.</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;font-weight:700;">·</span><span><b style="color:#0F1115;">Em-dash pivots</b> — “gets things done — just ask.”</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;font-weight:700;">·</span><span><b style="color:#0F1115;">Arrows on CTAs</b> (→) for primary actions only.</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:#5A4BFF;font-weight:700;">·</span><span><b style="color:#0F1115;">Sentence case</b> everywhere except uppercase eyebrows (.16em tracking).</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="width:1440px;font-size:13px;color:#7A7E87;text-align:center;">Companion files: <b>Qynbox Wireframes</b> · <b>Qynbox Website</b> · <b>Qynbox Prototype</b> — all values above are lifted 1:1 from those sources.</div>
+</div>
+
+</x-dc>
+</body>
+</html>

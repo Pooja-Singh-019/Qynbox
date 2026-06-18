@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  /* wireframe primitives via attribute-free repeated inline styles; keyframes only here */
+  @keyframes wf-none{to{opacity:1}}
+</style>
+</helmet>
+<div style="font-family:'Kalam',cursive;background:#EDECE7;background-image:linear-gradient(rgba(120,120,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,120,120,.07) 1px,transparent 1px);background-size:24px 24px;padding:54px 44px 100px;color:#22231F;">
+
+  <!-- ====== HEADER ====== -->
+  <div style="max-width:1500px;margin:0 auto 8px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px dashed #B7B5AD;padding-bottom:20px;">
+    <div>
+      <div style="font-family:'Caveat';font-weight:700;font-size:46px;line-height:1;">Qynbox — Wireframes</div>
+      <div style="font-family:'Architects Daughter';font-size:16px;color:#5E5C54;margin-top:8px;">Low-fidelity structure & flow · marketing site · auth · app tabs · mobile</div>
+    </div>
+    <div style="font-family:'Architects Daughter';font-size:13px;color:#7A7872;text-align:right;line-height:1.7;">
+      <div><span style="display:inline-block;width:26px;height:11px;background:#C9C7BF;border:1.5px solid #4A4A44;border-radius:2px;vertical-align:middle;"></span> &nbsp;content block</div>
+      <div><span style="display:inline-block;width:26px;height:11px;border:1.5px dashed #4A4A44;border-radius:2px;vertical-align:middle;"></span> &nbsp;placeholder / image</div>
+      <div><span style="color:#D2552E;font-family:'Caveat';font-weight:700;font-size:18px;">↳ red</span> = annotation / behaviour</div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION: MARKETING SITE ====== -->
+  <div style="max-width:1500px;margin:50px auto 0;font-family:'Caveat';font-weight:700;font-size:30px;display:flex;align-items:center;gap:14px;">
+    <span style="background:#22231F;color:#EDECE7;border-radius:8px;padding:3px 14px;font-size:22px;">A</span> Marketing site
+  </div>
+
+  <div style="max-width:1500px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;">
+
+    <!-- WF: Landing -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">1</span> Landing page</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;">
+        <!-- nav -->
+        <div style="border-bottom:2px solid #2C2C26;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:9px;"><span style="width:22px;height:22px;border:2px solid #2C2C26;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Caveat';font-weight:700;">Q</span><span style="font-family:'Architects Daughter';font-weight:700;font-size:15px;">Qynbox</span></div>
+          <div style="display:flex;gap:12px;">
+            <span style="width:42px;height:9px;background:#D2CFC6;border-radius:4px;display:block;"></span><span style="width:42px;height:9px;background:#D2CFC6;border-radius:4px;display:block;"></span><span style="width:42px;height:9px;background:#D2CFC6;border-radius:4px;display:block;"></span><span style="width:54px;height:22px;border:2px solid #2C2C26;border-radius:6px;display:block;"></span>
+          </div>
+        </div>
+        <!-- hero -->
+        <div style="padding:30px 24px;text-align:center;border-bottom:2px dashed #C9C7BF;">
+          <div style="display:inline-block;border:1.5px solid #8C8A82;border-radius:20px;padding:4px 12px;font-family:'Architects Daughter';font-size:11px;color:#6E6C64;margin-bottom:14px;">◆ badge — "new: voice"</div>
+          <div style="height:18px;width:78%;margin:0 auto;background:#9C99908f;border-radius:5px;"></div>
+          <div style="height:18px;width:58%;margin:9px auto 0;background:#9C9990;border-radius:5px;"></div>
+          <div style="height:9px;width:64%;margin:16px auto 0;background:#D8D6D0;border-radius:4px;"></div>
+          <div style="height:9px;width:50%;margin:6px auto 0;background:#D8D6D0;border-radius:4px;"></div>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;">
+            <span style="width:120px;height:34px;background:#2C2C26;border-radius:7px;display:block;"></span>
+            <span style="width:120px;height:34px;border:2px solid #2C2C26;border-radius:7px;display:block;"></span>
+          </div>
+        </div>
+        <!-- app preview placeholder -->
+        <div style="margin:18px 24px;border:2px dashed #8C8A82;border-radius:8px;height:150px;position:relative;background:repeating-linear-gradient(135deg,transparent,transparent 9px,rgba(140,138,130,.13) 9px,rgba(140,138,130,.13) 10px);display:flex;align-items:center;justify-content:center;">
+          <span style="font-family:'Architects Daughter';color:#6E6C64;font-size:13px;background:#fff;padding:3px 10px;border:1.5px solid #8C8A82;border-radius:5px;">▥ product UI screenshot</span>
+        </div>
+        <!-- feature rows -->
+        <div style="padding:6px 24px 22px;">
+          <div style="display:flex;gap:14px;align-items:center;padding:14px 0;border-top:2px dashed #C9C7BF;">
+            <div style="width:90px;height:64px;border:1.5px dashed #8C8A82;border-radius:7px;flex-shrink:0;"></div>
+            <div style="flex:1;"><div style="height:11px;width:55%;background:#9C9990;border-radius:4px;"></div><div style="height:8px;width:90%;background:#D8D6D0;border-radius:4px;margin-top:8px;"></div><div style="height:8px;width:80%;background:#D8D6D0;border-radius:4px;margin-top:5px;"></div></div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:center;padding:14px 0;border-top:2px dashed #C9C7BF;flex-direction:row-reverse;">
+            <div style="width:90px;height:64px;border:1.5px dashed #8C8A82;border-radius:7px;flex-shrink:0;"></div>
+            <div style="flex:1;"><div style="height:11px;width:55%;background:#9C9990;border-radius:4px;"></div><div style="height:8px;width:90%;background:#D8D6D0;border-radius:4px;margin-top:8px;"></div><div style="height:8px;width:70%;background:#D8D6D0;border-radius:4px;margin-top:5px;"></div></div>
+          </div>
+        </div>
+        <!-- pricing teaser + footer -->
+        <div style="padding:18px 24px;border-top:2px dashed #C9C7BF;display:flex;gap:12px;">
+          <div style="flex:1;height:88px;border:1.5px solid #C9C7BF;border-radius:8px;"></div>
+          <div style="flex:1;height:88px;border:2px solid #2C2C26;border-radius:8px;"></div>
+          <div style="flex:1;height:88px;border:1.5px solid #C9C7BF;border-radius:8px;"></div>
+        </div>
+        <div style="background:#22231F;height:70px;display:flex;align-items:center;padding:0 24px;gap:20px;">
+          <span style="width:40px;height:10px;background:#5A5953;border-radius:4px;"></span><span style="width:40px;height:10px;background:#5A5953;border-radius:4px;"></span><span style="width:40px;height:10px;background:#5A5953;border-radius:4px;"></span>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Sticky nav, blurs on scroll. Hero CTA → Sign up. Each feature row alternates left/right. Docs preview + pricing teaser before footer.</div>
+    </div>
+
+    <!-- WF: Docs -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">2</span> Docs page</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;">
+        <div style="border-bottom:2px solid #2C2C26;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:8px;"><span style="width:20px;height:20px;border:2px solid #2C2C26;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Caveat';font-weight:700;font-size:13px;">Q</span><span style="font-family:'Architects Daughter';font-size:13px;">Qynbox / Docs</span></div>
+          <span style="width:200px;height:24px;border:1.5px solid #8C8A82;border-radius:6px;display:flex;align-items:center;padding:0 8px;font-family:'Architects Daughter';font-size:11px;color:#8C8A82;">⌕ search docs… ⌘K</span>
+        </div>
+        <div style="display:flex;height:430px;">
+          <!-- nav -->
+          <div style="width:150px;border-right:2px dashed #C9C7BF;padding:16px 12px;">
+            <div style="font-family:'Architects Daughter';font-size:10px;color:#8C8A82;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Get started</div>
+            <div style="height:9px;width:90%;background:#2C2C26;border-radius:4px;margin-bottom:7px;"></div>
+            <div style="height:9px;width:75%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div>
+            <div style="height:9px;width:80%;background:#D8D6D0;border-radius:4px;margin-bottom:16px;"></div>
+            <div style="font-family:'Architects Daughter';font-size:10px;color:#8C8A82;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Voice</div>
+            <div style="height:9px;width:70%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div>
+            <div style="height:9px;width:85%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div>
+            <div style="height:9px;width:60%;background:#D8D6D0;border-radius:4px;"></div>
+          </div>
+          <!-- content -->
+          <div style="flex:1;padding:20px;">
+            <div style="font-family:'Architects Daughter';font-size:10px;color:#8C8A82;">Get started › Introduction</div>
+            <div style="height:20px;width:60%;background:#9C9990;border-radius:5px;margin-top:10px;"></div>
+            <div style="height:8px;width:95%;background:#D8D6D0;border-radius:4px;margin-top:14px;"></div>
+            <div style="height:8px;width:88%;background:#D8D6D0;border-radius:4px;margin-top:5px;"></div>
+            <div style="border:1.5px dashed #8C8A82;border-radius:7px;padding:12px;margin-top:14px;display:flex;gap:10px;"><span style="width:80px;height:48px;border:1.5px dashed #8C8A82;border-radius:5px;"></span><span style="width:80px;height:48px;border:1.5px dashed #8C8A82;border-radius:5px;"></span></div>
+            <div style="height:13px;width:40%;background:#9C9990;border-radius:4px;margin-top:16px;"></div>
+            <div style="background:#22231F;border-radius:7px;height:60px;margin-top:10px;padding:10px;"><div style="height:7px;width:50%;background:#5A5953;border-radius:3px;"></div><div style="height:7px;width:35%;background:#5A5953;border-radius:3px;margin-top:7px;"></div></div>
+          </div>
+          <!-- on this page -->
+          <div style="width:110px;border-left:2px dashed #C9C7BF;padding:16px 10px;">
+            <div style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;text-transform:uppercase;margin-bottom:8px;">On this page</div>
+            <div style="height:8px;width:90%;background:#2C2C26;border-radius:4px;margin-bottom:6px;"></div>
+            <div style="height:8px;width:70%;background:#D8D6D0;border-radius:4px;margin-bottom:6px;"></div>
+            <div style="height:8px;width:80%;background:#D8D6D0;border-radius:4px;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ 3-column: nav · article · "on this page". ⌘K opens search overlay. Code blocks copy on click.</div>
+    </div>
+
+    <!-- WF: Features -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">3</span> Features (bento)</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;padding:18px;">
+        <div style="text-align:center;margin-bottom:16px;"><div style="height:15px;width:60%;background:#9C9990;border-radius:5px;margin:0 auto;"></div><div style="height:8px;width:44%;background:#D8D6D0;border-radius:4px;margin:9px auto 0;"></div></div>
+        <div style="display:flex;gap:12px;margin-bottom:12px;">
+          <div style="flex:1.6;background:#22231F;border-radius:9px;height:130px;padding:14px;position:relative;"><span style="width:38px;height:38px;border:2px solid #5A5953;border-radius:50%;display:block;"></span><div style="height:10px;width:50%;background:#5A5953;border-radius:4px;margin-top:12px;"></div><div style="height:7px;width:80%;background:#3C3C36;border-radius:3px;margin-top:8px;"></div><div style="position:absolute;bottom:12px;left:14px;font-family:'Architects Daughter';font-size:10px;color:#8C8A82;">★ hero: Voice</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:12px;"><div style="flex:1;border:1.5px solid #C9C7BF;border-radius:9px;"></div><div style="flex:1;border:1.5px solid #C9C7BF;border-radius:9px;"></div></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-bottom:12px;">
+          <div style="flex:1;border:1.5px solid #C9C7BF;border-radius:9px;height:78px;"></div><div style="flex:1;border:1.5px solid #C9C7BF;border-radius:9px;height:78px;"></div><div style="flex:1;border:1.5px solid #C9C7BF;border-radius:9px;height:78px;"></div>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <div style="flex:1.6;border:1.5px solid #C9C7BF;border-radius:9px;height:70px;"></div><div style="flex:1;border:1.5px dashed #8C8A82;border-radius:9px;height:70px;"></div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Asymmetric bento grid. Dark "hero" tile = Voice w/ live waveform. Integration logos + security tile at bottom.</div>
+    </div>
+
+    <!-- WF: Pricing -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">4</span> Pricing page</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;padding:20px;">
+        <div style="text-align:center;margin-bottom:8px;"><div style="height:15px;width:50%;background:#9C9990;border-radius:5px;margin:0 auto;"></div><div style="display:inline-flex;border:2px solid #2C2C26;border-radius:18px;margin-top:14px;overflow:hidden;font-family:'Architects Daughter';font-size:11px;"><span style="padding:5px 14px;color:#6E6C64;">Monthly</span><span style="padding:5px 14px;background:#2C2C26;color:#fff;">Yearly -20%</span></div></div>
+        <div style="display:flex;gap:14px;align-items:stretch;margin-top:18px;">
+          <div style="flex:1;border:1.5px solid #C9C7BF;border-radius:10px;padding:16px;"><div style="height:10px;width:50%;background:#9C9990;border-radius:4px;"></div><div style="height:22px;width:40%;background:#2C2C26;border-radius:5px;margin-top:14px;"></div><span style="display:block;height:28px;border:1.5px solid #2C2C26;border-radius:7px;margin-top:14px;"></span><div style="margin-top:14px;"><div style="height:7px;width:90%;background:#D8D6D0;border-radius:3px;margin-bottom:7px;"></div><div style="height:7px;width:75%;background:#D8D6D0;border-radius:3px;margin-bottom:7px;"></div><div style="height:7px;width:85%;background:#D8D6D0;border-radius:3px;"></div></div></div>
+          <div style="flex:1;border:2.5px solid #2C2C26;border-radius:10px;padding:16px;transform:translateY(-12px);background:#22231F;position:relative;"><span style="position:absolute;top:-10px;right:12px;background:#D2552E;color:#fff;font-family:'Architects Daughter';font-size:9px;padding:2px 8px;border-radius:10px;">popular</span><div style="height:10px;width:40%;background:#5A5953;border-radius:4px;"></div><div style="height:22px;width:40%;background:#7C7A72;border-radius:5px;margin-top:14px;"></div><span style="display:block;height:28px;background:#fff;border-radius:7px;margin-top:14px;"></span><div style="margin-top:14px;"><div style="height:7px;width:90%;background:#3C3C36;border-radius:3px;margin-bottom:7px;"></div><div style="height:7px;width:80%;background:#3C3C36;border-radius:3px;margin-bottom:7px;"></div><div style="height:7px;width:88%;background:#3C3C36;border-radius:3px;margin-bottom:7px;"></div><div style="height:7px;width:70%;background:#3C3C36;border-radius:3px;"></div></div></div>
+          <div style="flex:1;border:1.5px solid #C9C7BF;border-radius:10px;padding:16px;"><div style="height:10px;width:50%;background:#9C9990;border-radius:4px;"></div><div style="height:22px;width:45%;background:#2C2C26;border-radius:5px;margin-top:14px;"></div><span style="display:block;height:28px;border:1.5px solid #2C2C26;border-radius:7px;margin-top:14px;"></span><div style="margin-top:14px;"><div style="height:7px;width:90%;background:#D8D6D0;border-radius:3px;margin-bottom:7px;"></div><div style="height:7px;width:80%;background:#D8D6D0;border-radius:3px;margin-bottom:7px;"></div><div style="height:7px;width:85%;background:#D8D6D0;border-radius:3px;"></div></div></div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ 3 tiers, middle "Pro" raised + highlighted. Monthly/Yearly toggle swaps prices. Trust row under cards.</div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION: AUTH ====== -->
+  <div style="max-width:1500px;margin:60px auto 0;font-family:'Caveat';font-weight:700;font-size:30px;display:flex;align-items:center;gap:14px;">
+    <span style="background:#22231F;color:#EDECE7;border-radius:8px;padding:3px 14px;font-size:22px;">B</span> Authentication
+  </div>
+  <div style="max-width:1500px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;">
+    <!-- WF Login -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">5</span> Log in</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;display:flex;height:340px;">
+        <div style="flex:1;background:#22231F;position:relative;display:flex;align-items:center;justify-content:center;">
+          <div style="position:absolute;top:14px;left:14px;font-family:'Architects Daughter';font-size:11px;color:#8C8A82;">visual / brand side</div>
+          <div style="width:80px;height:80px;border:2px dashed #5A5953;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;"><div style="width:40px;height:40px;border-radius:50%;background:#5A5953;"></div></div>
+          <div style="position:absolute;bottom:30px;left:20px;display:flex;flex-direction:column;gap:8px;"><span style="width:120px;height:24px;border:1.5px solid #5A5953;border-radius:6px;"></span><span style="width:100px;height:24px;border:1.5px solid #5A5953;border-radius:6px;"></span></div>
+        </div>
+        <div style="flex:1;padding:24px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="height:18px;width:40%;background:#9C9990;border-radius:5px;"></div>
+          <div style="height:8px;width:70%;background:#D8D6D0;border-radius:4px;margin-top:8px;"></div>
+          <div style="display:flex;gap:8px;margin-top:18px;"><span style="flex:1;height:30px;border:1.5px solid #2C2C26;border-radius:7px;"></span><span style="flex:1;height:30px;border:1.5px solid #2C2C26;border-radius:7px;"></span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin:14px 0;font-family:'Architects Daughter';font-size:10px;color:#8C8A82;"><span style="flex:1;height:1.5px;background:#C9C7BF;"></span>or<span style="flex:1;height:1.5px;background:#C9C7BF;"></span></div>
+          <span style="display:block;height:30px;border:1.5px solid #8C8A82;border-radius:7px;margin-bottom:10px;"></span>
+          <span style="display:block;height:30px;border:2px solid #2C2C26;border-radius:7px;"></span>
+          <span style="display:block;height:34px;background:#2C2C26;border-radius:7px;margin-top:14px;"></span>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Split layout. Left = animated voice orb + floating "result" cards. SSO + email/password, magic-link & Face ID options.</div>
+    </div>
+    <!-- WF Signup -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">6</span> Sign up</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;display:flex;height:340px;">
+        <div style="flex:1;padding:22px;display:flex;flex-direction:column;justify-content:center;">
+          <!-- stepper -->
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;font-family:'Architects Daughter';font-size:10px;"><span style="width:18px;height:18px;border-radius:50%;background:#2C2C26;color:#fff;display:flex;align-items:center;justify-content:center;">1</span><span style="width:20px;height:2px;background:#2C2C26;"></span><span style="width:18px;height:18px;border-radius:50%;border:1.5px solid #8C8A82;display:flex;align-items:center;justify-content:center;color:#8C8A82;">2</span><span style="width:20px;height:2px;background:#C9C7BF;"></span><span style="width:18px;height:18px;border-radius:50%;border:1.5px solid #C9C7BF;display:flex;align-items:center;justify-content:center;color:#C9C7BF;">3</span></div>
+          <div style="height:15px;width:60%;background:#9C9990;border-radius:5px;"></div>
+          <div style="display:flex;gap:8px;margin-top:14px;"><span style="flex:1;height:28px;border:1.5px solid #8C8A82;border-radius:7px;"></span><span style="flex:1;height:28px;border:1.5px solid #8C8A82;border-radius:7px;"></span></div>
+          <span style="display:block;height:28px;border:2px solid #2C2C26;border-radius:7px;margin-top:10px;"></span>
+          <span style="display:block;height:28px;border:1.5px solid #8C8A82;border-radius:7px;margin-top:10px;"></span>
+          <!-- strength -->
+          <div style="display:flex;gap:4px;margin-top:8px;"><span style="flex:1;height:5px;background:#2C2C26;border-radius:3px;"></span><span style="flex:1;height:5px;background:#2C2C26;border-radius:3px;"></span><span style="flex:1;height:5px;background:#2C2C26;border-radius:3px;"></span><span style="flex:1;height:5px;background:#D8D6D0;border-radius:3px;"></span></div>
+          <span style="display:block;height:32px;background:#2C2C26;border-radius:7px;margin-top:14px;"></span>
+        </div>
+        <div style="flex:1;background:#22231F;position:relative;padding:20px;">
+          <div style="font-family:'Architects Daughter';font-size:11px;color:#8C8A82;">"workspace assembling" panel</div>
+          <div style="height:8px;width:70%;background:#3C3C36;border-radius:4px;margin-top:14px;"></div>
+          <div style="height:8px;width:50%;background:#5A5953;border-radius:4px;margin-top:8px;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;"><span style="height:46px;border:1.5px solid #3C3C36;border-radius:7px;"></span><span style="height:46px;border:1.5px solid #3C3C36;border-radius:7px;"></span><span style="height:46px;border:1.5px solid #3C3C36;border-radius:7px;"></span><span style="height:46px;border:1.5px solid #3C3C36;border-radius:7px;"></span></div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ 3-step: Account → Connect → Voice. Live password strength. Right panel animates import progress + connect tiles.</div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION: APP ====== -->
+  <div style="max-width:1500px;margin:60px auto 0;font-family:'Caveat';font-weight:700;font-size:30px;display:flex;align-items:center;gap:14px;">
+    <span style="background:#22231F;color:#EDECE7;border-radius:8px;padding:3px 14px;font-size:22px;">C</span> App — tabs &amp; flows
+  </div>
+
+  <!-- shared rail legend -->
+  <div style="max-width:1500px;margin:14px auto 0;font-family:'Architects Daughter';font-size:13px;color:#5E5C54;background:#fff;border:1.5px dashed #8C8A82;border-radius:8px;padding:10px 16px;display:inline-block;">
+    Persistent 88px left rail on every app tab → <b>Q</b> · ✎ compose · ✉ mail · ▦ calendar · ✓ tasks · 🎙 voice · ⌕ search · ⚙ settings · avatar
+  </div>
+
+  <div style="max-width:1500px;margin:24px auto 0;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;">
+
+    <!-- WF Mail / Inbox -->
+    <div style="width:700px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">7</span> Mail — Inbox + reading pane</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;display:flex;height:420px;">
+        <!-- rail -->
+        <div style="width:48px;background:#22231F;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:9px;">
+          <span style="width:28px;height:28px;border-radius:8px;background:#5A5953;display:block;"></span><span style="width:24px;height:24px;border-radius:7px;border:1.5px solid #5A5953;display:block;margin-top:4px;"></span><span style="width:24px;height:24px;border-radius:7px;background:#7C7A72;display:block;"></span><span style="width:24px;height:24px;border-radius:7px;border:1.5px solid #5A5953;display:block;"></span><span style="width:24px;height:24px;border-radius:7px;border:1.5px solid #5A5953;display:block;"></span><span style="width:24px;height:24px;border-radius:7px;border:1.5px solid #5A5953;display:block;"></span>
+        </div>
+        <!-- folders -->
+        <div style="width:130px;border-right:2px dashed #C9C7BF;padding:14px 10px;">
+          <span style="display:block;height:26px;background:#2C2C26;border-radius:7px;margin-bottom:12px;"></span>
+          <div style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;text-transform:uppercase;margin-bottom:6px;">Folders</div>
+          <div style="height:9px;width:80%;background:#2C2C26;border-radius:4px;margin-bottom:7px;"></div>
+          <div style="height:9px;width:65%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div>
+          <div style="height:9px;width:70%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div>
+          <div style="height:9px;width:55%;background:#D8D6D0;border-radius:4px;margin-bottom:16px;"></div>
+          <div style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;text-transform:uppercase;margin-bottom:6px;">Labels</div>
+          <div style="height:9px;width:60%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div>
+          <div style="height:9px;width:72%;background:#D8D6D0;border-radius:4px;"></div>
+        </div>
+        <!-- list -->
+        <div style="width:210px;border-right:2px dashed #C9C7BF;">
+          <div style="padding:10px 12px;border-bottom:2px dashed #C9C7BF;display:flex;justify-content:space-between;align-items:center;"><span style="height:12px;width:50px;background:#9C9990;border-radius:4px;display:block;"></span><span style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;">important ▾</span></div>
+          <div style="padding:11px 12px;border-bottom:1.5px solid #EDECE7;border-left:3px solid #2C2C26;background:#F6F5F1;display:flex;gap:9px;"><span style="width:26px;height:26px;border-radius:50%;background:#9C9990;flex-shrink:0;"></span><div style="flex:1;"><div style="height:8px;width:60%;background:#2C2C26;border-radius:3px;"></div><div style="height:7px;width:90%;background:#9C9990;border-radius:3px;margin-top:5px;"></div><div style="height:6px;width:80%;background:#D8D6D0;border-radius:3px;margin-top:4px;"></div></div></div>
+          <div style="padding:11px 12px;border-bottom:1.5px solid #EDECE7;display:flex;gap:9px;"><span style="width:26px;height:26px;border-radius:50%;background:#C9C7BF;flex-shrink:0;"></span><div style="flex:1;"><div style="height:8px;width:50%;background:#9C9990;border-radius:3px;"></div><div style="height:6px;width:85%;background:#D8D6D0;border-radius:3px;margin-top:5px;"></div></div></div>
+          <div style="padding:11px 12px;border-bottom:1.5px solid #EDECE7;display:flex;gap:9px;"><span style="width:26px;height:26px;border-radius:50%;background:#C9C7BF;flex-shrink:0;"></span><div style="flex:1;"><div style="height:8px;width:55%;background:#9C9990;border-radius:3px;"></div><div style="height:6px;width:78%;background:#D8D6D0;border-radius:3px;margin-top:5px;"></div></div></div>
+          <div style="padding:8px 12px;font-family:'Architects Daughter';font-size:9px;color:#8C8A82;">— auto-snoozed —</div>
+          <div style="padding:11px 12px;display:flex;gap:9px;opacity:.5;"><span style="width:26px;height:26px;border-radius:50%;background:#C9C7BF;flex-shrink:0;"></span><div style="flex:1;"><div style="height:8px;width:45%;background:#9C9990;border-radius:3px;"></div><div style="height:6px;width:70%;background:#D8D6D0;border-radius:3px;margin-top:5px;"></div></div></div>
+        </div>
+        <!-- reading -->
+        <div style="flex:1;padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;"><div style="height:14px;width:60%;background:#9C9990;border-radius:5px;"></div><div style="display:flex;gap:5px;"><span style="width:22px;height:22px;border:1.5px solid #8C8A82;border-radius:5px;"></span><span style="width:22px;height:22px;border:1.5px solid #8C8A82;border-radius:5px;"></span><span style="width:22px;height:22px;border:1.5px solid #8C8A82;border-radius:5px;"></span></div></div>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:12px;"><span style="width:30px;height:30px;border-radius:50%;background:#9C9990;"></span><div><div style="height:8px;width:80px;background:#2C2C26;border-radius:3px;"></div><div style="height:6px;width:120px;background:#D8D6D0;border-radius:3px;margin-top:4px;"></div></div></div>
+          <div style="margin-top:14px;"><div style="height:7px;width:95%;background:#D8D6D0;border-radius:3px;margin-bottom:6px;"></div><div style="height:7px;width:90%;background:#D8D6D0;border-radius:3px;margin-bottom:6px;"></div><div style="height:7px;width:96%;background:#D8D6D0;border-radius:3px;margin-bottom:6px;"></div><div style="height:7px;width:70%;background:#D8D6D0;border-radius:3px;"></div></div>
+          <div style="border:1.5px dashed #D2552E;border-radius:7px;padding:8px;margin-top:14px;background:#FBF1EC;"><div style="font-family:'Architects Daughter';font-size:10px;color:#D2552E;">✦ Qynbox suggested replies</div><div style="display:flex;gap:6px;margin-top:6px;"><span style="height:20px;width:60px;border:1.5px solid #D2552E;border-radius:12px;"></span><span style="height:20px;width:70px;border:1.5px solid #D2552E;border-radius:12px;"></span></div></div>
+          <div style="display:flex;gap:8px;margin-top:14px;"><span style="height:30px;width:80px;background:#2C2C26;border-radius:7px;"></span><span style="height:30px;width:60px;border:1.5px solid #2C2C26;border-radius:7px;"></span></div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ 4-column: rail · folders/labels · message list (important / snoozed groups) · reading pane. Suggested replies as chips. Reply/Forward open the composer.</div>
+    </div>
+
+    <!-- WF Compose (Zoho-style) -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">8</span> Compose (Zoho-style)</div>
+      <div style="background:#EDECE7;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;height:420px;position:relative;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;">
+        <div style="position:absolute;top:14px;left:16px;font-family:'Architects Daughter';font-size:11px;color:#8C8A82;">opens as docked modal over Mail →</div>
+        <div style="width:380px;background:#fff;border:2px solid #2C2C26;border-radius:9px;overflow:hidden;">
+          <div style="background:#2C2C26;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;"><span style="height:9px;width:80px;background:#7C7A72;border-radius:4px;"></span><div style="display:flex;gap:6px;"><span style="width:12px;height:12px;border:1.5px solid #7C7A72;border-radius:3px;"></span><span style="width:12px;height:12px;border:1.5px solid #7C7A72;border-radius:3px;"></span></div></div>
+          <div style="padding:10px 12px;border-bottom:1.5px solid #EDECE7;display:flex;align-items:center;gap:8px;"><span style="font-family:'Architects Daughter';font-size:10px;color:#8C8A82;width:28px;">To</span><span style="flex:1;height:8px;background:#D8D6D0;border-radius:3px;"></span><span style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;">Cc Bcc</span></div>
+          <div style="padding:10px 12px;border-bottom:1.5px solid #EDECE7;display:flex;align-items:center;gap:8px;"><span style="font-family:'Architects Daughter';font-size:10px;color:#8C8A82;width:28px;">Subj</span><span style="flex:1;height:8px;background:#D8D6D0;border-radius:3px;"></span></div>
+          <!-- formatting toolbar -->
+          <div style="padding:7px 12px;border-bottom:1.5px solid #EDECE7;display:flex;gap:5px;flex-wrap:wrap;">
+            <span style="width:20px;height:18px;border:1.5px solid #8C8A82;border-radius:4px;font-family:'Architects Daughter';font-size:10px;display:flex;align-items:center;justify-content:center;">B</span><span style="width:20px;height:18px;border:1.5px solid #8C8A82;border-radius:4px;font-family:'Architects Daughter';font-size:10px;font-style:italic;display:flex;align-items:center;justify-content:center;">i</span><span style="width:20px;height:18px;border:1.5px solid #8C8A82;border-radius:4px;font-family:'Architects Daughter';font-size:10px;display:flex;align-items:center;justify-content:center;text-decoration:underline;">U</span><span style="width:1.5px;height:18px;background:#D8D6D0;"></span><span style="width:20px;height:18px;border:1.5px solid #8C8A82;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">≣</span><span style="width:20px;height:18px;border:1.5px solid #8C8A82;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">•</span><span style="width:20px;height:18px;border:1.5px solid #8C8A82;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">🔗</span><span style="width:20px;height:18px;border:1.5px solid #8C8A82;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">📎</span><span style="width:20px;height:18px;border:1.5px solid #8C8A82;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;">🖼</span>
+          </div>
+          <!-- body -->
+          <div style="padding:12px;height:90px;"><div style="height:7px;width:90%;background:#D8D6D0;border-radius:3px;margin-bottom:6px;"></div><div style="height:7px;width:80%;background:#D8D6D0;border-radius:3px;margin-bottom:6px;"></div><div style="height:7px;width:60%;background:#D8D6D0;border-radius:3px;"></div></div>
+          <!-- ai assist strip -->
+          <div style="margin:0 12px;border:1.5px dashed #D2552E;border-radius:7px;padding:6px 8px;display:flex;gap:5px;align-items:center;background:#FBF1EC;"><span style="font-family:'Architects Daughter';font-size:9px;color:#D2552E;">✦ Voice:</span><span style="height:16px;width:48px;border:1.5px solid #D2552E;border-radius:10px;"></span><span style="height:16px;width:50px;border:1.5px solid #D2552E;border-radius:10px;"></span><span style="height:16px;width:54px;border:1.5px solid #D2552E;border-radius:10px;"></span></div>
+          <!-- footer actions -->
+          <div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;gap:6px;align-items:center;"><span style="height:28px;width:64px;background:#2C2C26;border-radius:7px;"></span><span style="width:28px;height:28px;border:1.5px solid #2C2C26;border-radius:7px;font-size:10px;display:flex;align-items:center;justify-content:center;">▾</span></div><div style="display:flex;gap:6px;"><span style="width:22px;height:22px;border:1.5px solid #8C8A82;border-radius:5px;"></span><span style="width:22px;height:22px;border:1.5px solid #8C8A82;border-radius:5px;"></span></div></div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Docked compose modal. Rich toolbar (B/I/U, lists, link, attach, image). "Send ▾" = schedule-send. Voice assist: rewrite / shorten / change tone. Templates + signature.</div>
+    </div>
+
+    <!-- WF Calendar -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">9</span> Calendar tab</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;display:flex;height:360px;">
+        <div style="width:48px;background:#22231F;"></div>
+        <div style="width:140px;border-right:2px dashed #C9C7BF;padding:14px 10px;"><span style="display:block;height:24px;background:#2C2C26;border-radius:6px;margin-bottom:12px;"></span><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;"><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#2C2C26;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span><span style="height:13px;border-radius:3px;background:#EDECE7;"></span></div><div style="margin-top:14px;"><div style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;text-transform:uppercase;margin-bottom:6px;">My calendars</div><div style="height:8px;width:80%;background:#D8D6D0;border-radius:3px;margin-bottom:6px;"></div><div style="height:8px;width:65%;background:#D8D6D0;border-radius:3px;"></div></div></div>
+        <div style="flex:1;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="height:12px;width:90px;background:#9C9990;border-radius:4px;"></span><span style="display:flex;border:1.5px solid #2C2C26;border-radius:6px;overflow:hidden;font-family:'Architects Daughter';font-size:9px;"><span style="padding:3px 8px;color:#8C8A82;">D</span><span style="padding:3px 8px;background:#2C2C26;color:#fff;">W</span><span style="padding:3px 8px;color:#8C8A82;">M</span></span></div>
+          <div style="display:grid;grid-template-columns:30px repeat(5,1fr);gap:0;border:1.5px solid #E0DED7;border-radius:6px;overflow:hidden;height:250px;position:relative;">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:31px;border-right:1.5px solid #E0DED7;display:flex;flex-direction:column;justify-content:space-between;padding:4px 0;"><span style="font-family:'Architects Daughter';font-size:7px;color:#B0AEA6;text-align:center;">9</span><span style="font-family:'Architects Daughter';font-size:7px;color:#B0AEA6;text-align:center;">11</span><span style="font-family:'Architects Daughter';font-size:7px;color:#B0AEA6;text-align:center;">1</span><span style="font-family:'Architects Daughter';font-size:7px;color:#B0AEA6;text-align:center;">3</span><span style="font-family:'Architects Daughter';font-size:7px;color:#B0AEA6;text-align:center;">5</span></div>
+            <div style="position:absolute;left:32px;right:0;top:25%;height:1.5px;background:#EDECE7;"></div>
+            <div style="position:absolute;left:32px;right:0;top:50%;height:1.5px;background:#EDECE7;"></div>
+            <div style="position:absolute;left:32px;right:0;top:75%;height:1.5px;background:#EDECE7;"></div>
+            <div style="position:absolute;left:32px;top:40px;width:17%;height:42px;background:#2C2C26;border-radius:5px;opacity:.85;"></div>
+            <div style="position:absolute;left:52%;top:90px;width:17%;height:58px;background:#9C9990;border-radius:5px;"></div>
+            <div style="position:absolute;left:33%;top:150px;width:17%;height:36px;border:1.5px dashed #D2552E;border-radius:5px;background:#FBF1EC;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Mini-month + calendar list on left, week grid main. Dashed block = auto-protected focus time. Drag to move/resize; click empty slot to create.</div>
+    </div>
+
+    <!-- WF Tasks -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">10</span> Tasks tab (board)</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;display:flex;height:360px;">
+        <div style="width:48px;background:#22231F;"></div>
+        <div style="flex:1;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span style="height:14px;width:80px;background:#9C9990;border-radius:5px;"></span><span style="display:flex;gap:6px;"><span style="height:24px;width:60px;border:1.5px solid #8C8A82;border-radius:6px;"></span><span style="height:24px;width:50px;background:#2C2C26;border-radius:6px;"></span></span></div>
+          <div style="display:flex;gap:10px;height:280px;">
+            <div style="flex:1;background:#F6F5F1;border-radius:8px;padding:8px;"><div style="font-family:'Architects Daughter';font-size:10px;color:#6E6C64;margin-bottom:8px;">Today</div><div style="background:#fff;border:1.5px solid #E0DED7;border-radius:6px;padding:8px;margin-bottom:7px;"><div style="height:7px;width:80%;background:#2C2C26;border-radius:3px;"></div><div style="height:6px;width:50%;background:#D2552E;border-radius:3px;margin-top:6px;"></div></div><div style="background:#fff;border:1.5px solid #E0DED7;border-radius:6px;padding:8px;margin-bottom:7px;"><div style="height:7px;width:70%;background:#9C9990;border-radius:3px;"></div></div><div style="background:#fff;border:1.5px solid #E0DED7;border-radius:6px;padding:8px;"><div style="height:7px;width:60%;background:#9C9990;border-radius:3px;"></div></div></div>
+            <div style="flex:1;background:#F6F5F1;border-radius:8px;padding:8px;"><div style="font-family:'Architects Daughter';font-size:10px;color:#6E6C64;margin-bottom:8px;">This week</div><div style="background:#fff;border:1.5px solid #E0DED7;border-radius:6px;padding:8px;margin-bottom:7px;"><div style="height:7px;width:75%;background:#9C9990;border-radius:3px;"></div></div><div style="background:#fff;border:1.5px solid #E0DED7;border-radius:6px;padding:8px;"><div style="height:7px;width:65%;background:#9C9990;border-radius:3px;"></div></div></div>
+            <div style="flex:1;background:#F6F5F1;border-radius:8px;padding:8px;"><div style="font-family:'Architects Daughter';font-size:10px;color:#6E6C64;margin-bottom:8px;">Done ✓</div><div style="background:#fff;border:1.5px solid #E0DED7;border-radius:6px;padding:8px;opacity:.55;"><div style="height:7px;width:70%;background:#9C9990;border-radius:3px;"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Kanban columns (Today / This week / Done) OR list toggle. Drag cards between columns. Due-date chip turns red when overdue. "+ task" or say "remind me…".</div>
+    </div>
+
+    <!-- WF Voice -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">11</span> Voice tab (full-screen)</div>
+      <div style="background:#22231F;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;display:flex;height:360px;">
+        <div style="width:48px;background:#16161180;"></div>
+        <div style="flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <span style="position:absolute;top:12px;left:14px;font-family:'Architects Daughter';font-size:11px;color:#8C8A82;">center orb + transcript</span>
+          <div style="width:96px;height:96px;border-radius:50%;border:2px dashed #5A5953;display:flex;align-items:center;justify-content:center;"><div style="width:50px;height:50px;border-radius:50%;background:#5A5953;"></div></div>
+          <div style="display:flex;gap:4px;margin-top:16px;align-items:flex-end;height:24px;"><span style="width:4px;height:10px;background:#7C7A72;border-radius:2px;"></span><span style="width:4px;height:20px;background:#7C7A72;border-radius:2px;"></span><span style="width:4px;height:14px;background:#7C7A72;border-radius:2px;"></span><span style="width:4px;height:24px;background:#7C7A72;border-radius:2px;"></span><span style="width:4px;height:12px;background:#7C7A72;border-radius:2px;"></span></div>
+          <span style="margin-top:16px;height:9px;width:50%;background:#3C3C36;border-radius:4px;"></span>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:18px;width:60%;"><span style="height:24px;border:1.5px solid #3C3C36;border-radius:7px;"></span><span style="height:24px;border:1.5px solid #3C3C36;border-radius:7px;"></span></div>
+        </div>
+        <div style="width:150px;border-left:2px dashed #3C3C36;padding:14px 10px;"><div style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;text-transform:uppercase;margin-bottom:8px;">History</div><div style="height:8px;width:85%;background:#3C3C36;border-radius:3px;margin-bottom:7px;"></div><div style="height:8px;width:70%;background:#3C3C36;border-radius:3px;margin-bottom:7px;"></div><div style="height:8px;width:78%;background:#3C3C36;border-radius:3px;"></div><div style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;text-transform:uppercase;margin:14px 0 8px;">Try saying</div><div style="height:8px;width:90%;background:#2C2C26;border-radius:3px;margin-bottom:6px;"></div><div style="height:8px;width:80%;background:#2C2C26;border-radius:3px;"></div></div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Big tap-to-talk orb + live waveform. Transcript appears, then action-result cards. Right panel: command history + "try saying…" prompts.</div>
+    </div>
+
+    <!-- WF Settings -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">12</span> Settings — Voice &amp; assistant</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;display:flex;height:360px;">
+        <div style="width:48px;background:#22231F;"></div>
+        <div style="width:140px;border-right:2px dashed #C9C7BF;padding:14px 10px;"><span style="display:block;height:14px;width:70%;background:#9C9990;border-radius:4px;margin-bottom:12px;"></span><div style="height:9px;width:80%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div><div style="height:9px;width:65%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div><div style="height:9px;width:85%;background:#2C2C26;border-radius:4px;margin-bottom:7px;"></div><div style="height:9px;width:70%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div><div style="height:9px;width:60%;background:#D8D6D0;border-radius:4px;margin-bottom:7px;"></div><div style="height:9px;width:75%;background:#D8D6D0;border-radius:4px;"></div></div>
+        <div style="flex:1;padding:16px;">
+          <div style="height:14px;width:55%;background:#9C9990;border-radius:5px;"></div>
+          <div style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;text-transform:uppercase;margin:14px 0 8px;">Assistant voice</div>
+          <div style="display:flex;gap:8px;"><span style="flex:1;height:40px;border:2px solid #2C2C26;border-radius:7px;"></span><span style="flex:1;height:40px;border:1.5px solid #C9C7BF;border-radius:7px;"></span><span style="flex:1;height:40px;border:1.5px solid #C9C7BF;border-radius:7px;"></span></div>
+          <div style="font-family:'Architects Daughter';font-size:9px;color:#8C8A82;text-transform:uppercase;margin:16px 0 8px;">Permissions (toggles)</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border:1.5px solid #E0DED7;border-radius:7px;padding:8px 10px;margin-bottom:7px;"><span style="height:8px;width:50%;background:#9C9990;border-radius:3px;"></span><span style="width:34px;height:18px;border-radius:10px;background:#2C2C26;position:relative;"><span style="position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;"></span></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border:1.5px solid #E0DED7;border-radius:7px;padding:8px 10px;margin-bottom:7px;"><span style="height:8px;width:45%;background:#9C9990;border-radius:3px;"></span><span style="width:34px;height:18px;border-radius:10px;background:#2C2C26;position:relative;"><span style="position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;"></span></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;border:1.5px solid #E0DED7;border-radius:7px;padding:8px 10px;"><span style="height:8px;width:55%;background:#9C9990;border-radius:3px;"></span><span style="width:34px;height:18px;border-radius:10px;background:#D8D6D0;position:relative;"><span style="position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;"></span></span></div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Settings sub-nav left. Voice picker (3 cards), wake phrase, speaking-rate slider, permission toggles. Same pattern for Account / Calendar / Notifications / Privacy / Integrations / Billing.</div>
+    </div>
+
+    <!-- WF Mobile -->
+    <div style="width:540px;">
+      <div style="font-family:'Architects Daughter';font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><span style="background:#22231F;color:#fff;border-radius:5px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat';font-size:16px;">13</span> Mobile — 3 key screens</div>
+      <div style="background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);overflow:hidden;padding:18px;display:flex;gap:14px;justify-content:center;">
+        <!-- phone inbox -->
+        <div style="width:130px;height:280px;border:2.5px solid #2C2C26;border-radius:20px;padding:8px;display:flex;flex-direction:column;">
+          <div style="width:40px;height:8px;background:#2C2C26;border-radius:5px;margin:0 auto 8px;"></div>
+          <div style="height:12px;width:50%;background:#9C9990;border-radius:4px;"></div>
+          <div style="flex:1;margin-top:8px;display:flex;flex-direction:column;gap:6px;"><span style="height:30px;background:#F6F5F1;border:1.5px solid #E0DED7;border-radius:7px;"></span><span style="height:30px;border:1.5px solid #E0DED7;border-radius:7px;"></span><span style="height:30px;border:1.5px solid #E0DED7;border-radius:7px;"></span></div>
+          <div style="position:relative;height:40px;"><span style="position:absolute;right:0;bottom:6px;width:34px;height:34px;border-radius:50%;background:#2C2C26;"></span></div>
+          <div style="border-top:1.5px solid #E0DED7;padding-top:6px;display:flex;justify-content:space-between;"><span style="width:14px;height:14px;background:#2C2C26;border-radius:4px;"></span><span style="width:14px;height:14px;background:#D8D6D0;border-radius:4px;"></span><span style="width:14px;height:14px;background:#D8D6D0;border-radius:4px;"></span><span style="width:14px;height:14px;background:#D8D6D0;border-radius:4px;"></span></div>
+        </div>
+        <!-- phone voice -->
+        <div style="width:130px;height:280px;border:2.5px solid #2C2C26;border-radius:20px;padding:8px;background:#22231F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+          <div style="width:40px;height:8px;background:#5A5953;border-radius:5px;position:absolute;"></div>
+          <div style="width:70px;height:70px;border-radius:50%;border:2px dashed #5A5953;display:flex;align-items:center;justify-content:center;"><div style="width:36px;height:36px;border-radius:50%;background:#5A5953;"></div></div>
+          <span style="height:8px;width:60%;background:#3C3C36;border-radius:4px;"></span>
+          <div style="display:flex;flex-direction:column;gap:6px;width:80%;"><span style="height:20px;border:1.5px solid #3C3C36;border-radius:6px;"></span><span style="height:20px;border:1.5px solid #3C3C36;border-radius:6px;"></span></div>
+        </div>
+        <!-- phone today -->
+        <div style="width:130px;height:280px;border:2.5px solid #2C2C26;border-radius:20px;padding:8px;display:flex;flex-direction:column;">
+          <div style="width:40px;height:8px;background:#2C2C26;border-radius:5px;margin:0 auto 8px;"></div>
+          <div style="height:12px;width:45%;background:#9C9990;border-radius:4px;"></div>
+          <div style="flex:1;margin-top:8px;display:flex;flex-direction:column;gap:6px;"><span style="height:30px;background:#F6F5F1;border-left:3px solid #2C2C26;border-radius:5px;"></span><span style="height:30px;background:#F6F5F1;border-left:3px solid #9C9990;border-radius:5px;"></span><span style="height:26px;border:1.5px solid #E0DED7;border-radius:5px;"></span><span style="height:26px;border:1.5px solid #E0DED7;border-radius:5px;"></span></div>
+          <div style="border-top:1.5px solid #E0DED7;padding-top:6px;display:flex;justify-content:space-between;"><span style="width:14px;height:14px;background:#D8D6D0;border-radius:4px;"></span><span style="width:14px;height:14px;background:#2C2C26;border-radius:4px;"></span><span style="width:14px;height:14px;background:#D8D6D0;border-radius:4px;"></span><span style="width:14px;height:14px;background:#D8D6D0;border-radius:4px;"></span></div>
+        </div>
+      </div>
+      <div style="font-family:'Caveat';font-weight:600;color:#D2552E;font-size:18px;margin-top:10px;line-height:1.3;">↳ Bottom tab bar (Mail / Calendar / Tasks / Search). Floating mic FAB on every screen. Voice screen is full-bleed dark.</div>
+    </div>
+
+  </div>
+
+  <!-- ====== FLOW MAP ====== -->
+  <div style="max-width:1500px;margin:60px auto 0;font-family:'Caveat';font-weight:700;font-size:30px;display:flex;align-items:center;gap:14px;">
+    <span style="background:#22231F;color:#EDECE7;border-radius:8px;padding:3px 14px;font-size:22px;">D</span> Primary flow
+  </div>
+  <div style="max-width:1500px;margin:22px auto 0;background:#fff;border:2.5px solid #2C2C26;border-radius:10px;box-shadow:7px 7px 0 rgba(44,44,38,.12);padding:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:'Architects Daughter';font-size:14px;">
+    <span style="border:2px solid #2C2C26;border-radius:8px;padding:10px 16px;">Landing</span>
+    <span style="color:#D2552E;font-family:'Caveat';font-weight:700;font-size:22px;">→</span>
+    <span style="border:2px solid #2C2C26;border-radius:8px;padding:10px 16px;">Sign up (3 steps)</span>
+    <span style="color:#D2552E;font-family:'Caveat';font-weight:700;font-size:22px;">→</span>
+    <span style="border:2px solid #2C2C26;border-radius:8px;padding:10px 16px;background:#F6F5F1;">Connect mail + calendar</span>
+    <span style="color:#D2552E;font-family:'Caveat';font-weight:700;font-size:22px;">→</span>
+    <span style="border:2px solid #2C2C26;border-radius:8px;padding:10px 16px;">Dashboard (Inbox)</span>
+    <span style="color:#D2552E;font-family:'Caveat';font-weight:700;font-size:22px;">→</span>
+    <span style="border:2px dashed #D2552E;border-radius:8px;padding:10px 16px;color:#D2552E;">🎙 "plan my morning"</span>
+    <span style="color:#D2552E;font-family:'Caveat';font-weight:700;font-size:22px;">→</span>
+    <span style="border:2px solid #2C2C26;border-radius:8px;padding:10px 16px;">Reply · schedule · task done</span>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
